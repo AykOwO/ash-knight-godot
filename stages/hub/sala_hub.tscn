@@ -1,8 +1,7 @@
 [gd_scene load_steps=6 format=3]
 
-[ext_resource type="PackedScene" path="res://common/mundo/porta.tscn" id="1_porta"]
-[ext_resource type="PackedScene" path="res://common/mundo/fogueira.tscn" id="2_fogueira"]
-[ext_resource type="PackedScene" path="res://entities/enemies/verme/verme.tscn" id="2_verme"]
+[ext_resource type="PackedScene" path="res://common/mundo/porta.tscn" id="R_0"]
+[ext_resource type="PackedScene" path="res://common/mundo/fogueira.tscn" id="R_1"]
 
 [sub_resource type="RectangleShape2D" id="S_0"]
 size = Vector2(16, 99)
@@ -113,24 +112,26 @@ position = Vector2(448, 135)
 [node name="norte" type="Marker2D" parent="Entradas"]
 position = Vector2(240, 32)
 
-[node name="Porta_oeste" parent="." instance=ExtResource("1_porta")]
+[node name="Porta_oeste" parent="." instance=ExtResource("R_0")]
 position = Vector2(8, 135)
 destino = "caverna_1"
 entrada = "leste"
 tamanho = Vector2(16, 40)
 
-[node name="Porta_leste" parent="." instance=ExtResource("1_porta")]
+[node name="Porta_leste" parent="." instance=ExtResource("R_0")]
 position = Vector2(472, 135)
 destino = "ruinas_1"
 entrada = "oeste"
 tamanho = Vector2(16, 40)
 
-[node name="Porta_norte" parent="." instance=ExtResource("1_porta")]
+[node name="Porta_norte" parent="." instance=ExtResource("R_0")]
 position = Vector2(240, 8)
 destino = "castelo_1"
 entrada = "sul"
 tamanho = Vector2(40, 16)
+chaves_necessarias = PackedStringArray("ruinas", "caverna")
 
-[node name="Fogueira" parent="." instance=ExtResource("2_fogueira")]
+[node name="Fogueira" parent="." instance=ExtResource("R_1")]
 position = Vector2(170, 185)
 id = "hub"
+

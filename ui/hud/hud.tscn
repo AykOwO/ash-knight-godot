@@ -12,3 +12,45 @@ offset_right = 260.0
 offset_bottom = 34.0
 theme_override_font_sizes/font_size = 8
 text = "Vida"
+
+[node name="Mensagem" type="Label" parent="."]
+offset_left = 90.0
+offset_top = 60.0
+offset_right = 390.0
+offset_bottom = 76.0
+theme_override_font_sizes/font_size = 10
+text = ""
+horizontal_alignment = 1
+
+[node name="Chefe" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 480.0
+offset_bottom = 270.0
+mouse_filter = 2
+
+[node name="Nome" type="Label" parent="Chefe"]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 232.0
+offset_right = 400.0
+offset_bottom = 246.0
+theme_override_font_sizes/font_size = 9
+text = "Chefe"
+horizontal_alignment = 1
+
+[node name="Fundo" type="ColorRect" parent="Chefe"]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 246.0
+offset_right = 400.0
+offset_bottom = 254.0
+color = Color(0.1, 0.02, 0.02, 0.9)
+
+[node name="Vida" type="ColorRect" parent="Chefe"]
+layout_mode = 0
+offset_left = 82.0
+offset_top = 248.0
+offset_right = 398.0
+offset_bottom = 252.0
+color = Color(0.75, 0.1, 0.1, 1)

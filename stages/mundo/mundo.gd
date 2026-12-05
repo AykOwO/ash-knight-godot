@@ -11,6 +11,8 @@ var _sala_atual: Node
 var _sala_id := ""
 var _ocupado := false
 var _retorno: Dictionary = {}  # última fogueira: {"sala": String, "pos": Vector2}
+var _chaves: Array[String] = []
+var _chefes_derrotados: Array[String] = []
 
 @onready var contenedor: Node = $Sala
 @onready var jogador: Player = $Player
@@ -26,11 +28,13 @@ func _ready() -> void:
 	_salas = dados["salas"]
 	_inicio = dados["inicio"]
 	var salvo := SaveJogo.carregar()
+	jogador.pocoes_maximas = int(salvo.get("pocoes_maximas", jogador.pocoes_maximas))
+	_chaves.assign(salvo.get("chaves", []))
+	_chefes_derrotados.assign(salvo.get("chefes_derrotados", []))
+	jogador.restaurar()
 	if salvo.has("retorno"):
 		var r: Dictionary = salvo["retorno"]
 		_retorno = {"sala": str(r["sala"]), "pos": Vector2(float(r["x"]), float(r["y"]))}
-		jogador.pocoes_maximas = int(salvo.get("pocoes_maximas", jogador.pocoes_maximas))
-		jogador.restaurar()
 		_carregar(_retorno["sala"])
 		jogador.global_position = _retorno["pos"]
 	else:
@@ -69,6 +73,52 @@ func reaparecer() -> void:
 			jogador.global_position = _retorno["pos"])
 
 
+func tem_chaves(lista: PackedStringArray) -> bool:
+	for id in lista:
+		if not id in _chaves:
+			return false
+	return true
+
+
+func coletar_chave(id: String) -> void:
+	if not id in _chaves:
+		_chaves.append(id)
+		_salvar()
+
+
+func _ao_chefe_morrer(inimigo: Inimigo) -> void:
+	var chefe := inimigo as Chefe
+	if chefe.id in _chefes_derrotados:
+		return
+	_chefes_derrotados.append(chefe.id)
+	jogador.pocoes_maximas += 1  # cada minichefe dá mais uma poção
+	jogador.pocoes += 1
+	jogador.pocoes_mudou.emit(jogador.pocoes)
+	get_tree().call_group("hud", "mensagem", "%s derrotado: +1 poção" % chefe.nome())
+	_soltar_chave(chefe.chave, chefe.global_position)
+	_salvar()
+
+
+func _soltar_chave(id: String, posicao: Vector2) -> void:
+	if id == "" or id in _chaves:
+		return
+	var chave: Chave = load("res://common/mundo/chave.tscn").instantiate()
+	chave.id = id
+	chave.nome = "Chave: " + id
+	chave.position = posicao
+	_sala_atual.add_child.call_deferred(chave)
+
+
+func _preparar_chefes() -> void:
+	for no in get_tree().get_nodes_in_group("chefe"):
+		var chefe := no as Chefe
+		if chefe.id in _chefes_derrotados:
+			_soltar_chave(chefe.chave, chefe.global_position)  # larga de novo se a chave não foi pega
+			chefe.queue_free()
+		else:
+			chefe.morreu.connect(_ao_chefe_morrer)
+
+
 func _transicao(trocar: Callable) -> void:
 	_ocupado = true
 	jogador.set_physics_process(false)
@@ -92,6 +142,7 @@ func _carregar(sala: String) -> void:
 	_sala_id = sala
 	_sala_atual = load(_salas[sala]).instantiate()
 	contenedor.add_child(_sala_atual)
+	_preparar_chefes()
 
 
 func _colocar_na_entrada(entrada: String) -> void:
@@ -103,10 +154,14 @@ func _colocar_na_entrada(entrada: String) -> void:
 
 
 func _salvar() -> void:
-	SaveJogo.gravar({
-		"retorno": {"sala": _retorno["sala"], "x": _retorno["pos"].x, "y": _retorno["pos"].y},
+	var dados := {
 		"pocoes_maximas": jogador.pocoes_maximas,
-	})
+		"chaves": _chaves,
+		"chefes_derrotados": _chefes_derrotados,
+	}
+	if not _retorno.is_empty():
+		dados["retorno"] = {"sala": _retorno["sala"], "x": _retorno["pos"].x, "y": _retorno["pos"].y}
+	SaveJogo.gravar(dados)
 
 
 func _mudar_fade(alvo: float) -> void:

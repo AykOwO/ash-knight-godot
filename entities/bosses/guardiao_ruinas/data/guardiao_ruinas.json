@@ -1,0 +1,73 @@
+{
+	"nome": "Guardião das Ruínas",
+	"vida": 8,
+	"velocidade": 30.0,
+	"deteccao": 170.0,
+	"descanso": 1.0,
+	"tempo_atordoado": 1.8,
+	"multiplicador_dano_atordoado": 2,
+	"ciclo": [
+		"pancada",
+		"varredura",
+		"pancada",
+		"finta",
+		"investida"
+	],
+	"fases": [
+		{
+			"vida_ate": 0.5,
+			"aviso": 0.8,
+			"descanso": 0.6
+		}
+	],
+	"ataques": {
+		"pancada": {
+			"alcance": 36.0,
+			"aviso": 0.7,
+			"ativo": 0.15,
+			"dano": 1,
+			"avanco": 0.0,
+			"hitbox_tamanho": [
+				30,
+				26
+			],
+			"hitbox_deslocamento": 22.0
+		},
+		"varredura": {
+			"alcance": 40.0,
+			"aviso": 0.8,
+			"ativo": 0.2,
+			"dano": 1,
+			"avanco": 0.0,
+			"hitbox_tamanho": [
+				52,
+				34
+			],
+			"hitbox_deslocamento": 24.0
+		},
+		"finta": {
+			"alcance": 50.0,
+			"aviso": 0.5,
+			"ativo": 0.0,
+			"dano": 0,
+			"avanco": 0.0,
+			"hitbox_tamanho": [
+				0,
+				0
+			],
+			"hitbox_deslocamento": 0.0
+		},
+		"investida": {
+			"alcance": 100.0,
+			"aviso": 0.75,
+			"ativo": 0.4,
+			"dano": 1,
+			"avanco": 170.0,
+			"hitbox_tamanho": [
+				26,
+				26
+			],
+			"hitbox_deslocamento": 12.0
+		}
+	}
+}

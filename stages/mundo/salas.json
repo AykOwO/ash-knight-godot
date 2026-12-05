@@ -1,9 +1,14 @@
 {
-	"inicio": { "sala": "hub", "entrada": "inicio" },
+	"inicio": {
+		"sala": "hub",
+		"entrada": "inicio"
+	},
 	"salas": {
 		"hub": "res://stages/hub/sala_hub.tscn",
 		"ruinas_1": "res://stages/ruinas/sala_ruinas_1.tscn",
 		"caverna_1": "res://stages/caverna/sala_caverna_1.tscn",
-		"castelo_1": "res://stages/castelo/sala_castelo_1.tscn"
+		"castelo_1": "res://stages/castelo/sala_castelo_1.tscn",
+		"ruinas_2": "res://stages/ruinas/sala_ruinas_2.tscn",
+		"caverna_2": "res://stages/caverna/sala_caverna_2.tscn"
 	}
 }

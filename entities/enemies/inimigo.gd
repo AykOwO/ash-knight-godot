@@ -5,6 +5,7 @@ extends CharacterBody2D
 ## Para criar um inimigo novo: uma cena com este script + um JSON no formato de `verme/data/verme.json`.
 
 signal morreu(inimigo: Inimigo)
+signal vida_mudou(atual: int, maxima: int)
 
 enum Estado { OCIOSO, PERSEGUE, AVISO, ATAQUE, DESCANSO, ATORDOADO, MORTO }
 
@@ -16,6 +17,7 @@ const COR_ATORDOADO := Color(0.5, 0.85, 1.0)
 
 var dados: Dictionary = {}
 var vida := 0
+var vida_maxima := 0
 var estado := Estado.OCIOSO
 
 var _ciclo_i := 0
@@ -40,7 +42,8 @@ func _ready() -> void:
 		push_error("Inimigo sem dados válidos: %s" % arquivo_dados)
 		set_physics_process(false)
 		return
-	vida = int(dados["vida"])
+	vida_maxima = int(dados["vida"])
+	vida = vida_maxima
 	ataque_forma.shape = RectangleShape2D.new()  # uma forma própria por inimigo
 	ataque.area_entered.connect(_ao_ataque_acertar)
 	$Hurtbox.atingido.connect(_ao_ser_atingido)
@@ -95,7 +98,7 @@ func _atacar(nome: String) -> void:
 	_preparar_hitbox(a)
 	estado = Estado.AVISO
 	_atualizar_cor()
-	await _esperar(float(a["aviso"]))
+	await _esperar(float(a["aviso"]) * _fator("aviso"))
 	if id != _acao_id:
 		return  # aparado ou morto durante o aviso
 	estado = Estado.ATAQUE
@@ -108,10 +111,21 @@ func _atacar(nome: String) -> void:
 		return
 	_desligar_hitbox()
 	estado = Estado.DESCANSO
-	await _esperar(float(dados["descanso"]))
+	await _esperar(float(dados["descanso"]) * _fator("descanso"))
 	if id != _acao_id:
 		return
 	estado = Estado.PERSEGUE
+
+
+## Multiplicador da fase atual (o JSON pode ter "fases": [{"vida_ate": 0.5, "aviso": 0.8, "descanso": 0.6}]).
+## Quanto menos vida, mais rápido o inimigo telegrafa e menos ele descansa.
+func _fator(chave: String) -> float:
+	var fator := 1.0
+	var fracao := float(vida) / float(vida_maxima)
+	for fase in dados.get("fases", []):
+		if fracao <= float(fase["vida_ate"]):
+			fator = float(fase.get(chave, 1.0))
+	return fator
 
 
 func _preparar_hitbox(a: Dictionary) -> void:
@@ -158,7 +172,8 @@ func _ao_ser_atingido(dano: int, _origem: Node) -> void:
 		return
 	if estado == Estado.ATORDOADO:
 		dano *= int(dados["multiplicador_dano_atordoado"])
-	vida -= dano
+	vida = maxi(vida - dano, 0)
+	vida_mudou.emit(vida, vida_maxima)
 	if vida <= 0:
 		_morrer()
 		return

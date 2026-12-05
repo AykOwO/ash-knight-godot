@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3]
 
-[ext_resource type="PackedScene" path="res://common/mundo/porta.tscn" id="1_porta"]
-[ext_resource type="PackedScene" path="res://entities/enemies/verme/verme.tscn" id="2_verme"]
+[ext_resource type="PackedScene" path="res://common/mundo/porta.tscn" id="R_0"]
+[ext_resource type="PackedScene" path="res://common/mundo/fogueira.tscn" id="R_1"]
 
 [sub_resource type="RectangleShape2D" id="S_0"]
 size = Vector2(16, 238)
@@ -84,9 +84,13 @@ position = Vector2(240, 135)
 [node name="sul" type="Marker2D" parent="Entradas"]
 position = Vector2(240, 238)
 
-[node name="Porta_sul" parent="." instance=ExtResource("1_porta")]
+[node name="Porta_sul" parent="." instance=ExtResource("R_0")]
 position = Vector2(240, 262)
 destino = "hub"
 entrada = "norte"
 tamanho = Vector2(40, 16)
+
+[node name="Fogueira" parent="." instance=ExtResource("R_1")]
+position = Vector2(240, 120)
+id = "castelo"
 

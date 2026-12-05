@@ -1,0 +1,79 @@
+{
+	"nome": "Guardião da Caverna",
+	"vida": 12,
+	"velocidade": 38.0,
+	"deteccao": 180.0,
+	"descanso": 0.9,
+	"tempo_atordoado": 1.6,
+	"multiplicador_dano_atordoado": 2,
+	"ciclo": [
+		"mordida",
+		"salto",
+		"mordida",
+		"varredura",
+		"finta",
+		"salto"
+	],
+	"fases": [
+		{
+			"vida_ate": 0.5,
+			"aviso": 0.8,
+			"descanso": 0.6
+		},
+		{
+			"vida_ate": 0.25,
+			"aviso": 0.7,
+			"descanso": 0.4
+		}
+	],
+	"ataques": {
+		"mordida": {
+			"alcance": 34.0,
+			"aviso": 0.6,
+			"ativo": 0.12,
+			"dano": 1,
+			"avanco": 0.0,
+			"hitbox_tamanho": [
+				28,
+				24
+			],
+			"hitbox_deslocamento": 20.0
+		},
+		"salto": {
+			"alcance": 90.0,
+			"aviso": 0.7,
+			"ativo": 0.3,
+			"dano": 2,
+			"avanco": 190.0,
+			"hitbox_tamanho": [
+				28,
+				28
+			],
+			"hitbox_deslocamento": 10.0
+		},
+		"varredura": {
+			"alcance": 40.0,
+			"aviso": 0.75,
+			"ativo": 0.2,
+			"dano": 1,
+			"avanco": 0.0,
+			"hitbox_tamanho": [
+				56,
+				36
+			],
+			"hitbox_deslocamento": 24.0
+		},
+		"finta": {
+			"alcance": 60.0,
+			"aviso": 0.45,
+			"ativo": 0.0,
+			"dano": 0,
+			"avanco": 0.0,
+			"hitbox_tamanho": [
+				0,
+				0
+			],
+			"hitbox_deslocamento": 0.0
+		}
+	}
+}
