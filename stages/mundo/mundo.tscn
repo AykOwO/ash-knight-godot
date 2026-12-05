@@ -7,6 +7,9 @@
 [node name="Mundo" type="Node"]
 script = ExtResource("1_mundo")
 
+[node name="Escuridao" type="CanvasModulate" parent="."]
+color = Color(0.62, 0.62, 0.72, 1)
+
 [node name="Sala" type="Node" parent="."]
 
 [node name="Player" parent="." instance=ExtResource("2_player")]

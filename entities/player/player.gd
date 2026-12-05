@@ -53,6 +53,7 @@ var estamina := 0.0
 var vida := 0
 var vida_maxima := 0
 var pocoes := 0
+var pocoes_maximas := 0
 var invulneravel := false  # durante a rolagem
 
 var _dados: Dictionary = PADRAO.duplicate()
@@ -77,7 +78,8 @@ func _ready() -> void:
 	estamina = _n("estamina_maxima")
 	vida_maxima = int(_dados["vida_inicial"])
 	vida = vida_maxima
-	pocoes = int(_dados["pocoes_iniciais"])
+	pocoes_maximas = int(_dados["pocoes_iniciais"])
+	pocoes = pocoes_maximas
 	golpe.area_entered.connect(_ao_golpe_acertar)
 	$Hurtbox.atingido.connect(_ao_ser_atingido)
 	_atualizar_visual()
@@ -283,11 +285,35 @@ func _levar_dano(dano: int) -> void:
 
 
 func _morrer() -> void:
-	# provisório: recomeça a sala. Depois volta para a última fogueira.
 	set_physics_process(false)
 	corpo.color = Color.BLACK
 	await get_tree().create_timer(1.0).timeout
-	get_tree().reload_current_scene()
+	var mundo := get_tree().get_first_node_in_group("mundo")
+	if mundo:
+		mundo.reaparecer()  # volta para a última fogueira
+	else:
+		get_tree().reload_current_scene()  # só nas salas de teste, sem mundo
+
+
+# --- fogueira ----------------------------------------------------------------
+
+## Cura tudo e cancela qualquer ação em andamento. Usado ao descansar e ao reaparecer.
+func restaurar() -> void:
+	vida = vida_maxima
+	estamina = _n("estamina_maxima")
+	pocoes = pocoes_maximas
+	estado = Estado.LIVRE
+	invulneravel = false
+	_inv_dano = 0.0
+	_parry_restante = 0.0
+	_bebida_id += 1
+	corpo.modulate = Color.WHITE
+	escudo.visible = false
+	golpe_visual.visible = false
+	golpe.set_deferred("monitoring", false)
+	vida_mudou.emit(vida, vida_maxima)
+	pocoes_mudou.emit(pocoes)
+	set_physics_process(true)
 
 
 # --- visual ------------------------------------------------------------------
