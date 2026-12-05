@@ -1,3 +1,15 @@
 {
-	"velocidade": 90.0
+	"velocidade": 90.0,
+	"dano": 1,
+	"estamina_maxima": 144.0,
+	"estamina_regeneracao_por_segundo": 40.0,
+	"estamina_atraso_regeneracao": 0.5,
+	"custo_golpe": 48.0,
+	"custo_rolagem": 64.0,
+	"golpe_preparo": 0.10,
+	"golpe_ativo": 0.12,
+	"golpe_recuperacao": 0.25,
+	"golpe_velocidade_multiplicador": 0.7,
+	"rolagem_duracao": 0.35,
+	"rolagem_velocidade": 190.0
 }
