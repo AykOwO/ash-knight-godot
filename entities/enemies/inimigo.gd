@@ -1,0 +1,199 @@
+class_name Inimigo
+extends CharacterBody2D
+## Inimigo genérico guiado por dados (JSON): persegue o cavaleiro e repete um ciclo de ataques.
+## Todo ataque é telegrafado: o inimigo fica laranja antes de bater e pode ser aparado (parry).
+## Para criar um inimigo novo: uma cena com este script + um JSON no formato de `verme/data/verme.json`.
+
+signal morreu(inimigo: Inimigo)
+
+enum Estado { OCIOSO, PERSEGUE, AVISO, ATAQUE, DESCANSO, ATORDOADO, MORTO }
+
+const COR_AVISO := Color(1.0, 0.65, 0.2)
+const COR_ATORDOADO := Color(0.5, 0.85, 1.0)
+
+@export_file("*.json") var arquivo_dados: String
+@export var cor_normal := Color(0.4, 0.6, 0.3)
+
+var dados: Dictionary = {}
+var vida := 0
+var estado := Estado.OCIOSO
+
+var _ciclo_i := 0
+var _acao_id := 0
+var _piscando := false
+var _acertados: Array[Area2D] = []
+var _jogador: Node2D
+var _dir_ataque := Vector2.RIGHT
+var _ataque_atual: Dictionary = {}
+
+@onready var corpo: ColorRect = $Corpo
+@onready var ataque: Area2D = $Ataque
+@onready var ataque_forma: CollisionShape2D = $Ataque/Forma
+@onready var ataque_visual: ColorRect = $Ataque/Visual
+
+
+func _ready() -> void:
+	var lido = JSON.parse_string(FileAccess.get_file_as_string(arquivo_dados))
+	if lido is Dictionary:
+		dados = lido
+	else:
+		push_error("Inimigo sem dados válidos: %s" % arquivo_dados)
+		set_physics_process(false)
+		return
+	vida = int(dados["vida"])
+	ataque_forma.shape = RectangleShape2D.new()  # uma forma própria por inimigo
+	ataque.area_entered.connect(_ao_ataque_acertar)
+	$Hurtbox.atingido.connect(_ao_ser_atingido)
+	_atualizar_cor()
+
+
+func _physics_process(_delta: float) -> void:
+	if _jogador == null:
+		_jogador = get_tree().get_first_node_in_group("jogador") as Node2D
+		if _jogador == null:
+			return
+	var para := _jogador.global_position - global_position
+	var distancia := para.length()
+	match estado:
+		Estado.OCIOSO:
+			velocity = Vector2.ZERO
+			if distancia <= float(dados["deteccao"]):
+				estado = Estado.PERSEGUE
+		Estado.PERSEGUE:
+			var proximo := _proximo_ataque()
+			if distancia <= float(_dados_ataque(proximo)["alcance"]):
+				velocity = Vector2.ZERO
+				_atacar(proximo)
+			else:
+				velocity = para.normalized() * float(dados["velocidade"])
+			if distancia > float(dados["deteccao"]) * 1.5:
+				estado = Estado.OCIOSO
+		Estado.ATAQUE:
+			velocity = _dir_ataque * float(_ataque_atual.get("avanco", 0.0))
+		_:
+			velocity = Vector2.ZERO
+	move_and_slide()
+
+
+func _proximo_ataque() -> String:
+	var ciclo: Array = dados["ciclo"]
+	return ciclo[_ciclo_i % ciclo.size()]
+
+
+func _dados_ataque(nome: String) -> Dictionary:
+	return dados["ataques"][nome]
+
+
+func _atacar(nome: String) -> void:
+	var a := _dados_ataque(nome)
+	_acao_id += 1
+	var id := _acao_id
+	_ciclo_i += 1
+	_ataque_atual = a
+	_acertados.clear()
+	_dir_ataque = (_jogador.global_position - global_position).normalized()
+	_preparar_hitbox(a)
+	estado = Estado.AVISO
+	_atualizar_cor()
+	await _esperar(float(a["aviso"]))
+	if id != _acao_id:
+		return  # aparado ou morto durante o aviso
+	estado = Estado.ATAQUE
+	if int(a["dano"]) > 0:
+		ataque.monitoring = true
+		ataque_visual.visible = true
+	_atualizar_cor()
+	await _esperar(float(a["ativo"]))
+	if id != _acao_id:
+		return
+	_desligar_hitbox()
+	estado = Estado.DESCANSO
+	await _esperar(float(dados["descanso"]))
+	if id != _acao_id:
+		return
+	estado = Estado.PERSEGUE
+
+
+func _preparar_hitbox(a: Dictionary) -> void:
+	var tamanho := Vector2(float(a["hitbox_tamanho"][0]), float(a["hitbox_tamanho"][1]))
+	var deslocamento := float(a["hitbox_deslocamento"])
+	(ataque_forma.shape as RectangleShape2D).size = tamanho
+	ataque.rotation = _dir_ataque.angle()
+	ataque_forma.position = Vector2(deslocamento, 0)
+	ataque_visual.offset_left = deslocamento - tamanho.x / 2.0
+	ataque_visual.offset_right = deslocamento + tamanho.x / 2.0
+	ataque_visual.offset_top = -tamanho.y / 2.0
+	ataque_visual.offset_bottom = tamanho.y / 2.0
+
+
+func _desligar_hitbox() -> void:
+	ataque.set_deferred("monitoring", false)
+	ataque_visual.visible = false
+
+
+func _ao_ataque_acertar(area: Area2D) -> void:
+	if area in _acertados or not area.has_method("receber_golpe"):
+		return
+	_acertados.append(area)
+	area.receber_golpe(int(_ataque_atual["dano"]), self)
+
+
+## Chamado pelo cavaleiro quando faz o parry.
+func ser_aparado() -> void:
+	if estado == Estado.MORTO:
+		return
+	_acao_id += 1
+	var id := _acao_id
+	_desligar_hitbox()
+	estado = Estado.ATORDOADO
+	_atualizar_cor()
+	await _esperar(float(dados["tempo_atordoado"]))
+	if id == _acao_id and estado == Estado.ATORDOADO:
+		estado = Estado.PERSEGUE
+		_atualizar_cor()
+
+
+func _ao_ser_atingido(dano: int, _origem: Node) -> void:
+	if estado == Estado.MORTO:
+		return
+	if estado == Estado.ATORDOADO:
+		dano *= int(dados["multiplicador_dano_atordoado"])
+	vida -= dano
+	if vida <= 0:
+		_morrer()
+		return
+	_piscando = true
+	_atualizar_cor()
+	await _esperar(0.1)
+	_piscando = false
+	_atualizar_cor()
+
+
+func _morrer() -> void:
+	estado = Estado.MORTO
+	_acao_id += 1
+	velocity = Vector2.ZERO
+	_desligar_hitbox()
+	$Colisao.set_deferred("disabled", true)
+	$Hurtbox/Forma.set_deferred("disabled", true)
+	morreu.emit(self)
+	var t := create_tween()
+	t.tween_property(self, "modulate:a", 0.0, 0.4)
+	t.tween_callback(queue_free)
+
+
+func _atualizar_cor() -> void:
+	if _piscando:
+		corpo.color = Color.WHITE
+		return
+	match estado:
+		Estado.AVISO:
+			corpo.color = COR_AVISO
+		Estado.ATORDOADO:
+			corpo.color = COR_ATORDOADO
+		_:
+			corpo.color = cor_normal
+
+
+func _esperar(segundos: float) -> void:
+	await get_tree().create_timer(segundos).timeout

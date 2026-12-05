@@ -1,7 +1,8 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="PackedScene" path="res://entities/player/player.tscn" id="1_player"]
 
+[ext_resource type="PackedScene" path="res://entities/enemies/verme/verme.tscn" id="4_verme"]
 [ext_resource type="PackedScene" path="res://ui/hud/hud.tscn" id="3_hud"]
 [ext_resource type="PackedScene" path="res://entities/enemies/boneco_treino/boneco_treino.tscn" id="2_boneco"]
 
@@ -62,6 +63,9 @@ color = Color(0.3, 0.27, 0.33, 1)
 position = Vector2(240, 135)
 
 [node name="BonecoTreino" parent="." instance=ExtResource("2_boneco")]
-position = Vector2(340, 135)
+position = Vector2(80, 200)
 
 [node name="Hud" parent="." instance=ExtResource("3_hud")]
+
+[node name="Verme" parent="." instance=ExtResource("4_verme")]
+position = Vector2(380, 135)

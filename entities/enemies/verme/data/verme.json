@@ -1,0 +1,24 @@
+{
+	"nome": "Verme",
+	"vida": 3,
+	"velocidade": 35.0,
+	"deteccao": 130.0,
+	"descanso": 0.8,
+	"tempo_atordoado": 1.5,
+	"multiplicador_dano_atordoado": 2,
+	"ciclo": ["golpe_curto", "salto", "golpe_curto", "finta"],
+	"ataques": {
+		"golpe_curto": {
+			"alcance": 26.0, "aviso": 0.55, "ativo": 0.12, "dano": 1,
+			"avanco": 0.0, "hitbox_tamanho": [22, 18], "hitbox_deslocamento": 14.0
+		},
+		"salto": {
+			"alcance": 70.0, "aviso": 0.60, "ativo": 0.25, "dano": 1,
+			"avanco": 150.0, "hitbox_tamanho": [18, 18], "hitbox_deslocamento": 8.0
+		},
+		"finta": {
+			"alcance": 40.0, "aviso": 0.45, "ativo": 0.0, "dano": 0,
+			"avanco": 0.0, "hitbox_tamanho": [0, 0], "hitbox_deslocamento": 0.0
+		}
+	}
+}
