@@ -1,0 +1,394 @@
+{
+ "observacao": "Quadros = 1/60 s. Vida em pontos. O Atari usa 60 quadros por segundo.",
+ "chefes": [
+  {
+   "id": 1,
+   "nome": "Verme",
+   "vida": 8,
+   "dano_ao_jogador": 1,
+   "comportamento": [
+    "patrulha"
+   ],
+   "cor_atari": "$D8",
+   "cor_rgb_aprox": [
+    124,
+    194,
+    74
+   ],
+   "largura_px": 16,
+   "altura_px": 32,
+   "x_maximo_nominal": 137,
+   "velocidade_de_andar": "1 px a cada 2 quadros",
+   "ciclo_de_ataques": [
+    0,
+    9,
+    0,
+    12,
+    9,
+    0,
+    12,
+    0
+   ],
+   "ciclo_de_ataques_nomes": [
+    "golpe curto",
+    "salto",
+    "golpe curto",
+    "finta",
+    "salto",
+    "golpe curto",
+    "finta",
+    "golpe curto"
+   ],
+   "sprite": "arte/chefes/1_verme.png",
+   "fase2_vida_ate": 4,
+   "furia_vida_ate": 2
+  },
+  {
+   "id": 2,
+   "nome": "Lobo",
+   "vida": 12,
+   "dano_ao_jogador": 1,
+   "comportamento": [
+    "persegue"
+   ],
+   "cor_atari": "$28",
+   "cor_rgb_aprox": [
+    194,
+    144,
+    74
+   ],
+   "largura_px": 16,
+   "altura_px": 32,
+   "x_maximo_nominal": 137,
+   "velocidade_de_andar": "1 px por quadro",
+   "ciclo_de_ataques": [
+    0,
+    11,
+    4,
+    17,
+    11,
+    0,
+    4,
+    17
+   ],
+   "ciclo_de_ataques_nomes": [
+    "golpe curto",
+    "combo",
+    "blink",
+    "emboscada",
+    "combo",
+    "golpe curto",
+    "blink",
+    "emboscada"
+   ],
+   "sprite": "arte/chefes/2_lobo.png",
+   "fase2_vida_ate": 6,
+   "furia_vida_ate": 3
+  },
+  {
+   "id": 3,
+   "nome": "Soldado",
+   "vida": 18,
+   "dano_ao_jogador": 1,
+   "comportamento": [
+    "investida"
+   ],
+   "cor_atari": "$1C",
+   "cor_rgb_aprox": [
+    227,
+    215,
+    86
+   ],
+   "largura_px": 16,
+   "altura_px": 32,
+   "x_maximo_nominal": 137,
+   "velocidade_de_andar": "1 px a cada 4 quadros",
+   "ciclo_de_ataques": [
+    7,
+    0,
+    1,
+    7,
+    12,
+    1,
+    10,
+    7
+   ],
+   "ciclo_de_ataques_nomes": [
+    "guarda",
+    "golpe curto",
+    "investida",
+    "guarda",
+    "finta",
+    "investida",
+    "varredura",
+    "guarda"
+   ],
+   "sprite": "arte/chefes/3_soldado.png",
+   "fase2_vida_ate": 9,
+   "furia_vida_ate": 4
+  },
+  {
+   "id": 4,
+   "nome": "Atirador",
+   "vida": 16,
+   "dano_ao_jogador": 2,
+   "comportamento": [
+    "mantem_distancia_e_atira"
+   ],
+   "cor_atari": "$9C",
+   "cor_rgb_aprox": [
+    86,
+    157,
+    227
+   ],
+   "largura_px": 16,
+   "altura_px": 32,
+   "x_maximo_nominal": 137,
+   "velocidade_de_andar": "1 px a cada 2 quadros",
+   "ciclo_de_ataques": [
+    2,
+    5,
+    3,
+    13,
+    2,
+    6,
+    3,
+    4
+   ],
+   "ciclo_de_ataques_nomes": [
+    "tiro",
+    "bumerangue",
+    "cone",
+    "rajada",
+    "tiro",
+    "onda",
+    "cone",
+    "blink"
+   ],
+   "sprite": "arte/chefes/4_atirador.png",
+   "fase2_vida_ate": 8,
+   "furia_vida_ate": 4
+  },
+  {
+   "id": 5,
+   "nome": "Cavaleiro",
+   "vida": 24,
+   "dano_ao_jogador": 2,
+   "comportamento": [
+    "persegue",
+    "investida"
+   ],
+   "cor_atari": "$0A",
+   "cor_rgb_aprox": [
+    184,
+    184,
+    184
+   ],
+   "largura_px": 16,
+   "altura_px": 32,
+   "x_maximo_nominal": 137,
+   "velocidade_de_andar": "1 px a cada 4 quadros",
+   "ciclo_de_ataques": [
+    1,
+    7,
+    9,
+    14,
+    7,
+    10,
+    15,
+    12
+   ],
+   "ciclo_de_ataques_nomes": [
+    "investida",
+    "guarda",
+    "salto",
+    "agarrao",
+    "guarda",
+    "varredura",
+    "pancada",
+    "finta"
+   ],
+   "sprite": "arte/chefes/5_cavaleiro.png",
+   "fase2_vida_ate": 12,
+   "furia_vida_ate": 6
+  },
+  {
+   "id": 6,
+   "nome": "Cavaleiro Negro",
+   "vida": 36,
+   "dano_ao_jogador": 3,
+   "comportamento": [
+    "persegue",
+    "investida"
+   ],
+   "cor_atari": "$66",
+   "cor_rgb_aprox": [
+    150,
+    67,
+    177
+   ],
+   "largura_px": 16,
+   "altura_px": 32,
+   "x_maximo_nominal": 137,
+   "velocidade_de_andar": "1 px a cada 2 quadros",
+   "ciclo_de_ataques": [
+    11,
+    8,
+    4,
+    16,
+    11,
+    7,
+    17,
+    14
+   ],
+   "ciclo_de_ataques_nomes": [
+    "combo",
+    "puxao",
+    "blink",
+    "ida e volta",
+    "combo",
+    "guarda",
+    "emboscada",
+    "agarrao"
+   ],
+   "sprite": "arte/chefes/6_cavaleiro_negro.png",
+   "fase2_vida_ate": 18,
+   "furia_vida_ate": 9
+  },
+  {
+   "id": 7,
+   "nome": "Guardiao da Cripta",
+   "vida": 32,
+   "dano_ao_jogador": 2,
+   "comportamento": [
+    "investida",
+    "mantem_distancia_e_atira"
+   ],
+   "cor_atari": "$54",
+   "cor_rgb_aprox": [
+    161,
+    61,
+    127
+   ],
+   "largura_px": 32,
+   "altura_px": 32,
+   "x_maximo_nominal": 121,
+   "velocidade_de_andar": "1 px a cada 2 quadros",
+   "ciclo_de_ataques": [
+    7,
+    3,
+    16,
+    5,
+    15,
+    3,
+    12,
+    14
+   ],
+   "ciclo_de_ataques_nomes": [
+    "guarda",
+    "cone",
+    "ida e volta",
+    "bumerangue",
+    "pancada",
+    "cone",
+    "finta",
+    "agarrao"
+   ],
+   "sprite": "arte/chefes/7_guardiao.png",
+   "fase2_vida_ate": 16,
+   "furia_vida_ate": 8
+  },
+  {
+   "id": 8,
+   "nome": "Amalgama",
+   "vida": 56,
+   "dano_ao_jogador": 3,
+   "comportamento": [
+    "persegue",
+    "investida",
+    "mantem_distancia_e_atira"
+   ],
+   "cor_atari": "$1E",
+   "cor_rgb_aprox": [
+    244,
+    231,
+    93
+   ],
+   "largura_px": 32,
+   "altura_px": 32,
+   "x_maximo_nominal": 121,
+   "velocidade_de_andar": "1 px a cada 2 quadros",
+   "ciclo_de_ataques": [
+    11,
+    2,
+    12,
+    9,
+    3,
+    8,
+    14,
+    10,
+    5,
+    7,
+    15,
+    13,
+    6,
+    16,
+    17,
+    4,
+    1,
+    0,
+    2,
+    15,
+    12,
+    5,
+    17,
+    14,
+    3,
+    16,
+    13,
+    8,
+    9,
+    6,
+    10,
+    7
+   ],
+   "ciclo_de_ataques_nomes": [
+    "combo",
+    "tiro",
+    "finta",
+    "salto",
+    "cone",
+    "puxao",
+    "agarrao",
+    "varredura",
+    "bumerangue",
+    "guarda",
+    "pancada",
+    "rajada",
+    "onda",
+    "ida e volta",
+    "emboscada",
+    "blink",
+    "investida",
+    "golpe curto",
+    "tiro",
+    "pancada",
+    "finta",
+    "bumerangue",
+    "emboscada",
+    "agarrao",
+    "cone",
+    "ida e volta",
+    "rajada",
+    "puxao",
+    "salto",
+    "onda",
+    "varredura",
+    "guarda"
+   ],
+   "sprite": "arte/chefes/8_amalgama.png",
+   "fase2_vida_ate": 28,
+   "furia_vida_ate": 14
+  }
+ ]
+}

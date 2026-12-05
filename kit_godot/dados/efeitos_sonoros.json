@@ -1,0 +1,125 @@
+{
+ "observacao": "Os WAV em som/efeitos foram gravados da propria ROM (canal 0 = jogador/interface, canal 1 = chefes).",
+ "efeitos": [
+  {
+   "id": 1,
+   "nome": "golpe_de_espada",
+   "canal": 0,
+   "timbre_audc": 8,
+   "audf_inicial": 18,
+   "deslize": "desce",
+   "volume_max": 4,
+   "duracao_quadros": 8
+  },
+  {
+   "id": 2,
+   "nome": "acertou_o_inimigo",
+   "canal": 0,
+   "timbre_audc": 12,
+   "audf_inicial": 10,
+   "deslize": "fixo",
+   "volume_max": 6,
+   "duracao_quadros": 6
+  },
+  {
+   "id": 3,
+   "nome": "dano_no_jogador",
+   "canal": 0,
+   "timbre_audc": 3,
+   "audf_inicial": 20,
+   "deslize": "desce",
+   "volume_max": 7,
+   "duracao_quadros": 18
+  },
+  {
+   "id": 4,
+   "nome": "morte_do_jogador",
+   "canal": 0,
+   "timbre_audc": 3,
+   "audf_inicial": 8,
+   "deslize": "desce",
+   "volume_max": 8,
+   "duracao_quadros": 50
+  },
+  {
+   "id": 5,
+   "nome": "pegou_item",
+   "canal": 0,
+   "timbre_audc": 4,
+   "audf_inicial": 24,
+   "deslize": "sobe",
+   "volume_max": 6,
+   "duracao_quadros": 20
+  },
+  {
+   "id": 6,
+   "nome": "rolagem",
+   "canal": 0,
+   "timbre_audc": 8,
+   "audf_inicial": 26,
+   "deslize": "sobe",
+   "volume_max": 3,
+   "duracao_quadros": 8
+  },
+  {
+   "id": 7,
+   "nome": "chefe_telegrafa",
+   "canal": 1,
+   "timbre_audc": 4,
+   "audf_inicial": 14,
+   "deslize": "fixo",
+   "volume_max": 2,
+   "duracao_quadros": 10
+  },
+  {
+   "id": 8,
+   "nome": "chefe_ataca",
+   "canal": 1,
+   "timbre_audc": 8,
+   "audf_inicial": 22,
+   "deslize": "sobe",
+   "volume_max": 4,
+   "duracao_quadros": 10
+  },
+  {
+   "id": 9,
+   "nome": "tiro",
+   "canal": 1,
+   "timbre_audc": 12,
+   "audf_inicial": 5,
+   "deslize": "desce",
+   "volume_max": 5,
+   "duracao_quadros": 14
+  },
+  {
+   "id": 10,
+   "nome": "chefe_derrotado",
+   "canal": 1,
+   "timbre_audc": 3,
+   "audf_inicial": 5,
+   "deslize": "desce",
+   "volume_max": 7,
+   "duracao_quadros": 40
+  },
+  {
+   "id": 11,
+   "nome": "blink",
+   "canal": 1,
+   "timbre_audc": 1,
+   "audf_inicial": 12,
+   "deslize": "fixo",
+   "volume_max": 5,
+   "duracao_quadros": 6
+  },
+  {
+   "id": 12,
+   "nome": "troca_de_sala",
+   "canal": 0,
+   "timbre_audc": 4,
+   "audf_inicial": 18,
+   "deslize": "desce",
+   "volume_max": 3,
+   "duracao_quadros": 5
+  }
+ ]
+}

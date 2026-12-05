@@ -1,0 +1,12 @@
+# Godot 4
+.godot/
+*.translation
+
+# Editor / sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Pessoal do Claude Code
+.claude/settings.local.json

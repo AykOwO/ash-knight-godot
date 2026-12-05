@@ -1,0 +1,377 @@
+{
+ "observacao": "Os WAV em som/musicas foram gravados da propria ROM. Nota = afinacao aproximada do TIA.",
+ "temas": {
+  "vitoria": {
+   "timbre_melodia": "tom grave (AUDC 12)",
+   "baixo": "AUDC 6",
+   "notas": [
+    {
+     "nota": "E4",
+     "hz_aprox": 327.5,
+     "audf": 15,
+     "duracao_quadros": 48,
+     "duracao_s": 0.8,
+     "acompanhamento": 8
+    },
+    {
+     "nota": "A4",
+     "hz_aprox": 436.7,
+     "audf": 11,
+     "duracao_quadros": 48,
+     "duracao_s": 0.8,
+     "acompanhamento": 8
+    },
+    {
+     "nota": "F4",
+     "hz_aprox": 349.3,
+     "audf": 14,
+     "duracao_quadros": 24,
+     "duracao_s": 0.4,
+     "acompanhamento": 11
+    },
+    {
+     "nota": "E4",
+     "hz_aprox": 327.5,
+     "audf": 15,
+     "duracao_quadros": 23,
+     "duracao_s": 0.383,
+     "acompanhamento": 11
+    },
+    {
+     "nota": "C4",
+     "hz_aprox": 262.0,
+     "audf": 19,
+     "duracao_quadros": 48,
+     "duracao_s": 0.8,
+     "acompanhamento": 8
+    },
+    {
+     "nota": "D4",
+     "hz_aprox": 291.1,
+     "audf": 17,
+     "duracao_quadros": 48,
+     "duracao_s": 0.8,
+     "acompanhamento": 13
+    },
+    {
+     "nota": "C4",
+     "hz_aprox": 262.0,
+     "audf": 19,
+     "duracao_quadros": 24,
+     "duracao_s": 0.4,
+     "acompanhamento": 13
+    },
+    {
+     "nota": "B3",
+     "hz_aprox": 249.5,
+     "audf": 20,
+     "duracao_quadros": 24,
+     "duracao_s": 0.4,
+     "acompanhamento": 11
+    },
+    {
+     "nota": "C4",
+     "hz_aprox": 262.0,
+     "audf": 19,
+     "duracao_quadros": 48,
+     "duracao_s": 0.8,
+     "acompanhamento": 8
+    },
+    {
+     "nota": "A3",
+     "hz_aprox": 218.3,
+     "audf": 23,
+     "duracao_quadros": 48,
+     "duracao_s": 0.8,
+     "acompanhamento": 8
+    },
+    {
+     "nota": "E4",
+     "hz_aprox": 327.5,
+     "audf": 15,
+     "duracao_quadros": 48,
+     "duracao_s": 0.8,
+     "acompanhamento": 8
+    },
+    {
+     "nota": "F4",
+     "hz_aprox": 349.3,
+     "audf": 14,
+     "duracao_quadros": 48,
+     "duracao_s": 0.8,
+     "acompanhamento": 11
+    },
+    {
+     "nota": "E4",
+     "hz_aprox": 327.5,
+     "audf": 15,
+     "duracao_quadros": 24,
+     "duracao_s": 0.4,
+     "acompanhamento": 13
+    },
+    {
+     "nota": "D4",
+     "hz_aprox": 291.1,
+     "audf": 17,
+     "duracao_quadros": 24,
+     "duracao_s": 0.4,
+     "acompanhamento": 13
+    },
+    {
+     "nota": "C4",
+     "hz_aprox": 262.0,
+     "audf": 19,
+     "duracao_quadros": 48,
+     "duracao_s": 0.8,
+     "acompanhamento": 8
+    },
+    {
+     "nota": "B3",
+     "hz_aprox": 249.5,
+     "audf": 20,
+     "duracao_quadros": 48,
+     "duracao_s": 0.8,
+     "acompanhamento": 11
+    },
+    {
+     "nota": "D4",
+     "hz_aprox": 291.1,
+     "audf": 17,
+     "duracao_quadros": 24,
+     "duracao_s": 0.4,
+     "acompanhamento": 11
+    },
+    {
+     "nota": "B3",
+     "hz_aprox": 249.5,
+     "audf": 20,
+     "duracao_quadros": 24,
+     "duracao_s": 0.4,
+     "acompanhamento": 11
+    },
+    {
+     "nota": "A3",
+     "hz_aprox": 218.3,
+     "audf": 23,
+     "duracao_quadros": 96,
+     "duracao_s": 1.6,
+     "acompanhamento": 8
+    },
+    {
+     "nota": "A3",
+     "hz_aprox": 218.3,
+     "audf": 23,
+     "duracao_quadros": 60,
+     "duracao_s": 1.0,
+     "acompanhamento": 8
+    }
+   ]
+  },
+  "abertura": {
+   "timbre_melodia": "tom puro agudo (AUDC 4)",
+   "tambor": "ruido grave (AUDC 8) nas notas com valor 31",
+   "notas": [
+    {
+     "nota": "C5",
+     "hz_aprox": 524.0,
+     "audf": 29,
+     "duracao_quadros": 10,
+     "duracao_s": 0.167,
+     "acompanhamento": 31
+    },
+    {
+     "nota": "E5",
+     "hz_aprox": 655.0,
+     "audf": 23,
+     "duracao_quadros": 10,
+     "duracao_s": 0.167,
+     "acompanhamento": 0
+    },
+    {
+     "nota": "A#5",
+     "hz_aprox": 924.7,
+     "audf": 16,
+     "duracao_quadros": 10,
+     "duracao_s": 0.167,
+     "acompanhamento": 0
+    },
+    {
+     "nota": "E5",
+     "hz_aprox": 655.0,
+     "audf": 23,
+     "duracao_quadros": 10,
+     "duracao_s": 0.167,
+     "acompanhamento": 31
+    },
+    {
+     "nota": "C5",
+     "hz_aprox": 524.0,
+     "audf": 29,
+     "duracao_quadros": 10,
+     "duracao_s": 0.167,
+     "acompanhamento": 0
+    },
+    {
+     "nota": "D#5",
+     "hz_aprox": 628.8,
+     "audf": 24,
+     "duracao_quadros": 10,
+     "duracao_s": 0.167,
+     "acompanhamento": 0
+    },
+    {
+     "nota": "C5",
+     "hz_aprox": 524.0,
+     "audf": 29,
+     "duracao_quadros": 10,
+     "duracao_s": 0.167,
+     "acompanhamento": 31
+    },
+    {
+     "nota": "F5",
+     "hz_aprox": 683.5,
+     "audf": 22,
+     "duracao_quadros": 10,
+     "duracao_s": 0.167,
+     "acompanhamento": 0
+    },
+    {
+     "nota": "A5",
+     "hz_aprox": 873.3,
+     "audf": 17,
+     "duracao_quadros": 10,
+     "duracao_s": 0.167,
+     "acompanhamento": 0
+    },
+    {
+     "nota": "F5",
+     "hz_aprox": 683.5,
+     "audf": 22,
+     "duracao_quadros": 10,
+     "duracao_s": 0.167,
+     "acompanhamento": 31
+    },
+    {
+     "nota": "C5",
+     "hz_aprox": 524.0,
+     "audf": 29,
+     "duracao_quadros": 10,
+     "duracao_s": 0.167,
+     "acompanhamento": 0
+    },
+    {
+     "nota": "F5",
+     "hz_aprox": 683.5,
+     "audf": 22,
+     "duracao_quadros": 10,
+     "duracao_s": 0.167,
+     "acompanhamento": 0
+    },
+    {
+     "nota": "D5",
+     "hz_aprox": 582.2,
+     "audf": 26,
+     "duracao_quadros": 10,
+     "duracao_s": 0.167,
+     "acompanhamento": 31
+    },
+    {
+     "nota": "F5",
+     "hz_aprox": 683.5,
+     "audf": 22,
+     "duracao_quadros": 10,
+     "duracao_s": 0.167,
+     "acompanhamento": 0
+    },
+    {
+     "nota": "A5",
+     "hz_aprox": 873.3,
+     "audf": 17,
+     "duracao_quadros": 10,
+     "duracao_s": 0.167,
+     "acompanhamento": 0
+    },
+    {
+     "nota": "F5",
+     "hz_aprox": 683.5,
+     "audf": 22,
+     "duracao_quadros": 10,
+     "duracao_s": 0.167,
+     "acompanhamento": 31
+    },
+    {
+     "nota": "D5",
+     "hz_aprox": 582.2,
+     "audf": 26,
+     "duracao_quadros": 10,
+     "duracao_s": 0.167,
+     "acompanhamento": 0
+    },
+    {
+     "nota": "F5",
+     "hz_aprox": 683.5,
+     "audf": 22,
+     "duracao_quadros": 10,
+     "duracao_s": 0.167,
+     "acompanhamento": 0
+    },
+    {
+     "nota": "B4",
+     "hz_aprox": 491.2,
+     "audf": 31,
+     "duracao_quadros": 10,
+     "duracao_s": 0.167,
+     "acompanhamento": 31
+    },
+    {
+     "nota": "E5",
+     "hz_aprox": 655.0,
+     "audf": 23,
+     "duracao_quadros": 10,
+     "duracao_s": 0.167,
+     "acompanhamento": 0
+    },
+    {
+     "nota": "G#5",
+     "hz_aprox": 827.4,
+     "audf": 18,
+     "duracao_quadros": 10,
+     "duracao_s": 0.167,
+     "acompanhamento": 0
+    },
+    {
+     "nota": "E5",
+     "hz_aprox": 655.0,
+     "audf": 23,
+     "duracao_quadros": 10,
+     "duracao_s": 0.167,
+     "acompanhamento": 31
+    },
+    {
+     "nota": "B4",
+     "hz_aprox": 491.2,
+     "audf": 31,
+     "duracao_quadros": 10,
+     "duracao_s": 0.167,
+     "acompanhamento": 0
+    },
+    {
+     "nota": "E5",
+     "hz_aprox": 655.0,
+     "audf": 23,
+     "duracao_quadros": 10,
+     "duracao_s": 0.167,
+     "acompanhamento": 0
+    },
+    {
+     "nota": "A5",
+     "hz_aprox": 873.3,
+     "audf": 17,
+     "duracao_quadros": 60,
+     "duracao_s": 1.0,
+     "acompanhamento": 31
+    }
+   ]
+  }
+ }
+}
