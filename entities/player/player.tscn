@@ -1,12 +1,16 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://entities/player/player.gd" id="1_player"]
+[ext_resource type="Script" path="res://common/combate/hurtbox.gd" id="2_hurtbox"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_corpo"]
 size = Vector2(12, 12)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_golpe"]
 size = Vector2(24, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(12, 12)
 
 [node name="Player" type="CharacterBody2D"]
 motion_mode = 1
@@ -47,3 +51,22 @@ offset_top = -9.0
 offset_right = 32.0
 offset_bottom = 9.0
 color = Color(1, 1, 1, 0.6)
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_hurtbox")
+
+[node name="Forma" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_hurt")
+
+[node name="Escudo" type="Node2D" parent="."]
+visible = false
+
+[node name="Visual" type="ColorRect" parent="Escudo"]
+offset_left = 10.0
+offset_top = -10.0
+offset_right = 13.0
+offset_bottom = 10.0
+color = Color(0.6, 0.85, 1, 0.8)

@@ -6,10 +6,18 @@
 	"estamina_atraso_regeneracao": 0.5,
 	"custo_golpe": 48.0,
 	"custo_rolagem": 64.0,
-	"golpe_preparo": 0.10,
+	"golpe_preparo": 0.1,
 	"golpe_ativo": 0.12,
 	"golpe_recuperacao": 0.25,
 	"golpe_velocidade_multiplicador": 0.7,
 	"rolagem_duracao": 0.35,
-	"rolagem_velocidade": 190.0
+	"rolagem_velocidade": 190.0,
+	"vida_inicial": 6,
+	"custo_defender": 12.0,
+	"defesa_velocidade_multiplicador": 0.5,
+	"defesa_recarga": 0.25,
+	"parry_janela": 0.18,
+	"parry_estamina_devolvida": 30.0,
+	"custo_bloqueio_por_dano": 30.0,
+	"invulnerabilidade_apos_dano": 1.0
 }
