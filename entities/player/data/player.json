@@ -19,5 +19,12 @@
 	"parry_janela": 0.18,
 	"parry_estamina_devolvida": 30.0,
 	"custo_bloqueio_por_dano": 30.0,
-	"invulnerabilidade_apos_dano": 1.0
+	"invulnerabilidade_apos_dano": 1.0,
+	"pocoes_iniciais": 1,
+	"pocao_cura": 2,
+	"pocao_duracao": 0.9,
+	"pocao_velocidade_multiplicador": 0.4,
+	"hitstop_acerto": 0.06,
+	"hitstop_parry": 0.12,
+	"hitstop_dano": 0.1
 }

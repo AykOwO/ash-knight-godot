@@ -1,7 +1,8 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="PackedScene" path="res://entities/player/player.tscn" id="1_player"]
 
+[ext_resource type="PackedScene" path="res://ui/hud/hud.tscn" id="3_hud"]
 [ext_resource type="PackedScene" path="res://entities/enemies/boneco_treino/boneco_treino.tscn" id="2_boneco"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h"]
@@ -62,3 +63,5 @@ position = Vector2(240, 135)
 
 [node name="BonecoTreino" parent="." instance=ExtResource("2_boneco")]
 position = Vector2(340, 135)
+
+[node name="Hud" parent="." instance=ExtResource("3_hud")]

@@ -5,8 +5,9 @@ extends CharacterBody2D
 
 signal estamina_mudou(atual: float, maxima: float)
 signal vida_mudou(atual: int, maxima: int)
+signal pocoes_mudou(quantidade: int)
 
-enum Estado { LIVRE, GOLPE, ROLAGEM, DEFESA }
+enum Estado { LIVRE, GOLPE, ROLAGEM, DEFESA, BEBENDO }
 
 const ARQUIVO_DADOS := "res://entities/player/data/player.json"
 const PADRAO := {
@@ -31,6 +32,13 @@ const PADRAO := {
 	"parry_estamina_devolvida": 30.0,
 	"custo_bloqueio_por_dano": 30.0,
 	"invulnerabilidade_apos_dano": 1.0,
+	"pocoes_iniciais": 1,
+	"pocao_cura": 2,
+	"pocao_duracao": 0.9,
+	"pocao_velocidade_multiplicador": 0.4,
+	"hitstop_acerto": 0.06,
+	"hitstop_parry": 0.12,
+	"hitstop_dano": 0.1,
 }
 const COR_CHEIA := Color(0.85, 0.2, 0.15)
 const COR_VAZIA := Color(0.5, 0.5, 0.5)
@@ -43,6 +51,8 @@ var estado := Estado.LIVRE
 var direcao_olhando := Vector2.DOWN
 var estamina := 0.0
 var vida := 0
+var vida_maxima := 0
+var pocoes := 0
 var invulneravel := false  # durante a rolagem
 
 var _dados: Dictionary = PADRAO.duplicate()
@@ -51,6 +61,7 @@ var _atraso_regeneracao := 0.0
 var _parry_restante := 0.0
 var _recarga_defesa := 0.0
 var _inv_dano := 0.0
+var _bebida_id := 0
 
 @onready var corpo: ColorRect = $Corpo
 @onready var barra_estamina: ColorRect = $BarraEstamina
@@ -64,7 +75,9 @@ func _ready() -> void:
 	add_to_group("jogador")
 	_carregar_dados()
 	estamina = _n("estamina_maxima")
-	vida = int(_dados["vida_inicial"])
+	vida_maxima = int(_dados["vida_inicial"])
+	vida = vida_maxima
+	pocoes = int(_dados["pocoes_iniciais"])
 	golpe.area_entered.connect(_ao_golpe_acertar)
 	$Hurtbox.atingido.connect(_ao_ser_atingido)
 	_atualizar_visual()
@@ -78,6 +91,8 @@ func _physics_process(delta: float) -> void:
 		Estado.GOLPE:
 			# anda durante o golpe, mais devagar; o golpe segue na direção em que começou
 			velocity = entrada * _n("velocidade") * _n("golpe_velocidade_multiplicador")
+		Estado.BEBENDO:
+			velocity = entrada * _n("velocidade") * _n("pocao_velocidade_multiplicador")
 		Estado.DEFESA:
 			# anda devagar com o escudo erguido, sem virar (a direção fica a do início da defesa)
 			velocity = entrada * _n("velocidade") * _n("defesa_velocidade_multiplicador")
@@ -94,6 +109,8 @@ func _physics_process(delta: float) -> void:
 				_rolar(entrada)
 			elif Input.is_action_just_pressed("atacar") and _gastar(_n("custo_golpe")):
 				_golpear()
+			elif Input.is_action_just_pressed("pocao") and pocoes > 0 and vida < vida_maxima:
+				_beber()
 			elif Input.is_action_pressed("defender") and _recarga_defesa <= 0.0 \
 					and _gastar(_n("custo_defender")):
 				_defender()
@@ -157,6 +174,7 @@ func _ao_golpe_acertar(area: Area2D) -> void:
 		return
 	_acertados.append(area)
 	area.receber_golpe(int(_dados["dano"]), self)
+	HitStop.aplicar(_n("hitstop_acerto"))
 
 
 # --- rolagem -----------------------------------------------------------------
@@ -220,6 +238,7 @@ func _ao_ser_atingido(dano: int, atacante: Node) -> void:
 func _fazer_parry(atacante: Node) -> void:
 	estamina = minf(estamina + _n("parry_estamina_devolvida"), _n("estamina_maxima"))
 	_piscar(COR_ESCUDO_PARRY)
+	HitStop.aplicar(_n("hitstop_parry"))
 	if atacante.has_method("ser_aparado"):
 		atacante.ser_aparado()
 
@@ -230,11 +249,34 @@ func _piscar(cor: Color) -> void:
 	create_tween().tween_property(corpo, "modulate", volta, 0.15)
 
 
+# --- poção -------------------------------------------------------------------
+
+func _beber() -> void:
+	estado = Estado.BEBENDO
+	pocoes -= 1
+	pocoes_mudou.emit(pocoes)
+	_bebida_id += 1
+	var id := _bebida_id
+	corpo.modulate = Color(0.5, 1.0, 0.5)
+	await _esperar(_n("pocao_duracao"))
+	if id != _bebida_id:
+		return  # foi interrompida pelo dano
+	corpo.modulate = Color.WHITE
+	vida = mini(vida + int(_dados["pocao_cura"]), vida_maxima)
+	vida_mudou.emit(vida, vida_maxima)
+	estado = Estado.LIVRE
+
+
 # --- dano --------------------------------------------------------------------
 
 func _levar_dano(dano: int) -> void:
+	if estado == Estado.BEBENDO:  # dano interrompe a bebida e a poção se perde
+		_bebida_id += 1
+		corpo.modulate = Color.WHITE
+		estado = Estado.LIVRE
 	vida = maxi(vida - dano, 0)
-	vida_mudou.emit(vida, int(_dados["vida_inicial"]))
+	vida_mudou.emit(vida, vida_maxima)
+	HitStop.aplicar(_n("hitstop_dano"))
 	_inv_dano = _n("invulnerabilidade_apos_dano")
 	if vida <= 0:
 		_morrer()
