@@ -24,5 +24,10 @@ func _physics_process(delta: float) -> void:
 		get_tree().call_group("hud", "mostrar_chefe", self)
 
 
+## Para o HUD: a barra só aparece enquanto o chefe está em combate.
+func engajado() -> bool:
+	return estado != Estado.OCIOSO and estado != Estado.MORTO
+
+
 func nome() -> String:
 	return str(dados.get("nome", "Chefe"))

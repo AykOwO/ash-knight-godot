@@ -89,11 +89,15 @@ func coletar_chave(id: String) -> void:
 		_salvar()
 
 
-func _ao_chefe_morrer(inimigo: Inimigo) -> void:
-	var chefe := inimigo as Chefe
+func _ao_chefe_morrer(chefe: Node) -> void:
 	if chefe.id in _chefes_derrotados:
 		return
 	_chefes_derrotados.append(chefe.id)
+	if chefe.id == "dragao":
+		_salvar()
+		await get_tree().create_timer(2.5).timeout
+		get_tree().call_group("hud", "mostrar_vitoria")
+		return
 	jogador.pocoes_maximas += 1  # cada minichefe dá mais uma poção
 	jogador.pocoes += 1
 	jogador.pocoes_mudou.emit(jogador.pocoes)
@@ -122,12 +126,11 @@ func _soltar_chave(id: String, posicao: Vector2) -> void:
 
 func _preparar_chefes() -> void:
 	for no in get_tree().get_nodes_in_group("chefe"):
-		var chefe := no as Chefe
-		if chefe.id in _chefes_derrotados:
-			_soltar_chave(chefe.chave, chefe.global_position)  # larga de novo se a chave não foi pega
-			chefe.queue_free()
+		if no.id in _chefes_derrotados:
+			_soltar_chave(no.chave, no.global_position)  # larga de novo se a chave não foi pega
+			no.queue_free()
 		else:
-			chefe.morreu.connect(_ao_chefe_morrer)
+			no.morreu.connect(_ao_chefe_morrer)
 
 
 func _transicao(trocar: Callable) -> void:

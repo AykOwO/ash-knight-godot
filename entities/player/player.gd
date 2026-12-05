@@ -252,10 +252,12 @@ func _ao_ser_atingido(dano: int, atacante: Node) -> void:
 	if invulneravel or _inv_dano > 0.0:
 		return
 	var origem := atacante as Node2D
-	var da_frente := origem != null and \
-			direcao_olhando.dot((origem.global_position - global_position).normalized()) > 0.0
+	# zonas de ataque no chão (Dragão) não vêm "de um lado": o escudo vale de qualquer direção
+	var sem_direcao: bool = origem != null and origem.get("ignora_direcao") == true
+	var da_frente: bool = sem_direcao or (origem != null and
+			direcao_olhando.dot((origem.global_position - global_position).normalized()) > 0.0)
 	if estado == Estado.DEFESA and da_frente:
-		if _parry_restante > 0.0:
+		if _parry_restante > 0.0 and atacante.get("parryable") != false:
 			_fazer_parry(atacante)
 			return
 		var custo := _n("custo_bloqueio_por_dano") * dano
