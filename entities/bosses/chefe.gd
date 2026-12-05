@@ -5,6 +5,7 @@ extends Inimigo
 
 @export var id := ""     # identifica o chefe no save
 @export var chave := ""  # id da chave que ele larga
+@export var magia := ""  # id da magia que ele libera ao ser derrotado
 
 var _anunciado := false
 

@@ -7,9 +7,10 @@ signal estamina_mudou(atual: float, maxima: float)
 signal vida_mudou(atual: int, maxima: int)
 signal pocoes_mudou(quantidade: int)
 
-enum Estado { LIVRE, GOLPE, ROLAGEM, DEFESA, BEBENDO }
+enum Estado { LIVRE, GOLPE, ROLAGEM, DEFESA, BEBENDO, CONJURANDO }
 
 const ARQUIVO_DADOS := "res://entities/player/data/player.json"
+const ARQUIVO_MAGIAS := "res://entities/player/data/magias.json"
 const PADRAO := {
 	"velocidade": 90.0,
 	"dano": 1,
@@ -44,6 +45,7 @@ const COR_CHEIA := Color(0.85, 0.2, 0.15)
 const COR_VAZIA := Color(0.5, 0.5, 0.5)
 const COR_AVISO := Color(1.0, 0.65, 0.2)
 const COR_DEFESA := Color(0.6, 0.8, 1.0)
+const COR_MAGIA := Color(0.8, 0.5, 1.0)
 const COR_ESCUDO := Color(0.6, 0.85, 1.0, 0.8)
 const COR_ESCUDO_PARRY := Color(1.0, 0.95, 0.4, 0.95)
 
@@ -54,6 +56,10 @@ var vida := 0
 var vida_maxima := 0
 var pocoes := 0
 var pocoes_maximas := 0
+var mana := 0.0
+var mana_maxima := 100.0
+var magias_liberadas: Array[String] = []
+var magia_atual := 0
 var invulneravel := false  # durante a rolagem
 
 var _dados: Dictionary = PADRAO.duplicate()
@@ -63,6 +69,10 @@ var _parry_restante := 0.0
 var _recarga_defesa := 0.0
 var _inv_dano := 0.0
 var _bebida_id := 0
+var _magias: Dictionary = {}
+var _ordem_magias: Array = []
+var _atraso_mana := 0.0
+var _mult_conjura := 0.3
 
 @onready var corpo: ColorRect = $Corpo
 @onready var barra_estamina: ColorRect = $BarraEstamina
@@ -75,6 +85,7 @@ var _bebida_id := 0
 func _ready() -> void:
 	add_to_group("jogador")
 	_carregar_dados()
+	_carregar_magias()
 	estamina = _n("estamina_maxima")
 	vida_maxima = int(_dados["vida_inicial"])
 	vida = vida_maxima
@@ -93,6 +104,8 @@ func _physics_process(delta: float) -> void:
 		Estado.GOLPE:
 			# anda durante o golpe, mais devagar; o golpe segue na direção em que começou
 			velocity = entrada * _n("velocidade") * _n("golpe_velocidade_multiplicador")
+		Estado.CONJURANDO:
+			velocity = entrada * _n("velocidade") * _mult_conjura
 		Estado.BEBENDO:
 			velocity = entrada * _n("velocidade") * _n("pocao_velocidade_multiplicador")
 		Estado.DEFESA:
@@ -111,12 +124,17 @@ func _physics_process(delta: float) -> void:
 				_rolar(entrada)
 			elif Input.is_action_just_pressed("atacar") and _gastar(_n("custo_golpe")):
 				_golpear()
+			elif Input.is_action_just_pressed("magia_usar") and _pode_conjurar():
+				_conjurar()
 			elif Input.is_action_just_pressed("pocao") and pocoes > 0 and vida < vida_maxima:
 				_beber()
 			elif Input.is_action_pressed("defender") and _recarga_defesa <= 0.0 \
 					and _gastar(_n("custo_defender")):
 				_defender()
+			if Input.is_action_just_pressed("magia_trocar"):
+				_trocar_magia()
 			_regenerar(delta)
+	_regenerar_mana(delta)
 	move_and_slide()
 	_atualizar_visual()
 
@@ -127,6 +145,19 @@ func _carregar_dados() -> void:
 		_dados.merge(lido, true)
 	else:
 		push_warning("Não consegui ler %s; usando valores padrão." % ARQUIVO_DADOS)
+
+
+func _carregar_magias() -> void:
+	var lido = JSON.parse_string(FileAccess.get_file_as_string(ARQUIVO_MAGIAS))
+	if lido is Dictionary:
+		_magias = lido["magias"]
+		_ordem_magias = lido["ordem"]
+		mana_maxima = float(lido["mana_maxima"])
+		mana = mana_maxima
+		_dados["mana_regeneracao_por_segundo"] = lido["mana_regeneracao_por_segundo"]
+		_dados["mana_atraso_regeneracao"] = lido["mana_atraso_regeneracao"]
+	else:
+		push_warning("Não consegui ler %s" % ARQUIVO_MAGIAS)
 
 
 func _n(chave: String) -> float:
@@ -251,6 +282,59 @@ func _piscar(cor: Color) -> void:
 	create_tween().tween_property(corpo, "modulate", volta, 0.15)
 
 
+# --- magias ------------------------------------------------------------------
+
+func liberar_magia(id: String) -> void:
+	if id in magias_liberadas or not _magias.has(id):
+		return
+	magias_liberadas.append(id)
+	magias_liberadas.sort_custom(func(a: String, b: String): return _ordem_magias.find(a) < _ordem_magias.find(b))
+	magia_atual = magias_liberadas.find(id)  # a magia nova já vem selecionada
+
+
+func nome_magia_atual() -> String:
+	if magias_liberadas.is_empty():
+		return "nenhuma"
+	return str(_magias[magias_liberadas[magia_atual]]["nome"])
+
+
+func _trocar_magia() -> void:
+	if magias_liberadas.size() > 1:
+		magia_atual = (magia_atual + 1) % magias_liberadas.size()
+
+
+func _pode_conjurar() -> bool:
+	if magias_liberadas.is_empty():
+		return false
+	return mana >= float(_magias[magias_liberadas[magia_atual]]["custo"])
+
+
+func _regenerar_mana(delta: float) -> void:
+	if _atraso_mana > 0.0:
+		_atraso_mana -= delta
+		return
+	mana = minf(mana + _n("mana_regeneracao_por_segundo") * delta, mana_maxima)
+
+
+func _conjurar() -> void:
+	var dados: Dictionary = _magias[magias_liberadas[magia_atual]]
+	mana -= float(dados["custo"])
+	_atraso_mana = _n("mana_atraso_regeneracao")
+	estado = Estado.CONJURANDO
+	_mult_conjura = float(dados["velocidade_multiplicador"])
+	corpo.modulate = COR_MAGIA
+	var efeito := Magia.new()
+	if dados["seguir"]:
+		add_child(efeito)  # o sopro acompanha o cavaleiro
+	else:
+		get_parent().add_child(efeito)
+	efeito.iniciar(dados, global_position, direcao_olhando, self)
+	await _esperar(float(dados["conjura"]))
+	corpo.modulate = Color.WHITE
+	if estado == Estado.CONJURANDO:
+		estado = Estado.LIVRE
+
+
 # --- poção -------------------------------------------------------------------
 
 func _beber() -> void:
@@ -301,6 +385,7 @@ func _morrer() -> void:
 func restaurar() -> void:
 	vida = vida_maxima
 	estamina = _n("estamina_maxima")
+	mana = mana_maxima
 	pocoes = pocoes_maximas
 	estado = Estado.LIVRE
 	invulneravel = false

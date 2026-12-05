@@ -93,4 +93,5 @@ tamanho = Vector2(40, 16)
 [node name="Fogueira" parent="." instance=ExtResource("R_1")]
 position = Vector2(240, 120)
 id = "castelo"
+libera_magia = "sopro"
 

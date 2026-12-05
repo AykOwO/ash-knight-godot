@@ -1,0 +1,67 @@
+class_name Magia
+extends Area2D
+## Efeito de uma magia do cavaleiro: aparece como aviso (área transparente), fica ativo causando dano
+## e some. Tudo vem do JSON (`magias.json`). Magias com `intervalo_dano` > 0 causam dano em pulsos (sopro).
+
+var _dados: Dictionary = {}
+var _dono: Node
+var _acertados: Array[Area2D] = []
+
+var _visual := ColorRect.new()
+
+
+func iniciar(dados: Dictionary, posicao: Vector2, direcao: Vector2, dono: Node) -> void:
+	_dados = dados
+	_dono = dono
+	global_position = posicao
+	rotation = direcao.angle()
+	collision_layer = 8   # golpe_jogador
+	collision_mask = 16   # hurtbox_inimigo
+	monitoring = false
+	monitorable = false
+	var tamanho := Vector2(float(dados["tamanho"][0]), float(dados["tamanho"][1]))
+	var deslocamento := float(dados["deslocamento"])
+	var forma := CollisionShape2D.new()
+	var retangulo := RectangleShape2D.new()
+	retangulo.size = tamanho
+	forma.shape = retangulo
+	forma.position = Vector2(deslocamento, 0)
+	add_child(forma)
+	_visual.position = Vector2(deslocamento, 0) - tamanho / 2.0
+	_visual.size = tamanho
+	_visual.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_visual)
+	_executar()
+
+
+func _executar() -> void:
+	_visual.color = _cor("cor_aviso")
+	await get_tree().create_timer(float(_dados["aviso"]), true, true).timeout
+	_visual.color = _cor("cor_ativo")
+	monitoring = true
+	var intervalo := float(_dados["intervalo_dano"])
+	var duracao := float(_dados["ativo"])
+	var decorrido := 0.0
+	var proximo_pulso := 0.0
+	while decorrido < duracao:
+		if intervalo > 0.0 and decorrido >= proximo_pulso:
+			_acertados.clear()  # novo pulso: pode acertar de novo
+			proximo_pulso += intervalo
+		_golpear_sobrepostos()
+		await get_tree().physics_frame
+		decorrido += get_physics_process_delta_time()
+	queue_free()
+
+
+func _golpear_sobrepostos() -> void:
+	for area in get_overlapping_areas():
+		if area in _acertados or not area.has_method("receber_golpe"):
+			continue
+		_acertados.append(area)
+		area.receber_golpe(int(_dados["dano"]), _dono, str(_dados.get("tipo", "")))
+		HitStop.aplicar(0.05)
+
+
+func _cor(chave: String) -> Color:
+	var c: Array = _dados[chave]
+	return Color(float(c[0]), float(c[1]), float(c[2]), float(c[3]))

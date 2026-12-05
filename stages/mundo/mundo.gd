@@ -31,6 +31,8 @@ func _ready() -> void:
 	jogador.pocoes_maximas = int(salvo.get("pocoes_maximas", jogador.pocoes_maximas))
 	_chaves.assign(salvo.get("chaves", []))
 	_chefes_derrotados.assign(salvo.get("chefes_derrotados", []))
+	for id in salvo.get("magias", []):
+		jogador.liberar_magia(str(id))
 	jogador.restaurar()
 	if salvo.has("retorno"):
 		var r: Dictionary = salvo["retorno"]
@@ -56,6 +58,7 @@ func descansar(fogueira: Fogueira) -> void:
 	await _transicao(func():
 		_retorno = {"sala": _sala_id, "pos": fogueira.ponto_de_retorno()}
 		jogador.restaurar()
+		_aprender_magia(fogueira.libera_magia)
 		_salvar()
 		_carregar(_sala_id)
 		jogador.global_position = _retorno["pos"])
@@ -95,8 +98,16 @@ func _ao_chefe_morrer(inimigo: Inimigo) -> void:
 	jogador.pocoes += 1
 	jogador.pocoes_mudou.emit(jogador.pocoes)
 	get_tree().call_group("hud", "mensagem", "%s derrotado: +1 poção" % chefe.nome())
+	_aprender_magia(chefe.magia)
 	_soltar_chave(chefe.chave, chefe.global_position)
 	_salvar()
+
+
+func _aprender_magia(id: String) -> void:
+	if id == "" or id in jogador.magias_liberadas:
+		return
+	jogador.liberar_magia(id)
+	get_tree().call_group("hud", "mensagem", "Magia aprendida: %s (Q troca, R usa)" % jogador.nome_magia_atual())
 
 
 func _soltar_chave(id: String, posicao: Vector2) -> void:
@@ -158,6 +169,7 @@ func _salvar() -> void:
 		"pocoes_maximas": jogador.pocoes_maximas,
 		"chaves": _chaves,
 		"chefes_derrotados": _chefes_derrotados,
+		"magias": jogador.magias_liberadas,
 	}
 	if not _retorno.is_empty():
 		dados["retorno"] = {"sala": _retorno["sala"], "x": _retorno["pos"].x, "y": _retorno["pos"].y}

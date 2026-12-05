@@ -22,12 +22,11 @@ func _ready() -> void:
 	_jogador = get_tree().get_first_node_in_group("jogador") as Player
 	if _jogador == null:
 		return
-	_jogador.vida_mudou.connect(func(_a, _m): _atualizar())
-	_jogador.pocoes_mudou.connect(func(_a): _atualizar())
-	_atualizar()
 
 
 func _process(_delta: float) -> void:
+	if _jogador != null:
+		_atualizar()
 	if _chefe == null:
 		return
 	if not is_instance_valid(_chefe) or _chefe.estado == Inimigo.Estado.OCIOSO \
@@ -56,4 +55,6 @@ func mensagem(texto_novo: String) -> void:
 
 
 func _atualizar() -> void:
-	texto.text = "Vida %d/%d    Poções %d/%d" % [_jogador.vida, _jogador.vida_maxima, _jogador.pocoes, _jogador.pocoes_maximas]
+	texto.text = "Vida %d/%d    Poções %d/%d\nMana %d/%d    Magia: %s" % [
+		_jogador.vida, _jogador.vida_maxima, _jogador.pocoes, _jogador.pocoes_maximas,
+		_jogador.mana, _jogador.mana_maxima, _jogador.nome_magia_atual()]

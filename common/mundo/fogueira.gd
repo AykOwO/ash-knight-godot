@@ -4,6 +4,7 @@ extends StaticBody2D
 ## faz os inimigos voltarem e grava o jogo. Também é onde ele reaparece ao morrer.
 
 @export var id := ""
+@export var libera_magia := ""  # magia aprendida ao descansar aqui pela primeira vez
 
 var _jogador: Player
 var _tempo := 0.0
