@@ -1,0 +1,32 @@
+{
+	"nome": "Slime",
+	"vida": 2,
+	"velocidade": 28.0,
+	"deteccao": 120.0,
+	"descanso": 0.9,
+	"tempo_atordoado": 1.5,
+	"multiplicador_dano_atordoado": 2,
+	"animacoes": {
+		"parado": "idle",
+		"voar": "move",
+		"dano": "hit",
+		"morrer": "death"
+	},
+	"ciclo": [
+		"toque"
+	],
+	"ataques": {
+		"toque": {
+			"alcance": 13.0,
+			"aviso": 0.15,
+			"ativo": 0.2,
+			"dano": 1,
+			"avanco": 0.0,
+			"hitbox_tamanho": [
+				16,
+				16
+			],
+			"hitbox_deslocamento": 6.0
+		}
+	}
+}

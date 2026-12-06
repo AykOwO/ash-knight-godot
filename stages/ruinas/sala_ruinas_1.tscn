@@ -1,8 +1,9 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="PackedScene" path="res://common/mundo/porta.tscn" id="R_0"]
 [ext_resource type="PackedScene" path="res://common/mundo/fogueira.tscn" id="R_1"]
-[ext_resource type="PackedScene" path="res://entities/enemies/verme/verme.tscn" id="R_2"]
+[ext_resource type="PackedScene" path="res://entities/enemies/esqueleto/esqueleto.tscn" id="R_2"]
+[ext_resource type="PackedScene" path="res://entities/enemies/slime/slime.tscn" id="R_3"]
 [ext_resource type="Script" path="res://common/mundo/revestimento.gd" id="R_S"]
 [ext_resource type="Texture2D" path="res://entrega_arte/ruinas/cenario/larchrow-16x16-dungeon-tileset/Tiles/floor_dungeon_0.png" id="T_0"]
 [ext_resource type="Texture2D" path="res://entrega_arte/ruinas/cenario/larchrow-16x16-dungeon-tileset/Tiles/floor_dungeon_1.png" id="T_1"]
@@ -119,9 +120,12 @@ tamanho = Vector2(16, 40)
 position = Vector2(110, 200)
 id = "ruinas"
 
-[node name="Verme1" parent="." instance=ExtResource("R_2")]
-position = Vector2(300, 90)
+[node name="Slime1" parent="." instance=ExtResource("R_3")]
+position = Vector2(300, 70)
 
-[node name="Verme2" parent="." instance=ExtResource("R_2")]
-position = Vector2(300, 180)
+[node name="Slime2" parent="." instance=ExtResource("R_3")]
+position = Vector2(240, 200)
+
+[node name="Esqueleto1" parent="." instance=ExtResource("R_2")]
+position = Vector2(340, 140)
 

@@ -1,0 +1,33 @@
+{
+	"nome": "Esqueleto",
+	"vida": 4,
+	"velocidade": 40.0,
+	"deteccao": 140.0,
+	"descanso": 0.8,
+	"tempo_atordoado": 1.5,
+	"multiplicador_dano_atordoado": 2,
+	"flip": false,
+	"animacoes": {
+		"parado": "idle",
+		"voar": "walk",
+		"dano": "hit",
+		"morrer": "death"
+	},
+	"ciclo": [
+		"golpe"
+	],
+	"ataques": {
+		"golpe": {
+			"alcance": 20.0,
+			"aviso": 0.2,
+			"ativo": 0.18,
+			"dano": 1,
+			"avanco": 0.0,
+			"hitbox_tamanho": [
+				22,
+				20
+			],
+			"hitbox_deslocamento": 12.0
+		}
+	}
+}

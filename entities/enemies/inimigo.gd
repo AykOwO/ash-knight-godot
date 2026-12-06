@@ -14,6 +14,7 @@ const COR_ATORDOADO := Color(0.5, 0.85, 1.0)
 
 @export_file("*.json") var arquivo_dados: String
 @export var cor_normal := Color(0.4, 0.6, 0.3)
+@export var avisa_com_cor := true  # false: sem tom laranja antes de bater (inimigos comuns de arte pronta)
 
 var dados: Dictionary = {}
 var vida := 0
@@ -27,6 +28,7 @@ var _acertados: Array[Area2D] = []
 var _jogador: Node2D
 var _dir_ataque := Vector2.RIGHT
 var _ataque_atual: Dictionary = {}
+var _olhar := "down"  # para quem tem animações por direção (_left, _right...)
 var empurra := 0.0  # força do empurrão do ataque atual (lida pelo cavaleiro ao ser atingido)
 
 @onready var corpo: ColorRect = $Corpo
@@ -51,7 +53,7 @@ func _ready() -> void:
 	$Hurtbox.atingido.connect(_ao_ser_atingido)
 	if sprite != null:
 		corpo.visible = false
-		_tocar("dormir" if sprite.sprite_frames.has_animation("dormir") else "parado")
+		_tocar("dormir" if _achar_anim("dormir") != "" else "parado")
 	_atualizar_cor()
 
 
@@ -62,8 +64,16 @@ func _physics_process(_delta: float) -> void:
 			return
 	var para := _jogador.global_position - global_position
 	var distancia := para.length()
-	if sprite != null and estado != Estado.ATAQUE and estado != Estado.AVISO and absf(para.x) > 2.0:
-		sprite.flip_h = para.x < 0.0
+	if sprite != null and estado != Estado.ATAQUE and estado != Estado.AVISO and estado != Estado.MORTO:
+		if dados.get("flip", true):
+			if absf(para.x) > 2.0:
+				sprite.flip_h = para.x < 0.0
+		else:
+			var novo := ("right" if para.x > 0.0 else "left") if absf(para.x) > absf(para.y) \
+					else ("down" if para.y > 0.0 else "up")
+			if novo != _olhar:
+				_olhar = novo
+				_atualizar_arte()
 	match estado:
 		Estado.OCIOSO:
 			velocity = Vector2.ZERO
@@ -204,7 +214,7 @@ func _morrer() -> void:
 	$Hurtbox/Forma.set_deferred("disabled", true)
 	morreu.emit(self)
 	var t := create_tween()
-	if sprite != null and sprite.sprite_frames.has_animation("morrer"):
+	if _achar_anim("morrer") != "":
 		_tocar("morrer")
 		t.tween_interval(_duracao_anim("morrer"))
 	t.tween_property(self, "modulate:a", 0.0, 0.4)
@@ -234,7 +244,7 @@ func _atualizar_arte() -> void:
 		return
 	match estado:
 		Estado.AVISO:
-			sprite.modulate = COR_AVISO
+			sprite.modulate = COR_AVISO if avisa_com_cor else Color.WHITE
 		Estado.ATORDOADO:
 			sprite.modulate = COR_ATORDOADO
 		_:
@@ -245,30 +255,43 @@ func _atualizar_arte() -> void:
 		_tocar("parado")
 
 
+## Procura a animação pelo nome do jogo: troca pelo nome da arte (JSON "animacoes") e prefere a versão da direção.
+func _achar_anim(nome: String) -> String:
+	if sprite == null:
+		return ""
+	var arte: String = str(dados.get("animacoes", {}).get(nome, nome))
+	for candidata in [arte + "_" + _olhar, arte]:
+		if sprite.sprite_frames.has_animation(candidata):
+			return candidata
+	return ""
+
+
 func _tocar(nome: String) -> void:
-	if sprite != null and sprite.sprite_frames.has_animation(nome):
+	var anim := _achar_anim(nome)
+	if anim != "":
 		sprite.speed_scale = 1.0
-		if sprite.animation != nome or not sprite.is_playing():
-			sprite.play(nome)
+		if sprite.animation != anim or not sprite.is_playing():
+			sprite.play(anim)
 
 
 func _duracao_anim(nome: String) -> float:
+	var anim := _achar_anim(nome)
 	var q := sprite.sprite_frames
-	return q.get_frame_count(nome) / q.get_animation_speed(nome)
+	return q.get_frame_count(anim) / q.get_animation_speed(anim)
 
 
 ## A animação do ataque se estica para ocupar o aviso e o golpe (o aviso laranja é o tempo certo de reagir).
 func _tocar_ataque(a: Dictionary, aviso: float) -> void:
 	var nome := str(a.get("anim", ""))
-	if sprite == null or nome == "" or not sprite.sprite_frames.has_animation(nome):
+	if _achar_anim(nome) == "":
 		return
-	sprite.play(nome)
+	sprite.play(_achar_anim(nome))
 	sprite.speed_scale = _duracao_anim(nome) / maxf(aviso + float(a["ativo"]), 0.05)
 
 
 ## Inimigo parado que percebe o cavaleiro: acorda (se tiver animação) e depois persegue.
 func _despertar() -> void:
-	if sprite == null or not sprite.sprite_frames.has_animation("acordar"):
+	if _achar_anim("acordar") == "":
 		estado = Estado.PERSEGUE
 		_atualizar_cor()
 		return
