@@ -26,6 +26,7 @@ var _chaves_mostradas := ""
 func _ready() -> void:
 	add_to_group("hud")
 	_montar()
+	add_child(Pausa.new())
 	painel_chefe.visible = false
 	mensagem_label.visible = false
 	vitoria.visible = false

@@ -73,6 +73,7 @@ func _botao(rotulo: String, acao: Callable) -> Button:
 	var b := Button.new()
 	b.text = rotulo
 	b.pressed.connect(acao)
+	SonsUi.ligar(b)
 	_menu.add_child(b)
 	return b
 
