@@ -10,7 +10,6 @@ var _jogador: Player
 var _tempo := 0.0
 
 @onready var luz: PointLight2D = $Luz
-@onready var chama: ColorRect = $Chama
 @onready var aviso: Label = $Aviso
 
 
@@ -24,7 +23,6 @@ func _process(delta: float) -> void:
 	_tempo += delta
 	var tremor := 0.5 + 0.5 * sin(_tempo * 19.0) * sin(_tempo * 7.3)
 	luz.energy = 0.9 + 0.25 * tremor
-	chama.scale.y = 0.85 + 0.3 * tremor
 	if _jogador != null and Input.is_action_just_pressed("interagir") \
 			and _jogador.estado == Player.Estado.LIVRE:
 		var mundo := get_tree().get_first_node_in_group("mundo")

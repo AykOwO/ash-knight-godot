@@ -1,6 +1,11 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://common/mundo/fogueira.gd" id="1_fogueira"]
+
+[ext_resource type="Texture2D" path="res://entrega_arte/comum/fogueira/Bonvicio_Bonfire_1-0/Bonfire_1.png" id="T_1"]
+[ext_resource type="Texture2D" path="res://entrega_arte/comum/fogueira/Bonvicio_Bonfire_1-0/Bonfire_2.png" id="T_2"]
+[ext_resource type="Texture2D" path="res://entrega_arte/comum/fogueira/Bonvicio_Bonfire_1-0/Bonfire_3.png" id="T_3"]
+[ext_resource type="Texture2D" path="res://entrega_arte/comum/fogueira/Bonvicio_Bonfire_1-0/Bonfire_4.png" id="T_4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_base"]
 size = Vector2(12, 8)
@@ -20,23 +25,16 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_chama"]
+animations = [{"frames": [{"duration": 1.0, "texture": ExtResource("T_1")}, {"duration": 1.0, "texture": ExtResource("T_2")}, {"duration": 1.0, "texture": ExtResource("T_3")}, {"duration": 1.0, "texture": ExtResource("T_4")}], "loop": true, "name": &"default", "speed": 8.0}]
+
 [node name="Fogueira" type="StaticBody2D"]
 script = ExtResource("1_fogueira")
 
-[node name="Base" type="ColorRect" parent="."]
-offset_left = -7.0
-offset_top = -2.0
-offset_right = 7.0
-offset_bottom = 5.0
-color = Color(0.25, 0.15, 0.1, 1)
-
-[node name="Chama" type="ColorRect" parent="."]
-offset_left = -4.0
-offset_top = -12.0
-offset_right = 4.0
-offset_bottom = -2.0
-pivot_offset = Vector2(4, 10)
-color = Color(1, 0.55, 0.15, 1)
+[node name="Chama" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -16)
+sprite_frames = SubResource("SpriteFrames_chama")
+autoplay = "default"
 
 [node name="Colisao" type="CollisionShape2D" parent="."]
 position = Vector2(0, 1)
