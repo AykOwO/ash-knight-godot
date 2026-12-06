@@ -66,7 +66,7 @@ func mostrar_vitoria() -> void:
 
 func _unhandled_input(evento: InputEvent) -> void:
 	if vitoria.visible and evento.is_action_pressed("confirmar"):
-		get_tree().reload_current_scene()
+		get_tree().change_scene_to_file("res://stages/titulo/titulo.tscn")
 
 
 func mensagem(texto_novo: String) -> void:
