@@ -150,6 +150,7 @@ func _ir_para_inicio() -> void:
 
 
 func _carregar(sala: String) -> void:
+	get_tree().call_group("hud", "esconder_chefe")
 	if _sala_atual:
 		contenedor.remove_child(_sala_atual)
 		_sala_atual.queue_free()

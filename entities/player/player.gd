@@ -73,6 +73,7 @@ var _magias: Dictionary = {}
 var _ordem_magias: Array = []
 var _atraso_mana := 0.0
 var _mult_conjura := 0.3
+var _empurrao := Vector2.ZERO  # rajada de vento de inimigos; some sozinha
 
 @onready var corpo: ColorRect = $Corpo
 @onready var barra_estamina: ColorRect = $BarraEstamina
@@ -135,6 +136,8 @@ func _physics_process(delta: float) -> void:
 				_trocar_magia()
 			_regenerar(delta)
 	_regenerar_mana(delta)
+	velocity += _empurrao
+	_empurrao = _empurrao.move_toward(Vector2.ZERO, 700.0 * delta)
 	move_and_slide()
 	_atualizar_visual()
 
@@ -267,6 +270,8 @@ func _ao_ser_atingido(dano: int, atacante: Node) -> void:
 			_piscar(Color.WHITE)
 			return
 		estamina = 0.0  # guarda quebrada: leva o golpe
+	if origem != null and float(origem.get("empurra") if origem.get("empurra") != null else 0.0) > 0.0:
+		_empurrao = (global_position - origem.global_position).normalized() * float(origem.get("empurra"))
 	_levar_dano(dano)
 
 

@@ -31,7 +31,7 @@ func _process(_delta: float) -> void:
 		_atualizar()
 	if _chefe == null:
 		return
-	if not is_instance_valid(_chefe) or not _chefe.engajado():
+	if not is_instance_valid(_chefe) or not _chefe.is_inside_tree() or not _chefe.engajado():
 		painel_chefe.visible = false
 		_chefe = null
 		return
@@ -43,6 +43,12 @@ func mostrar_chefe(chefe: Node) -> void:
 	_chefe = chefe
 	nome_chefe.text = chefe.nome()
 	painel_chefe.visible = true
+
+
+## Chamado pelo mundo ao trocar de sala: a barra do chefe fica para trás.
+func esconder_chefe() -> void:
+	_chefe = null
+	painel_chefe.visible = false
 
 
 func mostrar_vitoria() -> void:

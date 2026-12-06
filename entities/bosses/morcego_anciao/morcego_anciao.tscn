@@ -1,0 +1,321 @@
+[gd_scene load_steps=200 format=3]
+
+[ext_resource type="Script" path="res://entities/bosses/chefe.gd" id="1_chefe"]
+[ext_resource type="Script" path="res://common/combate/hurtbox.gd" id="2_hurtbox"]
+[ext_resource type="Texture2D" path="res://entrega_arte/ruinas/minichefe/Bat/Bat with VFX/Bat-Attack1.png" id="T_Attack1"]
+[ext_resource type="Texture2D" path="res://entrega_arte/ruinas/minichefe/Bat/Bat with VFX/Bat-Attack2.png" id="T_Attack2"]
+[ext_resource type="Texture2D" path="res://entrega_arte/ruinas/minichefe/Bat/Bat with VFX/Bat-Die.png" id="T_Die"]
+[ext_resource type="Texture2D" path="res://entrega_arte/ruinas/minichefe/Bat/Bat with VFX/Bat-Hurt.png" id="T_Hurt"]
+[ext_resource type="Texture2D" path="res://entrega_arte/ruinas/minichefe/Bat/Bat with VFX/Bat-IdleFly.png" id="T_IdleFly"]
+[ext_resource type="Texture2D" path="res://entrega_arte/ruinas/minichefe/Bat/Bat with VFX/Bat-Sleep.png" id="T_Sleep"]
+[ext_resource type="Texture2D" path="res://entrega_arte/ruinas/minichefe/Bat/Bat with VFX/Bat-WakeUp.png" id="T_WakeUp"]
+
+[sub_resource type="RectangleShape2D" id="R_corpo"]
+size = Vector2(22, 22)
+
+[sub_resource type="RectangleShape2D" id="R_hurt"]
+size = Vector2(30, 30)
+
+[sub_resource type="AtlasTexture" id="A_Sleep_0"]
+atlas = ExtResource("T_Sleep")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_Sleep_1"]
+atlas = ExtResource("T_Sleep")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_Sleep_2"]
+atlas = ExtResource("T_Sleep")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_WakeUp_0"]
+atlas = ExtResource("T_WakeUp")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_WakeUp_1"]
+atlas = ExtResource("T_WakeUp")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_WakeUp_2"]
+atlas = ExtResource("T_WakeUp")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_WakeUp_3"]
+atlas = ExtResource("T_WakeUp")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_WakeUp_4"]
+atlas = ExtResource("T_WakeUp")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_WakeUp_5"]
+atlas = ExtResource("T_WakeUp")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_WakeUp_6"]
+atlas = ExtResource("T_WakeUp")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_WakeUp_7"]
+atlas = ExtResource("T_WakeUp")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_WakeUp_8"]
+atlas = ExtResource("T_WakeUp")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_WakeUp_9"]
+atlas = ExtResource("T_WakeUp")
+region = Rect2(576, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_WakeUp_10"]
+atlas = ExtResource("T_WakeUp")
+region = Rect2(640, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_WakeUp_11"]
+atlas = ExtResource("T_WakeUp")
+region = Rect2(704, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_WakeUp_12"]
+atlas = ExtResource("T_WakeUp")
+region = Rect2(768, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_WakeUp_13"]
+atlas = ExtResource("T_WakeUp")
+region = Rect2(832, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_WakeUp_14"]
+atlas = ExtResource("T_WakeUp")
+region = Rect2(896, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_WakeUp_15"]
+atlas = ExtResource("T_WakeUp")
+region = Rect2(960, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_IdleFly_0"]
+atlas = ExtResource("T_IdleFly")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_IdleFly_1"]
+atlas = ExtResource("T_IdleFly")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_IdleFly_2"]
+atlas = ExtResource("T_IdleFly")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_IdleFly_3"]
+atlas = ExtResource("T_IdleFly")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_IdleFly_4"]
+atlas = ExtResource("T_IdleFly")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_IdleFly_5"]
+atlas = ExtResource("T_IdleFly")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_IdleFly_6"]
+atlas = ExtResource("T_IdleFly")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_IdleFly_7"]
+atlas = ExtResource("T_IdleFly")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_IdleFly_8"]
+atlas = ExtResource("T_IdleFly")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_Attack1_0"]
+atlas = ExtResource("T_Attack1")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_Attack1_1"]
+atlas = ExtResource("T_Attack1")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_Attack1_2"]
+atlas = ExtResource("T_Attack1")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_Attack1_3"]
+atlas = ExtResource("T_Attack1")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_Attack1_4"]
+atlas = ExtResource("T_Attack1")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_Attack1_5"]
+atlas = ExtResource("T_Attack1")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_Attack1_6"]
+atlas = ExtResource("T_Attack1")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_Attack1_7"]
+atlas = ExtResource("T_Attack1")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_Attack2_0"]
+atlas = ExtResource("T_Attack2")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_Attack2_1"]
+atlas = ExtResource("T_Attack2")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_Attack2_2"]
+atlas = ExtResource("T_Attack2")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_Attack2_3"]
+atlas = ExtResource("T_Attack2")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_Attack2_4"]
+atlas = ExtResource("T_Attack2")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_Attack2_5"]
+atlas = ExtResource("T_Attack2")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_Attack2_6"]
+atlas = ExtResource("T_Attack2")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_Attack2_7"]
+atlas = ExtResource("T_Attack2")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_Attack2_8"]
+atlas = ExtResource("T_Attack2")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_Attack2_9"]
+atlas = ExtResource("T_Attack2")
+region = Rect2(576, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_Attack2_10"]
+atlas = ExtResource("T_Attack2")
+region = Rect2(640, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_Hurt_0"]
+atlas = ExtResource("T_Hurt")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_Hurt_1"]
+atlas = ExtResource("T_Hurt")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_Hurt_2"]
+atlas = ExtResource("T_Hurt")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_Hurt_3"]
+atlas = ExtResource("T_Hurt")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_Hurt_4"]
+atlas = ExtResource("T_Hurt")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_Die_0"]
+atlas = ExtResource("T_Die")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_Die_1"]
+atlas = ExtResource("T_Die")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_Die_2"]
+atlas = ExtResource("T_Die")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_Die_3"]
+atlas = ExtResource("T_Die")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_Die_4"]
+atlas = ExtResource("T_Die")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_Die_5"]
+atlas = ExtResource("T_Die")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_Die_6"]
+atlas = ExtResource("T_Die")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_Die_7"]
+atlas = ExtResource("T_Die")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_Die_8"]
+atlas = ExtResource("T_Die")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_Die_9"]
+atlas = ExtResource("T_Die")
+region = Rect2(576, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_Die_10"]
+atlas = ExtResource("T_Die")
+region = Rect2(640, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_Die_11"]
+atlas = ExtResource("T_Die")
+region = Rect2(704, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SF_bat"]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("A_Sleep_0")}, {"duration": 1.0, "texture": SubResource("A_Sleep_1")}, {"duration": 1.0, "texture": SubResource("A_Sleep_2")}], "loop": true, "name": &"dormir", "speed": 12.0}, {"frames": [{"duration": 1.0, "texture": SubResource("A_WakeUp_0")}, {"duration": 1.0, "texture": SubResource("A_WakeUp_1")}, {"duration": 1.0, "texture": SubResource("A_WakeUp_2")}, {"duration": 1.0, "texture": SubResource("A_WakeUp_3")}, {"duration": 1.0, "texture": SubResource("A_WakeUp_4")}, {"duration": 1.0, "texture": SubResource("A_WakeUp_5")}, {"duration": 1.0, "texture": SubResource("A_WakeUp_6")}, {"duration": 1.0, "texture": SubResource("A_WakeUp_7")}, {"duration": 1.0, "texture": SubResource("A_WakeUp_8")}, {"duration": 1.0, "texture": SubResource("A_WakeUp_9")}, {"duration": 1.0, "texture": SubResource("A_WakeUp_10")}, {"duration": 1.0, "texture": SubResource("A_WakeUp_11")}, {"duration": 1.0, "texture": SubResource("A_WakeUp_12")}, {"duration": 1.0, "texture": SubResource("A_WakeUp_13")}, {"duration": 1.0, "texture": SubResource("A_WakeUp_14")}, {"duration": 1.0, "texture": SubResource("A_WakeUp_15")}], "loop": false, "name": &"acordar", "speed": 12.0}, {"frames": [{"duration": 1.0, "texture": SubResource("A_IdleFly_0")}, {"duration": 1.0, "texture": SubResource("A_IdleFly_1")}, {"duration": 1.0, "texture": SubResource("A_IdleFly_2")}, {"duration": 1.0, "texture": SubResource("A_IdleFly_3")}, {"duration": 1.0, "texture": SubResource("A_IdleFly_4")}, {"duration": 1.0, "texture": SubResource("A_IdleFly_5")}, {"duration": 1.0, "texture": SubResource("A_IdleFly_6")}, {"duration": 1.0, "texture": SubResource("A_IdleFly_7")}, {"duration": 1.0, "texture": SubResource("A_IdleFly_8")}], "loop": true, "name": &"voar", "speed": 12.0}, {"frames": [{"duration": 1.0, "texture": SubResource("A_IdleFly_0")}, {"duration": 1.0, "texture": SubResource("A_IdleFly_1")}, {"duration": 1.0, "texture": SubResource("A_IdleFly_2")}, {"duration": 1.0, "texture": SubResource("A_IdleFly_3")}, {"duration": 1.0, "texture": SubResource("A_IdleFly_4")}, {"duration": 1.0, "texture": SubResource("A_IdleFly_5")}, {"duration": 1.0, "texture": SubResource("A_IdleFly_6")}, {"duration": 1.0, "texture": SubResource("A_IdleFly_7")}, {"duration": 1.0, "texture": SubResource("A_IdleFly_8")}], "loop": true, "name": &"parado", "speed": 12.0}, {"frames": [{"duration": 1.0, "texture": SubResource("A_Attack1_0")}, {"duration": 1.0, "texture": SubResource("A_Attack1_1")}, {"duration": 1.0, "texture": SubResource("A_Attack1_2")}, {"duration": 1.0, "texture": SubResource("A_Attack1_3")}, {"duration": 1.0, "texture": SubResource("A_Attack1_4")}, {"duration": 1.0, "texture": SubResource("A_Attack1_5")}, {"duration": 1.0, "texture": SubResource("A_Attack1_6")}, {"duration": 1.0, "texture": SubResource("A_Attack1_7")}], "loop": false, "name": &"ataque1", "speed": 12.0}, {"frames": [{"duration": 1.0, "texture": SubResource("A_Attack2_0")}, {"duration": 1.0, "texture": SubResource("A_Attack2_1")}, {"duration": 1.0, "texture": SubResource("A_Attack2_2")}, {"duration": 1.0, "texture": SubResource("A_Attack2_3")}, {"duration": 1.0, "texture": SubResource("A_Attack2_4")}, {"duration": 1.0, "texture": SubResource("A_Attack2_5")}, {"duration": 1.0, "texture": SubResource("A_Attack2_6")}, {"duration": 1.0, "texture": SubResource("A_Attack2_7")}, {"duration": 1.0, "texture": SubResource("A_Attack2_8")}, {"duration": 1.0, "texture": SubResource("A_Attack2_9")}, {"duration": 1.0, "texture": SubResource("A_Attack2_10")}], "loop": false, "name": &"ataque2", "speed": 12.0}, {"frames": [{"duration": 1.0, "texture": SubResource("A_Hurt_0")}, {"duration": 1.0, "texture": SubResource("A_Hurt_1")}, {"duration": 1.0, "texture": SubResource("A_Hurt_2")}, {"duration": 1.0, "texture": SubResource("A_Hurt_3")}, {"duration": 1.0, "texture": SubResource("A_Hurt_4")}], "loop": false, "name": &"dano", "speed": 12.0}, {"frames": [{"duration": 1.0, "texture": SubResource("A_Die_0")}, {"duration": 1.0, "texture": SubResource("A_Die_1")}, {"duration": 1.0, "texture": SubResource("A_Die_2")}, {"duration": 1.0, "texture": SubResource("A_Die_3")}, {"duration": 1.0, "texture": SubResource("A_Die_4")}, {"duration": 1.0, "texture": SubResource("A_Die_5")}, {"duration": 1.0, "texture": SubResource("A_Die_6")}, {"duration": 1.0, "texture": SubResource("A_Die_7")}, {"duration": 1.0, "texture": SubResource("A_Die_8")}, {"duration": 1.0, "texture": SubResource("A_Die_9")}, {"duration": 1.0, "texture": SubResource("A_Die_10")}, {"duration": 1.0, "texture": SubResource("A_Die_11")}], "loop": false, "name": &"morrer", "speed": 12.0}]
+
+[node name="MorcegoAnciao" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 7
+motion_mode = 1
+script = ExtResource("1_chefe")
+arquivo_dados = "res://entities/bosses/morcego_anciao/data/morcego_anciao.json"
+id = "morcego_anciao"
+chave = "ruinas"
+magia = "garra"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SF_bat")
+animation = &"dormir"
+
+[node name="Corpo" type="ColorRect" parent="."]
+visible = false
+offset_left = -14.0
+offset_top = -14.0
+offset_right = 14.0
+offset_bottom = 14.0
+
+[node name="Colisao" type="CollisionShape2D" parent="."]
+shape = SubResource("R_corpo")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_hurtbox")
+
+[node name="Forma" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("R_hurt")
+
+[node name="Ataque" type="Area2D" parent="."]
+collision_layer = 64
+collision_mask = 32
+monitoring = false
+monitorable = false
+
+[node name="Forma" type="CollisionShape2D" parent="Ataque"]
+
+[node name="Visual" type="ColorRect" parent="Ataque"]
+visible = false
+color = Color(1, 0.2, 0.2, 0.5)

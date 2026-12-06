@@ -27,11 +27,13 @@ var _acertados: Array[Area2D] = []
 var _jogador: Node2D
 var _dir_ataque := Vector2.RIGHT
 var _ataque_atual: Dictionary = {}
+var empurra := 0.0  # força do empurrão do ataque atual (lida pelo cavaleiro ao ser atingido)
 
 @onready var corpo: ColorRect = $Corpo
 @onready var ataque: Area2D = $Ataque
 @onready var ataque_forma: CollisionShape2D = $Ataque/Forma
 @onready var ataque_visual: ColorRect = $Ataque/Visual
+@onready var sprite := get_node_or_null("Sprite") as AnimatedSprite2D  # opcional: arte animada
 
 
 func _ready() -> void:
@@ -47,6 +49,9 @@ func _ready() -> void:
 	ataque_forma.shape = RectangleShape2D.new()  # uma forma própria por inimigo
 	ataque.area_entered.connect(_ao_ataque_acertar)
 	$Hurtbox.atingido.connect(_ao_ser_atingido)
+	if sprite != null:
+		corpo.visible = false
+		_tocar("dormir" if sprite.sprite_frames.has_animation("dormir") else "parado")
 	_atualizar_cor()
 
 
@@ -57,11 +62,13 @@ func _physics_process(_delta: float) -> void:
 			return
 	var para := _jogador.global_position - global_position
 	var distancia := para.length()
+	if sprite != null and estado != Estado.ATAQUE and estado != Estado.AVISO and absf(para.x) > 2.0:
+		sprite.flip_h = para.x < 0.0
 	match estado:
 		Estado.OCIOSO:
 			velocity = Vector2.ZERO
 			if distancia <= float(dados["deteccao"]):
-				estado = Estado.PERSEGUE
+				_despertar()
 		Estado.PERSEGUE:
 			var proximo := _proximo_ataque()
 			if distancia <= float(_dados_ataque(proximo)["alcance"]):
@@ -93,11 +100,13 @@ func _atacar(nome: String) -> void:
 	var id := _acao_id
 	_ciclo_i += 1
 	_ataque_atual = a
+	empurra = float(a.get("empurra", 0.0))
 	_acertados.clear()
 	_dir_ataque = (_jogador.global_position - global_position).normalized()
 	_preparar_hitbox(a)
 	estado = Estado.AVISO
 	_atualizar_cor()
+	_tocar_ataque(a, float(a["aviso"]) * _fator("aviso"))
 	await _esperar(float(a["aviso"]) * _fator("aviso"))
 	if id != _acao_id:
 		return  # aparado ou morto durante o aviso
@@ -111,10 +120,11 @@ func _atacar(nome: String) -> void:
 		return
 	_desligar_hitbox()
 	estado = Estado.DESCANSO
-	await _esperar(float(dados["descanso"]) * _fator("descanso"))
+	await _esperar(float(a.get("descanso", dados["descanso"])) * _fator("descanso"))
 	if id != _acao_id:
 		return
 	estado = Estado.PERSEGUE
+	_atualizar_cor()
 
 
 ## Multiplicador da fase atual (o JSON pode ter "fases": [{"vida_ate": 0.5, "aviso": 0.8, "descanso": 0.6}]).
@@ -161,6 +171,7 @@ func ser_aparado() -> void:
 	_desligar_hitbox()
 	estado = Estado.ATORDOADO
 	_atualizar_cor()
+	_tocar("dano")
 	await _esperar(float(dados["tempo_atordoado"]))
 	if id == _acao_id and estado == Estado.ATORDOADO:
 		estado = Estado.PERSEGUE
@@ -193,11 +204,17 @@ func _morrer() -> void:
 	$Hurtbox/Forma.set_deferred("disabled", true)
 	morreu.emit(self)
 	var t := create_tween()
+	if sprite != null and sprite.sprite_frames.has_animation("morrer"):
+		_tocar("morrer")
+		t.tween_interval(_duracao_anim("morrer"))
 	t.tween_property(self, "modulate:a", 0.0, 0.4)
 	t.tween_callback(queue_free)
 
 
 func _atualizar_cor() -> void:
+	if sprite != null:
+		_atualizar_arte()
+		return
 	if _piscando:
 		corpo.color = Color.WHITE
 		return
@@ -208,6 +225,61 @@ func _atualizar_cor() -> void:
 			corpo.color = COR_ATORDOADO
 		_:
 			corpo.color = cor_normal
+
+
+## Com arte animada: a cor vira um tom sobre o sprite (laranja = aviso, azul = atordoado).
+func _atualizar_arte() -> void:
+	if _piscando:
+		sprite.modulate = Color(3, 3, 3)
+		return
+	match estado:
+		Estado.AVISO:
+			sprite.modulate = COR_AVISO
+		Estado.ATORDOADO:
+			sprite.modulate = COR_ATORDOADO
+		_:
+			sprite.modulate = Color.WHITE
+	if estado == Estado.PERSEGUE:
+		_tocar("voar")
+	elif estado == Estado.DESCANSO:
+		_tocar("parado")
+
+
+func _tocar(nome: String) -> void:
+	if sprite != null and sprite.sprite_frames.has_animation(nome):
+		sprite.speed_scale = 1.0
+		if sprite.animation != nome or not sprite.is_playing():
+			sprite.play(nome)
+
+
+func _duracao_anim(nome: String) -> float:
+	var q := sprite.sprite_frames
+	return q.get_frame_count(nome) / q.get_animation_speed(nome)
+
+
+## A animação do ataque se estica para ocupar o aviso e o golpe (o aviso laranja é o tempo certo de reagir).
+func _tocar_ataque(a: Dictionary, aviso: float) -> void:
+	var nome := str(a.get("anim", ""))
+	if sprite == null or nome == "" or not sprite.sprite_frames.has_animation(nome):
+		return
+	sprite.play(nome)
+	sprite.speed_scale = _duracao_anim(nome) / maxf(aviso + float(a["ativo"]), 0.05)
+
+
+## Inimigo parado que percebe o cavaleiro: acorda (se tiver animação) e depois persegue.
+func _despertar() -> void:
+	if sprite == null or not sprite.sprite_frames.has_animation("acordar"):
+		estado = Estado.PERSEGUE
+		_atualizar_cor()
+		return
+	_acao_id += 1
+	var id := _acao_id
+	estado = Estado.DESCANSO
+	_tocar("acordar")
+	await _esperar(_duracao_anim("acordar"))
+	if id == _acao_id and estado == Estado.DESCANSO:
+		estado = Estado.PERSEGUE
+		_atualizar_cor()
 
 
 func _esperar(segundos: float) -> void:
