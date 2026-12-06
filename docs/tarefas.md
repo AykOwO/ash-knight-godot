@@ -63,18 +63,18 @@ Se um pacote vier em ZIP, **descompacte** na pasta certa. Se vier misturado (cen
 ## Pedro: RUÍNAS + INTERFACE
 
 ### Ruínas
-- [ ] **Cenário:** tileset de chão e parede de ruínas (pedra velha, colunas quebradas, musgo), fundo/parallax, portas.
-- [ ] **Coisas de cenário (props):** estátuas, colunas, tochas, vasos, caixas, grades, entulho.
-- [ ] **Inimigos comuns:** de 3 a 4 tipos. Idealmente com quadros de **parado, andar, atacar, levar dano e morrer**. Quanto mais fracos que a caverna, melhor, porque a ruína é o primeiro caminho.
-- [ ] **Minichefe das ruínas:** 2 ou 3 candidatos, **maiores** que os inimigos comuns (uns 64 a 96 px). É o primeiro chefe, então que seja um pouco menos assustador. **Com os quadros de ataque e o rascunho de ataques em `ATAQUES.md`** (ver a seção "Ataques").
-- [ ] **Itens:** a **chave** que o minichefe larga (versão das ruínas), um **baú** ou algo que brilhe no chão, e uma **poção de cura**.
-- [ ] **Fogueira** (comum ao jogo todo, em `comum/fogueira/`): uma que tenha chama animada.
+- [x] ~~**Cenário:** tileset de chão e parede de ruínas (pedra velha, colunas quebradas, musgo), fundo/parallax, portas.~~
+- [x] ~~**Coisas de cenário (props):** estátuas, colunas, tochas, vasos, caixas, grades, entulho.~~
+- [x] ~~**Inimigos comuns:** de 3 a 4 tipos. Idealmente com quadros de **parado, andar, atacar, levar dano e morrer**. Quanto mais fracos que a caverna, melhor, porque a ruína é o primeiro caminho.~~
+- [x] ~~**Minichefe das ruínas:** 2 ou 3 candidatos, **maiores** que os inimigos comuns (uns 64 a 96 px). É o primeiro chefe, então que seja um pouco menos assustador. **Com os quadros de ataque e o rascunho de ataques em `ATAQUES.md`** (ver a seção "Ataques").~~
+- [x] ~~**Itens:** a **chave** que o minichefe larga (versão das ruínas), um **baú** ou algo que brilhe no chão, e uma **poção de cura**.~~
+- [x] ~~**Fogueira** (comum ao jogo todo, em `comum/fogueira/`): uma que tenha chama animada.~~
 
 ### Interface (em `comum/interface/`)
-- [ ] **Molduras e fundos** dos menus (título, pausa), no clima dark fantasy.
-- [ ] **Barras:** vida, estamina e mana do cavaleiro; **barra de vida do chefe** (comprida, fica embaixo da tela).
-- [ ] **Ícones:** poção de cura (e quantas restam), as 3 magias (garra, mandíbula, sopro de fogo) e a chave.
-- [ ] **Fonte** de texto que combine (pixel ou medieval). Verifiquem a licença da fonte também.
+- [x] ~~**Molduras e fundos** dos menus (título, pausa), no clima dark fantasy.~~
+- [x] ~~**Barras:** vida, estamina e mana do cavaleiro; **barra de vida do chefe** (comprida, fica embaixo da tela).~~
+- [x] ~~**Ícones:** poção de cura (e quantas restam), as 3 magias (garra, mandíbula, sopro de fogo) e a chave.~~
+- [x] ~~**Fonte** de texto que combine (pixel ou medieval). Verifiquem a licença da fonte também.~~
 
 ---
 

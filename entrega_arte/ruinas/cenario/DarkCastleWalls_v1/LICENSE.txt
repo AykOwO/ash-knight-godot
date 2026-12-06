@@ -1,0 +1,24 @@
+Dark Castle Walls (working title) - License
+
+Copyright (c) 2026 Ahmet Hakan Gümüş. All rights reserved.
+
+If you got this on the Unity Asset Store, the Asset Store EULA governs the sale and this
+file only supplements it.
+
+You may:
+- Use these assets in any number of commercial and non-commercial projects.
+- Modify them for use in your own projects.
+- Keep using them forever. The license never expires, and it does not end when you stop
+  buying updates or when the product is removed from a store.
+
+Attribution is required. Credit the author in your project, for example in the credits
+screen, the store page or the readme, with a line like this:
+
+    Castle wall and floor tiles by Ahmet Hakan Gümüş
+
+You may not:
+- Resell, redistribute or share the assets or modified versions of them as an asset pack,
+  tileset, template or any other standalone product, free or paid.
+- Upload them to a public repository or asset sharing site.
+
+The assets are provided "as is", without warranty of any kind.

@@ -1,0 +1,100 @@
+==================================================
+CRÉDITOS DE ARTE — PEDRO (RUÍNAS, FOGUEIRA E UI)
+Projeto: Ash Knight
+==================================================
+
+--- PASTA: entrega_arte/ruinas/cenario/ ---
+
+1. 16x16 Dungeon Tileset: Pixel-Art Walls, Traps, Pools, Crypt & Treasure
+- Autor: larchrow
+- Link: https://larchrow.itch.io/larchrow-16x16-dungeon-tileset
+- Licença: LICENSE (Larchrow) — Royalty-free para uso comercial e não comercial em jogos. Crédito opcional. Proibido revender/redistribuir isoladamente.
+- Uso: Cenário de ruínas (chão, paredes com musgo, porta de chefe) e props (estátuas, colunas, tochas, vasos, caixas, grades, entulho, baús).
+- Observações técnicas: Tiles 16x16, perspectiva Top-Down, inclui TileSet .tres para Godot 4. Sem uso de IA.
+
+2. Dark Fantasy Castle Walls and Floor
+- Autor: Ahmet Hakan Gümüş (AhmetHakanGumus)
+- Link: https://ahmethakangumus.itch.io/castle-wall-and-floor
+- Licença: Uso comercial e não comercial sem limite de tempo. Atribuição obrigatória: "Castle wall and floor tiles by Ahmet Hakan Gümüş". Proibido revender/redistribuir.
+- Uso: Complemento de paredes quebradas, ruínas e chão de pedra.
+- Observações técnicas: Tiles 16x16, perspectiva Top-Down (usar os sprite sheets PNG). Marcado como "AI Assisted".
+
+--- PASTA: entrega_arte/ruinas/inimigos/ ---
+
+3. 16x16 Characters & Monsters: Animated Top-Down RPG Sprites
+- Autor: larchrow
+- Link: https://larchrow.itch.io/larchrow-16x16-characters-monsters
+- Licença: LICENSE (Larchrow) — Royalty-free para uso comercial e não comercial em jogos. Crédito opcional. Proibido revender/redistribuir.
+- Uso: Inimigos comuns das ruínas (Morcego, Slime, Esqueleto e Golem).
+- Observações técnicas: Sprites 16x16 (menores que os 32-48 px padrão), perspectiva Top-Down, inclui SpriteFrames .tres para Godot 4. Possui animações de parado, andar, dano e morte (não possui quadros de ataque) a ideia seria o monstro encostar e dar dano. Sem uso de IA.
+
+--- PASTA: entrega_arte/ruinas/minichefe/ ---
+
+4. Dark Fantasy Enemies Asset Pack (versão gratuita — Bat)
+- Autor: monopixelart
+- Link: https://monopixelart.itch.io/dark-fantasy-enemies-asset-pack
+- Licença: Grátis para uso comercial e não comercial em projetos. Proibido revender, redistribuir ou modificar.
+- Uso: Candidato a minichefe das ruínas (Morcego / Bat).
+- Observações técnicas: Sprite 64x64 px em PNG. Possui animações completas: Idle fly, Fly, Hurt, Die, Attack1, Attack2, Idle Sleep e Wake up (com e sem VFX branco de dano).
+
+--- PASTA: entrega_arte/ruinas/itens/ ---
+
+5. Kyrise's Free 16x16 RPG Icon Pack
+- Autor: Kyrise
+- Link: https://kyrise.itch.io/kyrises-free-16x16-rpg-icon-pack
+- Licença: CC BY 4.0 (atribuição obrigatória: "Kyrise's Free 16x16 RPG Icon Pack © 2018 by Kyrise, CC BY 4.0").
+- Uso: Poção de cura, chave das ruínas e itens extras.
+- Observações técnicas: PNGs individuais e spritesheets em 16x16, 32x32 e 48x48.
+
+(Obs.: Baús fechados/abertos, chaves e poções adicionais também estão no pacote "16x16 Dungeon Tileset" da larchrow.)
+
+--- PASTA: entrega_arte/comum/fogueira/ ---
+
+6. Pixel-art Bonfire (Bonvicio_Bonfire_1-0)
+- Autor: bonvicio
+- Link: https://bonvicio.itch.io/pixel-art-bonfire
+- Licença: Livre para uso em projetos ("use it wherever you want").
+- Uso: Fogueira animada (ponto de descanso/save).
+
+--- PASTA: entrega_arte/comum/interface/ ---
+
+7. Ironcrypt Dark Fantasy Pixel UI - Free Sample
+- Autor: indietoolsmith
+- Link: https://indietoolsmith.itch.io/ironcrypt-dark-fantasy-pixel-ui-free-sample
+- Licença: CC0 1.0 Universal (sem exigência de atribuição).
+- Uso: Molduras, painéis 9-slice e botões de menu no estilo dark fantasy (inclui 6 efeitos sonoros de UI em OGG).
+- Observações técnicas: Base 16x16 (1x e 4x) + nine_slice.json. Gerado por código assistido por IA (sem IA gerativa de imagem/áudio).
+
+8. Pixel HUD Free: Health Bar, Hearts & Coin
+- Autor: khurdbeen
+- Link: https://khurdbeen.itch.io/pixel-hud-free
+- Licença: CC0 1.0 Universal (sem exigência de atribuição).
+- Uso: Barras de vida, mana, estamina (ajustando cor do preenchimento) e barra de vida do chefe (via 9-slice).
+- Observações técnicas: PNGs 1x, 2x e 4x + hud.json com margens 9-slice e camadas separadas de moldura e preenchimento. Script Python feito com auxílio de IA (sem IA gerativa de imagem).
+
+9. Free Pixel Art Skill Icons Pack
+- Autor: Quintino Pixels
+- Link: https://quintino-pixels.itch.io/free-pixel-art-skill-icons-pack
+- Licença: CC BY 4.0 (Creative Commons Attribution v4.0 International).
+- Uso: Ícones das 3 magias (garra, mandíbula e sopro de fogo).
+- Observações técnicas: Tamanhos 24x24, 48x48 e 96x96. Sem uso de IA.
+
+10. RPG Ability Icons (100 Ability/Skill Icons)
+- Autor: frosty_rabbid
+- Link: https://frosty-rabbid.itch.io/rpg-ability-icons
+- Licença: CC0 1.0 Universal.
+- Uso: Opção adicional/complementar de ícones para as 3 magias.
+- Observações técnicas: Ícones individuais em 24x24 px. Sem uso de IA.
+
+11. Kyrise's Free 16x16 RPG Icon Pack
+- Autor: Kyrise
+- Link: https://kyrise.itch.io/kyrises-free-16x16-rpg-icon-pack
+- Licença: CC BY 4.0.
+- Uso: Ícones de poção de cura e chave na HUD.
+
+12. GLYPH:STATE Micro
+- Autor: R-EqualsMe
+- Link: https://r-equalsme.itch.io/glyphstate-micro
+- Licença: Grátis para uso comercial e não comercial em projetos. Proibido redistribuir os arquivos da fonte isoladamente (LICENSE.txt).
+- Uso: Fonte gótica pixel art para HUD, menus, contadores de poção e números de dano.
+- Observações técnicas: 8 px, suporte completo a acentos em português, números tabulares, TTF + FontFile pronto para Godot 4. Marcado como "AI Assisted".
