@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://bi8vpe573fcul"
+path="res://.godot/imported/glyphstate_micro.fnt-7a17d469863e6a193be67b77131cc6fa.fontdata"
+
+[deps]
+
+source_file="res://entrega_arte/comum/interface/GLYPH-STATE-Micro-1.0/bmfont/glyphstate_micro.fnt"
+dest_files=["res://.godot/imported/glyphstate_micro.fnt-7a17d469863e6a193be67b77131cc6fa.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

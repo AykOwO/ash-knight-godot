@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://gw3ci4hqgbrq"
+
+[deps]
+
+files=["res://entrega_arte/ruinas/inimigos/larchrow-16x16-characters-monsters/animation_index.group.translation", "res://entrega_arte/ruinas/inimigos/larchrow-16x16-characters-monsters/animation_index.animation.translation", "res://entrega_arte/ruinas/inimigos/larchrow-16x16-characters-monsters/animation_index.action.translation", "res://entrega_arte/ruinas/inimigos/larchrow-16x16-characters-monsters/animation_index.direction.translation", "res://entrega_arte/ruinas/inimigos/larchrow-16x16-characters-monsters/animation_index.frames.translation", "res://entrega_arte/ruinas/inimigos/larchrow-16x16-characters-monsters/animation_index.fps.translation", "res://entrega_arte/ruinas/inimigos/larchrow-16x16-characters-monsters/animation_index.loop.translation", "res://entrega_arte/ruinas/inimigos/larchrow-16x16-characters-monsters/animation_index.sheet.translation", "res://entrega_arte/ruinas/inimigos/larchrow-16x16-characters-monsters/animation_index.row.translation", "res://entrega_arte/ruinas/inimigos/larchrow-16x16-characters-monsters/animation_index.sheet.translation", "res://entrega_arte/ruinas/inimigos/larchrow-16x16-characters-monsters/animation_index.combined.translation", "res://entrega_arte/ruinas/inimigos/larchrow-16x16-characters-monsters/animation_index.combined.translation"]
+
+source_file="res://entrega_arte/ruinas/inimigos/larchrow-16x16-characters-monsters/animation_index.csv"
+dest_files=["res://entrega_arte/ruinas/inimigos/larchrow-16x16-characters-monsters/animation_index.group.translation", "res://entrega_arte/ruinas/inimigos/larchrow-16x16-characters-monsters/animation_index.animation.translation", "res://entrega_arte/ruinas/inimigos/larchrow-16x16-characters-monsters/animation_index.action.translation", "res://entrega_arte/ruinas/inimigos/larchrow-16x16-characters-monsters/animation_index.direction.translation", "res://entrega_arte/ruinas/inimigos/larchrow-16x16-characters-monsters/animation_index.frames.translation", "res://entrega_arte/ruinas/inimigos/larchrow-16x16-characters-monsters/animation_index.fps.translation", "res://entrega_arte/ruinas/inimigos/larchrow-16x16-characters-monsters/animation_index.loop.translation", "res://entrega_arte/ruinas/inimigos/larchrow-16x16-characters-monsters/animation_index.sheet.translation", "res://entrega_arte/ruinas/inimigos/larchrow-16x16-characters-monsters/animation_index.row.translation", "res://entrega_arte/ruinas/inimigos/larchrow-16x16-characters-monsters/animation_index.sheet.translation", "res://entrega_arte/ruinas/inimigos/larchrow-16x16-characters-monsters/animation_index.combined.translation", "res://entrega_arte/ruinas/inimigos/larchrow-16x16-characters-monsters/animation_index.combined.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

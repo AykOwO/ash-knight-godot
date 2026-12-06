@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://b5b1ac4dq02o1"
+
+[deps]
+
+files=["res://entrega_arte/ruinas/cenario/larchrow-16x16-dungeon-tileset/tile_index.name.translation", "res://entrega_arte/ruinas/cenario/larchrow-16x16-dungeon-tileset/tile_index.column.translation", "res://entrega_arte/ruinas/cenario/larchrow-16x16-dungeon-tileset/tile_index.row.translation", "res://entrega_arte/ruinas/cenario/larchrow-16x16-dungeon-tileset/tile_index.category.translation", "res://entrega_arte/ruinas/cenario/larchrow-16x16-dungeon-tileset/tile_index.group.translation", "res://entrega_arte/ruinas/cenario/larchrow-16x16-dungeon-tileset/tile_index.solid.translation", "res://entrega_arte/ruinas/cenario/larchrow-16x16-dungeon-tileset/tile_index.animation.translation"]
+
+source_file="res://entrega_arte/ruinas/cenario/larchrow-16x16-dungeon-tileset/tile_index.csv"
+dest_files=["res://entrega_arte/ruinas/cenario/larchrow-16x16-dungeon-tileset/tile_index.name.translation", "res://entrega_arte/ruinas/cenario/larchrow-16x16-dungeon-tileset/tile_index.column.translation", "res://entrega_arte/ruinas/cenario/larchrow-16x16-dungeon-tileset/tile_index.row.translation", "res://entrega_arte/ruinas/cenario/larchrow-16x16-dungeon-tileset/tile_index.category.translation", "res://entrega_arte/ruinas/cenario/larchrow-16x16-dungeon-tileset/tile_index.group.translation", "res://entrega_arte/ruinas/cenario/larchrow-16x16-dungeon-tileset/tile_index.solid.translation", "res://entrega_arte/ruinas/cenario/larchrow-16x16-dungeon-tileset/tile_index.animation.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true
