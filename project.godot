@@ -26,6 +26,10 @@ window/size/window_width_override=1440
 window/size/window_height_override=810
 window/stretch/mode="viewport"
 
+[gui]
+
+theme/custom="res://entrega_arte/comum/interface/GLYPH-STATE-Micro-1.0/godot/glyph_state_micro/glyph_state_micro_theme.tres"
+
 [input]
 
 mover_esquerda={

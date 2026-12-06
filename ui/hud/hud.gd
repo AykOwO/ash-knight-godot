@@ -1,22 +1,31 @@
 extends CanvasLayer
-## HUD provisório (texto + barra do chefe). O HUD de verdade, em forma de espada, vem depois.
+## HUD: corações (vida), barra de mana, poções, chaves e barra do chefe, com a arte do pixel-hud-free e dos ícones Kyrise.
 
-const LARGURA_BARRA := 316.0
+const LARGURA_BARRA := 320.0
+const ICONES := "res://entrega_arte/comum/interface/pixel-hud-free/1x/icons/"
+const KYRISE := "res://entrega_arte/ruinas/itens/Kyrise's 16x16 RPG Icon Pack - V1.3/icons/16x16/"
+const CHAVE_ICONE := {"ruinas": "key_01d.png", "caverna": "key_01e.png"}
 
-@onready var texto: Label = $Texto
 @onready var painel_chefe: Control = $Chefe
 @onready var nome_chefe: Label = $Chefe/Nome
-@onready var vida_chefe: ColorRect = $Chefe/Vida
 @onready var mensagem_label: Label = $Mensagem
 @onready var vitoria: Control = $Vitoria
 
 var _jogador: Player
 var _chefe: Node  # Chefe ou Dragao: precisa de nome(), engajado(), vida e vida_maxima
 var _mensagem_id := 0
+var _coracoes: Array[TextureRect] = []
+var _barra_mana: Barra
+var _barra_chefe: Barra
+var _label_magia: Label
+var _label_pocoes: Label
+var _chaves_box: HBoxContainer
+var _chaves_mostradas := ""
 
 
 func _ready() -> void:
 	add_to_group("hud")
+	_montar()
 	painel_chefe.visible = false
 	mensagem_label.visible = false
 	vitoria.visible = false
@@ -35,7 +44,7 @@ func _process(_delta: float) -> void:
 		painel_chefe.visible = false
 		_chefe = null
 		return
-	vida_chefe.size.x = LARGURA_BARRA * float(_chefe.vida) / float(_chefe.vida_maxima)
+	_barra_chefe.definir(float(_chefe.vida) / float(_chefe.vida_maxima))
 
 
 ## Chamado pelo chefe quando entra em combate.
@@ -70,7 +79,63 @@ func mensagem(texto_novo: String) -> void:
 		mensagem_label.visible = false
 
 
+func _montar() -> void:
+	var caixa := VBoxContainer.new()
+	caixa.position = Vector2(6, 6)
+	caixa.add_theme_constant_override("separation", 3)
+	add_child(caixa)
+	var linha_vida := HBoxContainer.new()
+	linha_vida.add_theme_constant_override("separation", 0)
+	caixa.add_child(linha_vida)
+	for i in 8:  # até 8 corações (16 de vida); os que não existem ficam escondidos
+		var c := TextureRect.new()
+		c.custom_minimum_size = Vector2(16, 16)
+		linha_vida.add_child(c)
+		_coracoes.append(c)
+	var linha_mana := HBoxContainer.new()
+	linha_mana.add_theme_constant_override("separation", 4)
+	caixa.add_child(linha_mana)
+	_barra_mana = Barra.new()
+	linha_mana.add_child(_barra_mana)
+	_barra_mana.configurar("mana", 64)
+	_label_magia = Label.new()
+	linha_mana.add_child(_label_magia)
+	var linha_pocao := HBoxContainer.new()
+	linha_pocao.add_theme_constant_override("separation", 2)
+	caixa.add_child(linha_pocao)
+	var icone := TextureRect.new()
+	icone.texture = load(KYRISE + "potion_02a.png")
+	linha_pocao.add_child(icone)
+	_label_pocoes = Label.new()
+	linha_pocao.add_child(_label_pocoes)
+	_chaves_box = HBoxContainer.new()
+	_chaves_box.position = Vector2(440, 6)
+	add_child(_chaves_box)
+	_barra_chefe = Barra.new()
+	_barra_chefe.position = Vector2(80, 246)
+	painel_chefe.add_child(_barra_chefe)
+	_barra_chefe.configurar("health", LARGURA_BARRA)
+
+
 func _atualizar() -> void:
-	texto.text = "Vida %d/%d    Poções %d/%d\nMana %d/%d    Magia: %s" % [
-		_jogador.vida, _jogador.vida_maxima, _jogador.pocoes, _jogador.pocoes_maximas,
-		_jogador.mana, _jogador.mana_maxima, _jogador.nome_magia_atual()]
+	var meio := int(ceil(_jogador.vida_maxima / 2.0))
+	for i in _coracoes.size():
+		var c := _coracoes[i]
+		c.visible = i < meio
+		var resto := _jogador.vida - i * 2
+		var nome := "heart_full" if resto >= 2 else ("heart_half" if resto == 1 else "heart_empty")
+		c.texture = load(ICONES + nome + ".png")
+	_barra_mana.definir(float(_jogador.mana) / float(_jogador.mana_maxima))
+	_label_magia.text = _jogador.nome_magia_atual()
+	_label_pocoes.text = "x%d" % _jogador.pocoes
+	var mundo := get_tree().get_first_node_in_group("mundo")
+	var chaves: Array = mundo.get("_chaves") if mundo != null and mundo.get("_chaves") != null else []
+	var chave_txt := ",".join(PackedStringArray(chaves))
+	if chave_txt != _chaves_mostradas:
+		_chaves_mostradas = chave_txt
+		for f in _chaves_box.get_children():
+			f.queue_free()
+		for k in chaves:
+			var t := TextureRect.new()
+			t.texture = load(KYRISE + str(CHAVE_ICONE.get(k, "key_01a.png")))
+			_chaves_box.add_child(t)
