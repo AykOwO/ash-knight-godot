@@ -8,6 +8,7 @@ static func ligar(botao: Button) -> void:
 	var p := AudioStreamPlayer.new()
 	p.process_mode = Node.PROCESS_MODE_ALWAYS
 	p.volume_db = -8.0
+	p.bus = "Efeitos"
 	botao.add_child(p)
 	botao.focus_entered.connect(func(): _tocar(p, "ui_hover.ogg"))
 	botao.pressed.connect(func(): _tocar(p, "ui_confirm.ogg"))

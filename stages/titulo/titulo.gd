@@ -18,6 +18,7 @@ Aparar no instante do golpe inimigo atordoa o inimigo."""
 
 var _menu: VBoxContainer
 var _painel_controles: Control
+var _painel_som: PainelSom
 
 
 func _ready() -> void:
@@ -53,6 +54,7 @@ func _ready() -> void:
 		primeiro = _botao("Continuar", _continuar)
 	var novo := _botao("Novo jogo", _novo_jogo)
 	_botao("Controles", _mostrar_controles)
+	_botao("Som", _mostrar_som)
 	_botao("Sair", func(): get_tree().quit())
 	(primeiro if primeiro != null else novo).grab_focus()
 
@@ -67,6 +69,13 @@ func _ready() -> void:
 	texto.size = Vector2(420, 240)
 	texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_painel_controles.add_child(texto)
+
+	_painel_som = PainelSom.new()
+	add_child(_painel_som)
+	_painel_som.fechado.connect(func():
+		_menu.visible = true
+		_menu.get_child(0).grab_focus())
+	Sons.tocar_musica("musica_ambiente")
 
 
 func _botao(rotulo: String, acao: Callable) -> Button:
@@ -90,6 +99,11 @@ func _novo_jogo() -> void:
 func _mostrar_controles() -> void:
 	_painel_controles.visible = true
 	_menu.visible = false
+
+
+func _mostrar_som() -> void:
+	_menu.visible = false
+	_painel_som.abrir()
 
 
 func _unhandled_input(evento: InputEvent) -> void:

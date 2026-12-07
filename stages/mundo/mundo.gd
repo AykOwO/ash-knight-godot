@@ -21,6 +21,7 @@ var _chefes_derrotados: Array[String] = []
 
 func _ready() -> void:
 	add_to_group("mundo")
+	Sons.tocar_musica("musica_ambiente")
 	var dados = JSON.parse_string(FileAccess.get_file_as_string(ARQUIVO))
 	if not dados is Dictionary:
 		push_error("Não consegui ler %s" % ARQUIVO)
@@ -43,9 +44,15 @@ func _ready() -> void:
 		_ir_para_inicio()
 
 
+## Id da sala atual (ex.: "caverna_1"). Usado para escolher o som dos passos.
+func sala_id() -> String:
+	return _sala_id
+
+
 func ir_para(sala: String, entrada: String) -> void:
 	if _ocupado or not _salas.has(sala):
 		return
+	Sons.tocar("porta_trocar_sala", -6.0)
 	await _transicao(func():
 		_carregar(sala)
 		_colocar_na_entrada(entrada))
@@ -111,6 +118,7 @@ func _aprender_magia(id: String) -> void:
 	if id == "" or id in jogador.magias_liberadas:
 		return
 	jogador.liberar_magia(id)
+	Sons.tocar("item_pegar", -4.0)
 	get_tree().call_group("hud", "mensagem", "Magia aprendida: %s (Q troca, R usa)" % jogador.nome_magia_atual())
 
 

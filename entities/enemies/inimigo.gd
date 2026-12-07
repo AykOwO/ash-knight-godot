@@ -117,10 +117,22 @@ func _atacar(nome: String) -> void:
 	estado = Estado.AVISO
 	_atualizar_cor()
 	_tocar_ataque(a, float(a["aviso"]) * _fator("aviso"))
+	var som_aviso := str(a.get("som_aviso", ""))
+	if som_aviso == "" and avisa_com_cor and (int(a["dano"]) > 0 or a.has("projetil")):
+		som_aviso = "aviso_ataque"  # o aviso laranja também avisa com som
+	if som_aviso != "":
+		Sons.tocar_em(som_aviso, global_position, -6.0)
 	await _esperar(float(a["aviso"]) * _fator("aviso"))
 	if id != _acao_id:
 		return  # aparado ou morto durante o aviso
 	estado = Estado.ATAQUE
+	var som_ataque := str(a.get("som_ataque", ""))
+	if som_ataque == "" and int(a["dano"]) > 0:
+		som_ataque = "inimigo_ataque"
+	if som_ataque != "":
+		Sons.tocar_em(som_ataque, global_position, -4.0)
+	if a.has("projetil"):
+		_disparar(a["projetil"])
 	if int(a["dano"]) > 0:
 		ataque.monitoring = true
 		ataque_visual.visible = true
@@ -158,6 +170,21 @@ func _preparar_hitbox(a: Dictionary) -> void:
 	ataque_visual.offset_right = deslocamento + tamanho.x / 2.0
 	ataque_visual.offset_top = -tamanho.y / 2.0
 	ataque_visual.offset_bottom = tamanho.y / 2.0
+
+
+## Ataque de tiro: o JSON do ataque traz "projetil" (velocidade, dano, tempo, origem, textura).
+## Opcional: "quantidade" e "abertura" (graus) para um leque de tiros.
+func _disparar(p: Dictionary) -> void:
+	var n := int(p.get("quantidade", 1))
+	var abertura := deg_to_rad(float(p.get("abertura", 0.0)))
+	for i in n:
+		var dir := _dir_ataque
+		if n > 1:
+			dir = _dir_ataque.rotated(lerpf(-abertura / 2.0, abertura / 2.0, float(i) / float(n - 1)))
+		var tiro := Projetil.new()
+		get_parent().add_child(tiro)
+		tiro.global_position = global_position + dir * float(p.get("origem", 16.0))
+		tiro.iniciar(dir, float(p["velocidade"]), int(p["dano"]), float(p.get("tempo", 2.0)), str(p.get("textura", "")))
 
 
 func _desligar_hitbox() -> void:
@@ -198,6 +225,7 @@ func _ao_ser_atingido(dano: int, _origem: Node) -> void:
 	if vida <= 0:
 		_morrer()
 		return
+	Sons.tocar_em(_som("dano", "inimigo_dano"), global_position, -5.0)
 	_piscando = true
 	_atualizar_cor()
 	await _esperar(0.1)
@@ -205,7 +233,13 @@ func _ao_ser_atingido(dano: int, _origem: Node) -> void:
 	_atualizar_cor()
 
 
+## Som de dano ou de morte: o JSON pode trazer "sons": {"dano": ..., "morte": ...}.
+func _som(chave: String, padrao: String) -> String:
+	return str(dados.get("sons", {}).get(chave, padrao))
+
+
 func _morrer() -> void:
+	Sons.tocar_em(_som("morte", "inimigo_morte"), global_position, -3.0)
 	estado = Estado.MORTO
 	_acao_id += 1
 	velocity = Vector2.ZERO

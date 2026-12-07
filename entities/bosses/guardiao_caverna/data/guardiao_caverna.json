@@ -1,18 +1,23 @@
 {
 	"nome": "Guardião da Caverna",
-	"vida": 12,
-	"velocidade": 38.0,
-	"deteccao": 180.0,
+	"vida": 16,
+	"velocidade": 34.0,
+	"deteccao": 200.0,
 	"descanso": 0.9,
 	"tempo_atordoado": 1.6,
 	"multiplicador_dano_atordoado": 2,
+	"animacoes": {
+		"parado": "idle",
+		"voar": "walk",
+		"dano": "hit",
+		"morrer": "death"
+	},
 	"ciclo": [
-		"mordida",
-		"salto",
-		"mordida",
-		"varredura",
-		"finta",
-		"salto"
+		"raio",
+		"teia",
+		"investida",
+		"pancada",
+		"recuo"
 	],
 	"fases": [
 		{
@@ -27,53 +32,99 @@
 		}
 	],
 	"ataques": {
-		"mordida": {
-			"alcance": 34.0,
-			"aviso": 0.6,
-			"ativo": 0.12,
-			"dano": 1,
-			"avanco": 0.0,
-			"hitbox_tamanho": [
-				28,
-				24
-			],
-			"hitbox_deslocamento": 20.0
-		},
-		"salto": {
-			"alcance": 90.0,
-			"aviso": 0.7,
-			"ativo": 0.3,
-			"dano": 2,
-			"avanco": 190.0,
-			"hitbox_tamanho": [
-				28,
-				28
-			],
-			"hitbox_deslocamento": 10.0
-		},
-		"varredura": {
-			"alcance": 40.0,
-			"aviso": 0.75,
+		"raio": {
+			"anim": "raio",
+			"alcance": 170.0,
+			"aviso": 0.8,
 			"ativo": 0.2,
-			"dano": 1,
-			"avanco": 0.0,
-			"hitbox_tamanho": [
-				56,
-				36
-			],
-			"hitbox_deslocamento": 24.0
-		},
-		"finta": {
-			"alcance": 60.0,
-			"aviso": 0.45,
-			"ativo": 0.0,
 			"dano": 0,
 			"avanco": 0.0,
 			"hitbox_tamanho": [
 				0,
 				0
 			],
-			"hitbox_deslocamento": 0.0
+			"hitbox_deslocamento": 0.0,
+			"projetil": {
+				"velocidade": 150.0,
+				"dano": 2,
+				"tempo": 2.2,
+				"origem": 20.0,
+				"textura": "res://entrega_arte/caverna/minichefe/raio.png"
+			},
+			"som_aviso": "guardiao_raio_carga",
+			"som_ataque": "guardiao_raio_disparo"
+		},
+		"teia": {
+			"anim": "teia",
+			"alcance": 140.0,
+			"aviso": 0.75,
+			"ativo": 0.2,
+			"dano": 0,
+			"avanco": 0.0,
+			"hitbox_tamanho": [
+				0,
+				0
+			],
+			"hitbox_deslocamento": 0.0,
+			"projetil": {
+				"velocidade": 95.0,
+				"dano": 1,
+				"tempo": 2.4,
+				"origem": 22.0,
+				"quantidade": 3,
+				"abertura": 40.0,
+				"textura": "res://entrega_arte/caverna/minichefe/teia.png"
+			},
+			"som_ataque": "guardiao_teia"
+		},
+		"investida": {
+			"anim": "investida",
+			"alcance": 110.0,
+			"aviso": 0.7,
+			"ativo": 0.35,
+			"dano": 2,
+			"empurra": 120.0,
+			"avanco": 190.0,
+			"hitbox_tamanho": [
+				40,
+				44
+			],
+			"hitbox_deslocamento": 14.0,
+			"som_ataque": "guardiao_investida"
+		},
+		"pancada": {
+			"anim": "pancada",
+			"alcance": 48.0,
+			"aviso": 0.9,
+			"ativo": 0.2,
+			"dano": 2,
+			"empurra": 240.0,
+			"avanco": 0.0,
+			"hitbox_tamanho": [
+				84,
+				84
+			],
+			"hitbox_deslocamento": 0.0,
+			"som_aviso": "guardiao_pancada_carga",
+			"som_ataque": "guardiao_pancada"
+		},
+		"recuo": {
+			"anim": "recuo",
+			"alcance": 70.0,
+			"aviso": 0.35,
+			"ativo": 0.35,
+			"dano": 0,
+			"avanco": -100.0,
+			"hitbox_tamanho": [
+				0,
+				0
+			],
+			"hitbox_deslocamento": 0.0,
+			"som_ataque": "guardiao_recuo"
 		}
+	},
+	"sons": {
+		"dano": "guardiao_dano",
+		"morte": "minichefe_derrotado"
 	}
 }

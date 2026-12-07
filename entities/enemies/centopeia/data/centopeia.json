@@ -1,0 +1,70 @@
+{
+	"nome": "Centopeia",
+	"vida": 8,
+	"velocidade": 40.0,
+	"deteccao": 170.0,
+	"descanso": 0.9,
+	"tempo_atordoado": 1.5,
+	"multiplicador_dano_atordoado": 2,
+	"animacoes": {
+		"parado": "idle",
+		"voar": "walk",
+		"dano": "hit",
+		"morrer": "death"
+	},
+	"ciclo": [
+		"golpe",
+		"avanco",
+		"recuo",
+		"avanco"
+	],
+	"ataques": {
+		"golpe": {
+			"anim": "golpe",
+			"alcance": 25.5,
+			"aviso": 0.5,
+			"ativo": 0.14,
+			"dano": 2,
+			"avanco": 0.0,
+			"hitbox_tamanho": [
+				24.0,
+				16.5
+			],
+			"hitbox_deslocamento": 18.0,
+			"som_ataque": "centopeia_mordida"
+		},
+		"avanco": {
+			"anim": "avanco",
+			"alcance": 78.8,
+			"aviso": 0.6,
+			"ativo": 0.3,
+			"dano": 1,
+			"empurra": 70.0,
+			"avanco": 200.0,
+			"hitbox_tamanho": [
+				25.5,
+				15.0
+			],
+			"hitbox_deslocamento": 12.0,
+			"som_ataque": "centopeia_avanco"
+		},
+		"recuo": {
+			"anim": "recuo",
+			"alcance": 56.2,
+			"aviso": 0.35,
+			"ativo": 0.3,
+			"dano": 0,
+			"avanco": -110.0,
+			"hitbox_tamanho": [
+				0.0,
+				0.0
+			],
+			"hitbox_deslocamento": 0.0,
+			"som_ataque": "centopeia_recuo"
+		}
+	},
+	"sons": {
+		"dano": "centopeia_dano",
+		"morte": "centopeia_morte"
+	}
+}

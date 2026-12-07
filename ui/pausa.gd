@@ -4,6 +4,7 @@ extends Control
 
 var _menu: VBoxContainer
 var _controles: Control
+var _painel_som: PainelSom
 
 
 func _ready() -> void:
@@ -28,7 +29,11 @@ func _ready() -> void:
 	add_child(_menu)
 	_botao("Continuar", _fechar)
 	_botao("Controles", _ver_controles)
+	_botao("Som", _ver_som)
 	_botao("Voltar ao título", _ao_titulo)
+	_painel_som = PainelSom.new()
+	add_child(_painel_som)
+	_painel_som.fechado.connect(_voltar_do_controles)
 	_controles = ColorRect.new()
 	(_controles as ColorRect).color = Color(0.05, 0.03, 0.04, 0.97)
 	_controles.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -81,6 +86,11 @@ func _fechar() -> void:
 func _ver_controles() -> void:
 	_controles.visible = true
 	_menu.visible = false
+
+
+func _ver_som() -> void:
+	_menu.visible = false
+	_painel_som.abrir()
 
 
 func _voltar_do_controles() -> void:

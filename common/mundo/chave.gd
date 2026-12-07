@@ -22,6 +22,7 @@ func _process(delta: float) -> void:
 func _ao_entrar(corpo: Node2D) -> void:
 	if not corpo is Player:
 		return
+	Sons.tocar("chave_pegar", -4.0)
 	var mundo := get_tree().get_first_node_in_group("mundo")
 	if mundo:
 		mundo.coletar_chave(id)

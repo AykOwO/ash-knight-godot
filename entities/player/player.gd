@@ -127,8 +127,12 @@ func _physics_process(delta: float) -> void:
 				_golpear()
 			elif Input.is_action_just_pressed("magia_usar") and _pode_conjurar():
 				_conjurar()
+			elif Input.is_action_just_pressed("magia_usar") and not magias_liberadas.is_empty():
+				Sons.tocar("magia_sem_mana", -4.0)
 			elif Input.is_action_just_pressed("pocao") and pocoes > 0 and vida < vida_maxima:
 				_beber()
+			elif Input.is_action_just_pressed("pocao") and pocoes <= 0:
+				Sons.tocar("pocao_vazia", -8.0)
 			elif Input.is_action_pressed("defender") and _recarga_defesa <= 0.0 \
 					and _gastar(_n("custo_defender")):
 				_defender()
@@ -175,6 +179,8 @@ func _gastar(custo: float) -> bool:
 	return true
 
 
+
+
 func _regenerar(delta: float) -> void:
 	if _atraso_regeneracao > 0.0:
 		_atraso_regeneracao -= delta
@@ -195,6 +201,7 @@ func _golpear() -> void:
 	corpo.modulate = COR_AVISO  # aviso: o golpe vem aí
 	await _esperar(_n("golpe_preparo"))
 	corpo.modulate = Color.WHITE
+	Sons.tocar("espada_golpe_ar", -4.0, 0.06)
 	golpe.monitoring = true
 	golpe_visual.visible = true
 	await _esperar(_n("golpe_ativo"))
@@ -210,6 +217,7 @@ func _ao_golpe_acertar(area: Area2D) -> void:
 		return
 	_acertados.append(area)
 	area.receber_golpe(int(_dados["dano"]), self)
+	Sons.tocar("espada_acerta_carne", -3.0, 0.08)
 	HitStop.aplicar(_n("hitstop_acerto"))
 
 
@@ -223,6 +231,7 @@ func _rolar(entrada: Vector2) -> void:
 		direcao_olhando = entrada.normalized()
 	velocity = direcao_olhando * _n("rolagem_velocidade")
 	corpo.modulate = Color(1, 1, 1, 0.45)
+	Sons.tocar("rolagem", -5.0, 0.05)
 	await _esperar(_n("rolagem_duracao"))
 	velocity = Vector2.ZERO
 	corpo.modulate = Color.WHITE
@@ -268,6 +277,7 @@ func _ao_ser_atingido(dano: int, atacante: Node) -> void:
 			estamina -= custo
 			_atraso_regeneracao = _n("estamina_atraso_regeneracao")
 			_piscar(Color.WHITE)
+			Sons.tocar("defender", -3.0, 0.05)
 			return
 		estamina = 0.0  # guarda quebrada: leva o golpe
 	if origem != null and float(origem.get("empurra") if origem.get("empurra") != null else 0.0) > 0.0:
@@ -278,6 +288,7 @@ func _ao_ser_atingido(dano: int, atacante: Node) -> void:
 func _fazer_parry(atacante: Node) -> void:
 	estamina = minf(estamina + _n("parry_estamina_devolvida"), _n("estamina_maxima"))
 	_piscar(COR_ESCUDO_PARRY)
+	Sons.tocar("parry", -2.0)
 	HitStop.aplicar(_n("hitstop_parry"))
 	if atacante.has_method("ser_aparado"):
 		atacante.ser_aparado()
@@ -308,6 +319,7 @@ func nome_magia_atual() -> String:
 func _trocar_magia() -> void:
 	if magias_liberadas.size() > 1:
 		magia_atual = (magia_atual + 1) % magias_liberadas.size()
+		Sons.tocar("magia_trocar", -8.0)
 
 
 func _pode_conjurar() -> bool:
@@ -351,6 +363,7 @@ func _beber() -> void:
 	_bebida_id += 1
 	var id := _bebida_id
 	corpo.modulate = Color(0.5, 1.0, 0.5)
+	Sons.tocar("pocao_beber", -6.0)
 	await _esperar(_n("pocao_duracao"))
 	if id != _bebida_id:
 		return  # foi interrompida pelo dano
@@ -373,9 +386,12 @@ func _levar_dano(dano: int) -> void:
 	_inv_dano = _n("invulnerabilidade_apos_dano")
 	if vida <= 0:
 		_morrer()
+	else:
+		Sons.tocar("dano_jogador", -3.0, 0.04)
 
 
 func _morrer() -> void:
+	Sons.tocar("morte_jogador", -2.0)
 	set_physics_process(false)
 	corpo.color = Color.BLACK
 	await get_tree().create_timer(1.0).timeout

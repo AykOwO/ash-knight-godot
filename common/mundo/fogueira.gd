@@ -6,6 +6,8 @@ extends StaticBody2D
 @export var id := ""
 @export var libera_magia := ""  # magia aprendida ao descansar aqui pela primeira vez
 
+static var _ja_acesas: Array[String] = []  # fogueiras em que já se descansou nesta sessão
+
 var _jogador: Player
 var _tempo := 0.0
 var _fagulhas: CPUParticles2D  # explosão ao descansar
@@ -29,6 +31,9 @@ func _process(delta: float) -> void:
 			and _jogador.estado == Player.Estado.LIVRE:
 		var mundo := get_tree().get_first_node_in_group("mundo")
 		if mundo:
+			# a primeira vez que se descansa numa fogueira, ela "acende"; depois só se descansa
+			Sons.tocar("fogueira_descansar" if id in _ja_acesas else "fogueira_acender", -4.0)
+			_ja_acesas.append(id)
 			_fagulhas.restart()
 			mundo.descansar(self)
 

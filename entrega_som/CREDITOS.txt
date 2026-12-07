@@ -1,0 +1,19 @@
+==================================================
+CREDITOS DE SOM - EFEITOS SONOROS
+Projeto: Ash Knight
+==================================================
+
+Todos os 69 efeitos desta pasta foram GERADOS COM IA (Claude Code, da Anthropic), por sintese em codigo
+(gerar_sons.py, nesta pasta): ruido filtrado, ondas e envelopes. Nenhum audio foi baixado, gravado ou copiado de terceiros.
+NAO sao sons gravados ou editados a mao por um integrante do grupo.
+
+- Pedido e direcao: Rafael (lista de efeitos e descricao de cada um; pediu tambem sons para os ataques dos minichefes).
+- Autoria dos sons: IA (Claude Code).
+- Licenca: sons novos, sem restricoes de terceiros.
+- Limitacao: a IA nao consegue ouvir. Os sons foram conferidos so por numeros (duracao, volume, sem estalos, comeco sem silencio).
+  A avaliacao de como soam e do grupo; o que nao ficar bom pode ser ajustado em gerar_sons.py ou refeito.
+
+Observacao: o menu do titulo e da pausa ja usa sons do pacote Ironcrypt (escolhidos pelo Pedro, ver entrega_arte/comum/interface).
+Os menu_*.wav desta pasta sao alternativas.
+
+Música ambiente (musica/musica_ambiente.wav): sintetizada pela IA (Claude Code) com gerar_musica.py, a pedido de Rafael Chang. Passos do cavaleiro removidos.

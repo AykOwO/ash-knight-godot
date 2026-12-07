@@ -134,11 +134,13 @@ func _decapitar() -> void:
 	fase = Fase.TRES
 	_atordoado = false
 	_cabeca.visible = false
+	Sons.tocar("dragao_cabeca_cortada", -1.0)
 	_cabeca.get_child(1).set_deferred("monitorable", false)  # hurtbox da cabeça cortada
 	get_tree().call_group("hud", "mensagem", "A cabeça foi cortada... e duas nascem! Cauterize com fogo.")
 	await get_tree().create_timer(1.5).timeout
 	if _morto:
 		return
+	Sons.tocar("dragao_cabeca_nasce", -2.0)
 	for x in dados["cabecas_posicoes_x"]:
 		var cabeca := CabecaDragao.new()
 		add_child(cabeca)
@@ -159,6 +161,7 @@ func _ao_cabeca_cauterizada(_cabeca_cauterizada: CabecaDragao) -> void:
 
 func _morrer() -> void:
 	_morto = true
+	Sons.tocar("minichefe_derrotado", 0.0)
 	get_tree().call_group("hud", "mensagem", "O Dragão Vermelho foi derrotado")
 	morreu.emit(self)
 
@@ -171,6 +174,7 @@ func _ciclo() -> void:
 		_jogador = get_tree().get_first_node_in_group("jogador") as Node2D
 	await get_tree().create_timer(float(dados["intro"])).timeout
 	_ativo = true
+	Sons.tocar("dragao_rugido", 0.0)
 	get_tree().call_group("hud", "mostrar_chefe", self)
 	while not _morto:
 		if _atordoado or _em_transicao:
@@ -194,6 +198,7 @@ func _executar(nome_ataque: String) -> void:
 	var aviso := float(a["aviso"]) * _fator_furia()
 	var alvo := _jogador.global_position
 	var tamanho := Vector2(float(a["tamanho"][0]), float(a["tamanho"][1]))
+	_som_do_ataque(nome_ataque, aviso)
 	match nome_ataque:
 		"garra_esmaga", "mordida":
 			_zona(alvo, tamanho, aviso, a)
@@ -214,6 +219,21 @@ func _executar(nome_ataque: String) -> void:
 			await get_tree().create_timer(0.6).timeout
 			_zona(_jogador.global_position, tamanho, aviso, a)
 	await get_tree().create_timer(aviso + float(a["ativo"]) + 0.1).timeout
+
+
+## Toca o som do ataque na hora em que ele cai (depois do aviso).
+func _som_do_ataque(nome_ataque: String, aviso: float) -> void:
+	var som := "dragao_garra_chao"
+	match nome_ataque:
+		"cauda":
+			som = "dragao_cauda"
+		"mordida", "mordida_dupla":
+			som = "magia_mandibula_morde"
+		"cuspe", "cuspe_vertical":
+			som = "magia_fogo_jato"
+	await get_tree().create_timer(aviso).timeout
+	if not _morto:
+		Sons.tocar(som, -2.0)
 
 
 func _zona(centro: Vector2, tamanho: Vector2, aviso: float, a: Dictionary) -> void:

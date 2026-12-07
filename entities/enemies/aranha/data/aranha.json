@@ -1,0 +1,77 @@
+{
+	"nome": "Aranha",
+	"vida": 5,
+	"velocidade": 56.0,
+	"deteccao": 170.0,
+	"descanso": 0.8,
+	"tempo_atordoado": 1.5,
+	"multiplicador_dano_atordoado": 2,
+	"animacoes": {
+		"parado": "idle",
+		"voar": "walk",
+		"dano": "hit",
+		"morrer": "death"
+	},
+	"ciclo": [
+		"golpe",
+		"salto",
+		"tiro",
+		"golpe"
+	],
+	"ataques": {
+		"golpe": {
+			"anim": "golpe",
+			"alcance": 19.5,
+			"aviso": 0.45,
+			"ativo": 0.12,
+			"dano": 1,
+			"avanco": 0.0,
+			"hitbox_tamanho": [
+				18.0,
+				15.0
+			],
+			"hitbox_deslocamento": 15.0,
+			"som_ataque": "aranha_mordida"
+		},
+		"salto": {
+			"anim": "salto",
+			"alcance": 71.2,
+			"aviso": 0.65,
+			"ativo": 0.28,
+			"dano": 1,
+			"empurra": 50.0,
+			"avanco": 190.0,
+			"hitbox_tamanho": [
+				21.0,
+				18.0
+			],
+			"hitbox_deslocamento": 6.0,
+			"som_ataque": "aranha_salto"
+		},
+		"tiro": {
+			"anim": "tiro",
+			"alcance": 150.0,
+			"aviso": 0.7,
+			"ativo": 0.2,
+			"dano": 0,
+			"avanco": 0.0,
+			"hitbox_tamanho": [
+				0.0,
+				0.0
+			],
+			"hitbox_deslocamento": 0.0,
+			"projetil": {
+				"velocidade": 130.0,
+				"dano": 1,
+				"tempo": 2.0,
+				"origem": 16.5,
+				"textura": "res://entrega_arte/caverna/inimigos/aranha/veneno.png"
+			},
+			"som_ataque": "aranha_tiro"
+		}
+	},
+	"sons": {
+		"dano": "aranha_dano",
+		"morte": "aranha_morte"
+	}
+}

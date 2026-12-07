@@ -1,0 +1,70 @@
+{
+	"nome": "Goblin",
+	"vida": 6,
+	"velocidade": 44.0,
+	"deteccao": 150.0,
+	"descanso": 0.9,
+	"tempo_atordoado": 1.5,
+	"multiplicador_dano_atordoado": 2,
+	"animacoes": {
+		"parado": "idle",
+		"voar": "walk",
+		"dano": "hit",
+		"morrer": "death"
+	},
+	"ciclo": [
+		"golpe",
+		"avanco",
+		"golpe",
+		"recuo"
+	],
+	"ataques": {
+		"golpe": {
+			"anim": "golpe",
+			"alcance": 24.0,
+			"aviso": 0.6,
+			"ativo": 0.15,
+			"dano": 1,
+			"avanco": 0.0,
+			"hitbox_tamanho": [
+				21.0,
+				19.5
+			],
+			"hitbox_deslocamento": 15.0,
+			"som_ataque": "goblin_golpe"
+		},
+		"avanco": {
+			"anim": "avanco",
+			"alcance": 63.8,
+			"aviso": 0.55,
+			"ativo": 0.3,
+			"dano": 1,
+			"empurra": 60.0,
+			"avanco": 160.0,
+			"hitbox_tamanho": [
+				18.0,
+				18.0
+			],
+			"hitbox_deslocamento": 12.0,
+			"som_ataque": "goblin_avanco"
+		},
+		"recuo": {
+			"anim": "recuo",
+			"alcance": 33.8,
+			"aviso": 0.3,
+			"ativo": 0.3,
+			"dano": 0,
+			"avanco": -120.0,
+			"hitbox_tamanho": [
+				0.0,
+				0.0
+			],
+			"hitbox_deslocamento": 0.0,
+			"som_ataque": "goblin_recuo"
+		}
+	},
+	"sons": {
+		"dano": "goblin_dano",
+		"morte": "goblin_morte"
+	}
+}

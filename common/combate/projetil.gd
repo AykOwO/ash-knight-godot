@@ -1,0 +1,61 @@
+class_name Projetil
+extends Area2D
+## Projétil de inimigo (tiro). Voa em linha reta, machuca o cavaleiro (que pode defender ou fazer parry)
+## e some ao bater numa parede ou ao acabar o tempo.
+
+var direcao := Vector2.RIGHT
+var velocidade := 120.0
+var dano := 1
+var empurra := 0.0  # lido pelo cavaleiro ao ser atingido (como nos inimigos)
+var _tempo := 2.0
+
+
+func iniciar(dir: Vector2, vel: float, dano_: int, tempo: float, textura: String) -> void:
+	direcao = dir
+	velocidade = vel
+	dano = dano_
+	_tempo = tempo
+	collision_layer = 64  # golpe_inimigo
+	collision_mask = 33   # hurtbox_jogador (32) + mundo (1)
+	monitorable = false
+	var forma := CollisionShape2D.new()
+	var circulo := CircleShape2D.new()
+	circulo.radius = 4.0
+	forma.shape = circulo
+	add_child(forma)
+	if textura != "" and ResourceLoader.exists(textura):
+		var s := Sprite2D.new()
+		s.texture = load(textura)
+		add_child(s)
+	else:
+		var r := ColorRect.new()
+		r.color = Color(0.5, 0.9, 0.3)
+		r.offset_left = -3.0
+		r.offset_top = -3.0
+		r.offset_right = 3.0
+		r.offset_bottom = 3.0
+		add_child(r)
+	area_entered.connect(_ao_area)
+	body_entered.connect(_ao_corpo)
+
+
+func _physics_process(delta: float) -> void:
+	position += direcao * velocidade * delta
+	_tempo -= delta
+	if _tempo <= 0.0:
+		queue_free()
+
+
+func _ao_area(area: Area2D) -> void:
+	if area.has_method("receber_golpe"):
+		area.receber_golpe(dano, self)
+		queue_free()
+
+
+func _ao_corpo(_corpo: Node2D) -> void:
+	queue_free()
+
+
+## O cavaleiro fez parry no tiro: ele se desfaz.
+func ser_aparado() -> void:
+	queue_free()

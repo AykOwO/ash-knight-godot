@@ -61,11 +61,13 @@ func _cortar() -> void:
 	if id == _id and estado == Estado.TOCO:
 		estado = Estado.VIVA
 		vida = vida_maxima
+		Sons.tocar("dragao_cabeca_nasce", -4.0)
 		_atualizar_visual()
 
 
 func _cauterizar() -> void:
 	estado = Estado.CAUTERIZADA
+	Sons.tocar("dragao_cauterizar", -2.0)
 	_id += 1
 	_hurtbox.set_deferred("monitorable", false)
 	_atualizar_visual()

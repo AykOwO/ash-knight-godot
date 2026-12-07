@@ -1,0 +1,54 @@
+==================================================
+CREDITOS DE ARTE - CAVERNA
+Projeto: Ash Knight
+==================================================
+
+--- PASTA: entrega_arte/caverna/cenario/cave-tileset-beast/ ---
+
+1. Cave tileset
+- Autor: Beast
+- Link: https://opengameart.org/content/cave-tileset-0
+- Licenca: CC-BY 3.0 / GPL 2.0 (duas opcoes; usamos a CC-BY 3.0). Atribuicao obrigatoria ao autor "Beast", com o link acima.
+- Uso: chao, paredes, entrada da caverna e pedrinhas soltas do cenario. Agua e buraco NAO sao usados.
+- Observacoes tecnicas: folha unica de 256x336 px, tiles de 16x16, visao de cima. Escolhido por Rafael.
+
+--- PASTA: entrega_arte/caverna/cenario/tocha/ ---
+
+2. Tocha de parede animada (4 quadros de 16x24 px)
+- Autor: gerada com IA (Claude Code, da Anthropic), NAO e arte feita a mao por um integrante do grupo.
+- Como foi feita: o Rafael enviou uma imagem de referencia de estilo (origem da referencia nao informada) e pediu uma tocha
+  no mesmo estilo, com animacao. A IA desenhou os pixels por script (gerar_tocha.py, nesta pasta) e o Rafael pediu o resultado.
+- Licenca: sem restricoes de terceiros no desenho em si (arte nova); a referencia de estilo nao foi copiada pixel a pixel.
+- Uso: tochas nas paredes da caverna (cena common/mundo/tocha.tscn, com luz tremulante).
+
+--- PASTA: entrega_arte/caverna/cenario/props/ ---
+
+3. Props da caverna: cogumelo, cogumelo pequeno, caveira, caveira com chifres, 3 ossos
+- Autor: gerados com IA (Claude Code, da Anthropic), NAO e arte feita a mao por um integrante do grupo.
+- Como foram feitos: o Rafael enviou duas imagens de referencia (um cogumelo roxo com pintas e uma folha de caveiras e ossos,
+  esta ultima parece ser uma imagem de banco de imagens - Shutterstock - e NAO foi usada nem copiada). A IA desenhou pixels novos
+  por script (gerar_props.py, nesta pasta), so inspirados nas referencias.
+- Licenca: arte nova, sem restricoes de terceiros.
+- Uso: decoracao do piso das salas da caverna (sem colisao).
+
+--- PASTA: entrega_arte/caverna/inimigos/ ---
+
+4. Goblin (clava), Aranha (listras verdes) e Centopeia (placas escuras, patas vermelhas)
+- Autor: gerados com IA (Claude Code, da Anthropic), NAO e arte feita a mao por um integrante do grupo.
+- Como foram feitos: o Rafael enviou tres imagens de referencia da internet (um goblin vermelho com clava, uma aranha e uma
+  centopeia; origem e licenca das referencias nao informadas, e elas NAO foram usadas nem copiadas). A IA desenhou pixels novos
+  por script (gerar_monstros.py, nesta pasta): um esqueleto de pontos por quadro, formas, sombreamento e contorno.
+- Animacoes: parado, andar, dano, morte e os ataques de cada um (goblin: golpe, avanco, recuo; aranha: golpe, salto, tiro;
+  centopeia: golpe, avanco, recuo). A preparacao do golpe faz parte dos primeiros quadros de cada ataque.
+- Licenca: arte nova, sem restricoes de terceiros.
+- Uso: inimigos comuns da caverna (cenas em entities/enemies/goblin, aranha e centopeia).
+
+--- PASTA: entrega_arte/caverna/minichefe/ ---
+
+5. Guardiao da Caverna (minichefe): cranio com chifres vermelhos, olho na testa, manto com runa laranja, lascas de cristal e teias
+- Autor: gerado com IA (Claude Code, da Anthropic), NAO e arte feita a mao por um integrante do grupo.
+- Como foi feito: o Rafael enviou uma concept art da internet (origem e licenca nao informadas; ela NAO foi usada nem copiada).
+  A IA desenhou pixels novos por script (gerar_boss.py, nesta pasta), com 36 quadros: parado, andar, dano, morte e os ataques
+  (raio, teia, investida, pancada, recuo). Tambem desenhou os projeteis raio.png e teia.png.
+- Licenca: arte nova, sem restricoes de terceiros.
+- Uso: minichefe da caverna (entities/bosses/guardiao_caverna). Os ataques estao em ATAQUES.md (rascunho da IA, a revisar pelo Rafael).

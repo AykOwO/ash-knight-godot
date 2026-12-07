@@ -8,6 +8,11 @@ var _dono: Node
 var _acertados: Array[Area2D] = []
 
 var _visual := ColorRect.new()
+var _loop: AudioStreamPlayer  # som que repete enquanto a magia está ativa (sopro de fogo)
+
+
+func _exit_tree() -> void:
+	Sons.parar_loop(_loop)  # também ao trocar de sala no meio da magia
 
 
 func iniciar(dados: Dictionary, posicao: Vector2, direcao: Vector2, dono: Node) -> void:
@@ -36,9 +41,13 @@ func iniciar(dados: Dictionary, posicao: Vector2, direcao: Vector2, dono: Node) 
 
 func _executar() -> void:
 	_visual.color = _cor("cor_aviso")
+	if _dados.has("som_inicio"):
+		Sons.tocar(str(_dados["som_inicio"]), -3.0)
 	await get_tree().create_timer(float(_dados["aviso"]), true, true).timeout
 	_visual.color = _cor("cor_ativo")
 	monitoring = true
+	if _dados.has("som_loop"):
+		_loop = Sons.iniciar_loop(str(_dados["som_loop"]), -6.0)
 	var intervalo := float(_dados["intervalo_dano"])
 	var duracao := float(_dados["ativo"])
 	var decorrido := 0.0

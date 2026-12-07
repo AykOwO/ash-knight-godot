@@ -1,80 +1,200 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=37 format=3]
 
 [ext_resource type="PackedScene" path="res://common/mundo/porta.tscn" id="R_0"]
+[ext_resource type="PackedScene" path="res://common/mundo/tocha.tscn" id="R_T"]
+[ext_resource type="Script" path="res://common/mundo/revestimento.gd" id="R_S"]
+[ext_resource type="Texture2D" path="res://entrega_arte/caverna/cenario/cave-tileset-beast/cave.png" id="T_CAVE"]
 [ext_resource type="PackedScene" path="res://entities/bosses/guardiao_caverna/guardiao_caverna.tscn" id="R_1"]
+[ext_resource type="Texture2D" path="res://entrega_arte/caverna/cenario/props/cogumelo_pequeno.png" id="P_cogumelo_pequeno"]
+[ext_resource type="Texture2D" path="res://entrega_arte/caverna/cenario/props/osso_3.png" id="P_osso_3"]
 
-[sub_resource type="RectangleShape2D" id="S_0"]
-size = Vector2(16, 99)
+[sub_resource type="RectangleShape2D" id="S_480x16"]
+size = Vector2(480, 16)
 
-[sub_resource type="RectangleShape2D" id="S_1"]
+[sub_resource type="RectangleShape2D" id="S_16x238"]
 size = Vector2(16, 238)
 
-[sub_resource type="RectangleShape2D" id="S_2"]
-size = Vector2(480, 16)
+[sub_resource type="RectangleShape2D" id="S_16x99"]
+size = Vector2(16, 99)
+
+[sub_resource type="AtlasTexture" id="A_0_9_16"]
+atlas = ExtResource("T_CAVE")
+region = Rect2(0, 144, 16, 16)
+
+[sub_resource type="AtlasTexture" id="A_1_9_16"]
+atlas = ExtResource("T_CAVE")
+region = Rect2(16, 144, 16, 16)
+
+[sub_resource type="AtlasTexture" id="A_0_10_16"]
+atlas = ExtResource("T_CAVE")
+region = Rect2(0, 160, 16, 16)
+
+[sub_resource type="AtlasTexture" id="A_1_10_16"]
+atlas = ExtResource("T_CAVE")
+region = Rect2(16, 160, 16, 16)
+
+[sub_resource type="AtlasTexture" id="A_3_9_16"]
+atlas = ExtResource("T_CAVE")
+region = Rect2(48, 144, 16, 16)
+
+[sub_resource type="AtlasTexture" id="A_0_7_16"]
+atlas = ExtResource("T_CAVE")
+region = Rect2(0, 112, 16, 16)
+
+[sub_resource type="AtlasTexture" id="A_0_8_16"]
+atlas = ExtResource("T_CAVE")
+region = Rect2(0, 128, 16, 16)
+
+[sub_resource type="AtlasTexture" id="A_1_8_16"]
+atlas = ExtResource("T_CAVE")
+region = Rect2(16, 128, 16, 16)
+
+[sub_resource type="AtlasTexture" id="A_3_7_16"]
+atlas = ExtResource("T_CAVE")
+region = Rect2(48, 112, 16, 16)
+
+[sub_resource type="AtlasTexture" id="A_4_7_16"]
+atlas = ExtResource("T_CAVE")
+region = Rect2(64, 112, 16, 16)
+
+[sub_resource type="AtlasTexture" id="A_3_8_16"]
+atlas = ExtResource("T_CAVE")
+region = Rect2(48, 128, 16, 16)
+
+[sub_resource type="AtlasTexture" id="A_4_8_16"]
+atlas = ExtResource("T_CAVE")
+region = Rect2(64, 128, 16, 16)
+
+[sub_resource type="AtlasTexture" id="A_5_8_16"]
+atlas = ExtResource("T_CAVE")
+region = Rect2(80, 128, 16, 16)
+
+[sub_resource type="AtlasTexture" id="A_4_9_16"]
+atlas = ExtResource("T_CAVE")
+region = Rect2(64, 144, 16, 16)
+
+[sub_resource type="AtlasTexture" id="A_12_0_16"]
+atlas = ExtResource("T_CAVE")
+region = Rect2(192, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="A_13_0_16"]
+atlas = ExtResource("T_CAVE")
+region = Rect2(208, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="A_14_0_16"]
+atlas = ExtResource("T_CAVE")
+region = Rect2(224, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="A_15_0_16"]
+atlas = ExtResource("T_CAVE")
+region = Rect2(240, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="A_12_1_16"]
+atlas = ExtResource("T_CAVE")
+region = Rect2(192, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="A_13_1_16"]
+atlas = ExtResource("T_CAVE")
+region = Rect2(208, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="A_14_1_16"]
+atlas = ExtResource("T_CAVE")
+region = Rect2(224, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="A_15_1_16"]
+atlas = ExtResource("T_CAVE")
+region = Rect2(240, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="A_12_2_16"]
+atlas = ExtResource("T_CAVE")
+region = Rect2(192, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="A_13_2_16"]
+atlas = ExtResource("T_CAVE")
+region = Rect2(208, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="A_14_2_16"]
+atlas = ExtResource("T_CAVE")
+region = Rect2(224, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="A_15_2_16"]
+atlas = ExtResource("T_CAVE")
+region = Rect2(240, 32, 16, 16)
 
 [node name="Sala" type="Node2D"]
 
-[node name="Piso" type="ColorRect" parent="."]
-offset_right = 480.0
-offset_bottom = 270.0
-color = Color(0.07, 0.10, 0.15, 1)
+[node name="Piso" type="Node2D" parent="."]
+script = ExtResource("R_S")
+texturas = [SubResource("A_0_9_16"), SubResource("A_1_9_16"), SubResource("A_0_10_16"), SubResource("A_1_10_16"), SubResource("A_3_9_16"), SubResource("A_0_9_16"), SubResource("A_1_9_16"), SubResource("A_0_10_16"), SubResource("A_1_10_16"), SubResource("A_3_9_16"), SubResource("A_0_9_16"), SubResource("A_1_9_16"), SubResource("A_0_10_16"), SubResource("A_1_10_16"), SubResource("A_3_9_16"), SubResource("A_0_9_16"), SubResource("A_1_9_16"), SubResource("A_0_10_16"), SubResource("A_1_10_16"), SubResource("A_3_9_16"), SubResource("A_0_7_16"), SubResource("A_0_8_16"), SubResource("A_1_8_16"), SubResource("A_3_7_16"), SubResource("A_4_7_16"), SubResource("A_3_8_16"), SubResource("A_4_8_16"), SubResource("A_5_8_16"), SubResource("A_4_9_16")]
+tamanho = Vector2(480, 270)
+semente = 11
 
 [node name="Paredes" type="StaticBody2D" parent="."]
 
 [node name="Forma0" type="CollisionShape2D" parent="Paredes"]
 position = Vector2(240.0, 8.0)
-shape = SubResource("S_2")
+shape = SubResource("S_480x16")
 
 [node name="Forma1" type="CollisionShape2D" parent="Paredes"]
 position = Vector2(240.0, 262.0)
-shape = SubResource("S_2")
+shape = SubResource("S_480x16")
 
 [node name="Forma2" type="CollisionShape2D" parent="Paredes"]
 position = Vector2(8.0, 135.0)
-shape = SubResource("S_1")
+shape = SubResource("S_16x238")
 
 [node name="Forma3" type="CollisionShape2D" parent="Paredes"]
 position = Vector2(472.0, 65.5)
-shape = SubResource("S_0")
+shape = SubResource("S_16x99")
 
 [node name="Forma4" type="CollisionShape2D" parent="Paredes"]
 position = Vector2(472.0, 204.5)
-shape = SubResource("S_0")
+shape = SubResource("S_16x99")
 
-[node name="Visual0" type="ColorRect" parent="."]
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 480.0
-offset_bottom = 16.0
-color = Color(0.17, 0.23, 0.33, 1)
+[node name="Visual0" type="Node2D" parent="."]
+position = Vector2(0, 0)
+script = ExtResource("R_S")
+texturas = [SubResource("A_12_0_16"), SubResource("A_13_0_16"), SubResource("A_14_0_16"), SubResource("A_15_0_16")]
+tamanho = Vector2(480, 16)
+semente = 1
 
-[node name="Visual1" type="ColorRect" parent="."]
-offset_left = 0.0
-offset_top = 254.0
-offset_right = 480.0
-offset_bottom = 270.0
-color = Color(0.17, 0.23, 0.33, 1)
+[node name="Visual1" type="Node2D" parent="."]
+position = Vector2(0, 254)
+script = ExtResource("R_S")
+texturas = [SubResource("A_12_1_16"), SubResource("A_13_1_16"), SubResource("A_14_1_16"), SubResource("A_15_1_16"), SubResource("A_12_2_16"), SubResource("A_13_2_16"), SubResource("A_14_2_16"), SubResource("A_15_2_16")]
+tamanho = Vector2(480, 16)
+semente = 2
 
-[node name="Visual2" type="ColorRect" parent="."]
-offset_left = 0.0
-offset_top = 16.0
-offset_right = 16.0
-offset_bottom = 254.0
-color = Color(0.17, 0.23, 0.33, 1)
+[node name="Visual2" type="Node2D" parent="."]
+position = Vector2(0, 16)
+script = ExtResource("R_S")
+texturas = [SubResource("A_12_1_16"), SubResource("A_13_1_16"), SubResource("A_14_1_16"), SubResource("A_15_1_16"), SubResource("A_12_2_16"), SubResource("A_13_2_16"), SubResource("A_14_2_16"), SubResource("A_15_2_16")]
+tamanho = Vector2(16, 238)
+semente = 3
 
-[node name="Visual3" type="ColorRect" parent="."]
-offset_left = 464.0
-offset_top = 16.0
-offset_right = 480.0
-offset_bottom = 115.0
-color = Color(0.17, 0.23, 0.33, 1)
+[node name="Visual3" type="Node2D" parent="."]
+position = Vector2(464, 16)
+script = ExtResource("R_S")
+texturas = [SubResource("A_12_1_16"), SubResource("A_13_1_16"), SubResource("A_14_1_16"), SubResource("A_15_1_16"), SubResource("A_12_2_16"), SubResource("A_13_2_16"), SubResource("A_14_2_16"), SubResource("A_15_2_16")]
+tamanho = Vector2(16, 99)
+semente = 4
 
-[node name="Visual4" type="ColorRect" parent="."]
-offset_left = 464.0
-offset_top = 155.0
-offset_right = 480.0
-offset_bottom = 254.0
-color = Color(0.17, 0.23, 0.33, 1)
+[node name="Visual4" type="Node2D" parent="."]
+position = Vector2(464, 155)
+script = ExtResource("R_S")
+texturas = [SubResource("A_12_1_16"), SubResource("A_13_1_16"), SubResource("A_14_1_16"), SubResource("A_15_1_16"), SubResource("A_12_2_16"), SubResource("A_13_2_16"), SubResource("A_14_2_16"), SubResource("A_15_2_16")]
+tamanho = Vector2(16, 99)
+semente = 5
+
+[node name="Props" type="Node2D" parent="."]
+
+[node name="Prop0" type="Sprite2D" parent="Props"]
+position = Vector2(36, 242)
+texture = ExtResource("P_osso_3")
+
+[node name="Prop1" type="Sprite2D" parent="Props"]
+position = Vector2(444, 244)
+texture = ExtResource("P_cogumelo_pequeno")
 
 [node name="Entradas" type="Node2D" parent="."]
 
@@ -93,3 +213,25 @@ tamanho = Vector2(16, 40)
 [node name="GuardiaoCaverna" parent="." instance=ExtResource("R_1")]
 position = Vector2(130, 135)
 
+[node name="Tochas" type="Node2D" parent="."]
+
+[node name="Tocha0" parent="Tochas" instance=ExtResource("R_T")]
+position = Vector2(96, 16)
+
+[node name="Tocha1" parent="Tochas" instance=ExtResource("R_T")]
+position = Vector2(240, 16)
+
+[node name="Tocha2" parent="Tochas" instance=ExtResource("R_T")]
+position = Vector2(384, 16)
+
+[node name="Tocha3" parent="Tochas" instance=ExtResource("R_T")]
+position = Vector2(8, 65)
+
+[node name="Tocha4" parent="Tochas" instance=ExtResource("R_T")]
+position = Vector2(8, 205)
+
+[node name="Tocha5" parent="Tochas" instance=ExtResource("R_T")]
+position = Vector2(472, 65)
+
+[node name="Tocha6" parent="Tochas" instance=ExtResource("R_T")]
+position = Vector2(472, 205)
