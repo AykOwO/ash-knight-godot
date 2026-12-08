@@ -47,7 +47,9 @@ func _physics_process(delta: float) -> void:
 	var passo := direcao * velocidade * delta
 	if quiques > 0:
 		# olha à frente: se o passo atravessa uma parede, reflete a direção na normal dela
-		var consulta := PhysicsRayQueryParameters2D.create(global_position, global_position + passo * 2.0 + direcao * 4.0, 1)
+		# (o alcance acompanha o tamanho do projétil, para rebater na borda e não no meio do sprite)
+		var raio := 4.0 * scale.x
+		var consulta := PhysicsRayQueryParameters2D.create(global_position, global_position + passo + direcao * raio, 1)
 		var hit := get_world_2d().direct_space_state.intersect_ray(consulta)
 		if not hit.is_empty():
 			direcao = direcao.bounce(hit["normal"]).normalized()

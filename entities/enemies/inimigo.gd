@@ -189,7 +189,12 @@ func _disparar(p: Dictionary) -> void:
 		tiro.giro = float(p.get("giro", 0.0))
 		tiro.scale = Vector2.ONE * float(p.get("escala", 1.5))  # projéteis maiores (pedido do Ayko)
 		get_parent().add_child(tiro)
-		tiro.global_position = global_position + dir * float(p.get("origem", 16.0))
+		var saida := global_position + dir * float(p.get("origem", 16.0))
+		# colado na parede, o tiro nasceria dentro dela e a atravessaria: nasce no próprio inimigo
+		var consulta := PhysicsRayQueryParameters2D.create(global_position, saida, 1)
+		if not get_world_2d().direct_space_state.intersect_ray(consulta).is_empty():
+			saida = global_position
+		tiro.global_position = saida
 		tiro.iniciar(dir, float(p["velocidade"]), int(p["dano"]), float(p.get("tempo", 2.0)), str(p.get("textura", "")))
 
 

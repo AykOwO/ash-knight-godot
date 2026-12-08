@@ -232,10 +232,19 @@ func _rolar(entrada: Vector2) -> void:
 	velocity = direcao_olhando * _n("rolagem_velocidade")
 	corpo.modulate = Color(1, 1, 1, 0.45)
 	set_collision_mask_value(3, false)  # rola por dentro dos inimigos (camada 3 = inimigo)
+	# o inimigo também deixa de colidir com o cavaleiro; sem isso ele era empurrado junto
+	var atravessados: Array[PhysicsBody2D] = []
+	for c in get_tree().root.find_children("*", "CharacterBody2D", true, false):
+		if c != self and (c as CharacterBody2D).collision_layer & 4:
+			c.add_collision_exception_with(self)
+			atravessados.append(c)
 	Sons.tocar("rolagem", -5.0, 0.05)
 	await _esperar(_n("rolagem_duracao"))
 	velocity = Vector2.ZERO
 	set_collision_mask_value(3, true)
+	for c in atravessados:
+		if is_instance_valid(c):
+			c.remove_collision_exception_with(self)
 	corpo.modulate = Color.WHITE
 	invulneravel = false
 	estado = Estado.LIVRE
