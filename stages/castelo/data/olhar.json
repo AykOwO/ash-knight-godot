@@ -1,0 +1,16 @@
+{
+	"abertura_graus": 22,
+	"raios": 40,
+	"alcance": 600,
+	"varredura_de_graus": 130,
+	"varredura_ate_graus": 230,
+	"varredura_graus_por_segundo": 28,
+	"tempo_para_ver": 0.2,
+	"perder_de_vista": 0.8,
+	"seguir_graus_por_segundo": 70,
+	"fogo_intervalo": 1.1,
+	"fogo_aviso": 0.8,
+	"fogo_raio": 20,
+	"fogo_duracao": 0.35,
+	"fogo_dano": 1
+}

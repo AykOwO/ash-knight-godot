@@ -1,7 +1,9 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="PackedScene" path="res://common/mundo/porta.tscn" id="R_0"]
 [ext_resource type="PackedScene" path="res://common/mundo/fogueira.tscn" id="R_1"]
+[ext_resource type="PackedScene" path="res://stages/castelo/coluna.tscn" id="R_2"]
+[ext_resource type="PackedScene" path="res://stages/castelo/olhar_dragao.tscn" id="R_3"]
 [ext_resource type="Script" path="res://common/mundo/revestimento.gd" id="R_S"]
 [ext_resource type="Texture2D" path="res://entrega_arte/ruinas/cenario/larchrow-16x16-dungeon-tileset/Tiles/floor_castle_0.png" id="T_0"]
 [ext_resource type="Texture2D" path="res://entrega_arte/ruinas/cenario/larchrow-16x16-dungeon-tileset/Tiles/floor_castle_1.png" id="T_1"]
@@ -113,7 +115,38 @@ entrada = "sul"
 tamanho = Vector2(40, 16)
 
 [node name="Fogueira" parent="." instance=ExtResource("R_1")]
-position = Vector2(160, 120)
+position = Vector2(72, 230)
 id = "castelo"
 libera_magia = "sopro"
+
+[node name="OlharDragao" parent="." instance=ExtResource("R_3")]
+position = Vector2(458, 128)
+
+[node name="Estatua0" parent="." instance=ExtResource("R_2")]
+position = Vector2(104, 222)
+tipo = "estatua"
+
+[node name="Estatua1" parent="." instance=ExtResource("R_2")]
+position = Vector2(290, 215)
+tipo = "estatua"
+
+[node name="Coluna1" parent="." instance=ExtResource("R_2")]
+position = Vector2(210, 180)
+tipo = "coluna"
+
+[node name="Coluna2" parent="." instance=ExtResource("R_2")]
+position = Vector2(300, 140)
+tipo = "coluna"
+
+[node name="Coluna3" parent="." instance=ExtResource("R_2")]
+position = Vector2(200, 100)
+tipo = "coluna"
+
+[node name="Estatua2" parent="." instance=ExtResource("R_2")]
+position = Vector2(290, 64)
+tipo = "estatua"
+
+[node name="Coluna4" parent="." instance=ExtResource("R_2")]
+position = Vector2(190, 44)
+tipo = "coluna"
 
