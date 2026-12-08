@@ -142,10 +142,10 @@ O parry nas garras e na mordida atordoa Kalameet, e atordoado ele leva dano dobr
 | Atacar | botão esquerdo do mouse | X / Quadrado | `atacar` |
 | Defender / parry | botão direito do mouse | LB / L1 | `defender` |
 | Rolagem | Espaço | A / Cruz | `rolagem` |
-| Usar magia | R | RT / R2 | `magia_usar` |
-| Trocar magia | Q | RB / R1 | `magia_trocar` |
-| Poção | F | Y / Triângulo | `pocao` |
-| Interagir (fogueira, chave) | E | B / Círculo | `interagir` |
+| Usar magia | E | RT / R2 | `magia_usar` |
+| Trocar magia | R | RB / R1 | `magia_trocar` |
+| Poção | Shift | Y / Triângulo | `pocao` |
+| Interagir (fogueira, chave) | F | B / Círculo | `interagir` |
 | Confirmar | Enter | A / Cruz | `confirmar` |
 | Pausa | Esc | Start | `pausa` |
 

@@ -128,7 +128,7 @@ func _aprender_magia(id: String) -> void:
 		return
 	jogador.liberar_magia(id)
 	Sons.tocar("item_pegar", -4.0)
-	get_tree().call_group("hud", "mensagem", "Magia aprendida: %s (Q troca, R usa)" % jogador.nome_magia_atual())
+	get_tree().call_group("hud", "mensagem", "Magia aprendida: %s (R troca, E usa)" % jogador.nome_magia_atual())
 
 
 func _soltar_chave(id: String, posicao: Vector2) -> void:

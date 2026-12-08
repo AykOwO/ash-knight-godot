@@ -6,10 +6,10 @@ const CONTROLES := """MOVER: WASD  /  direcional ou analógico
 ATACAR: botão esquerdo do mouse  /  X (Quadrado)
 DEFENDER E APARAR: botão direito do mouse  /  LB (L1)
 ROLAR: Espaço  /  A (Xis)
-USAR MAGIA: R  /  RT (R2)
-TROCAR MAGIA: Q  /  RB (R1)
-POÇÃO: F  /  Y (Triângulo)
-INTERAGIR (fogueira, chave): E  /  B (Bola)
+USAR MAGIA: E  /  RT (R2)
+TROCAR MAGIA: R  /  RB (R1)
+POÇÃO: Shift  /  Y (Triângulo)
+INTERAGIR (fogueira, chave): F  /  B (Bola)
 CONFIRMAR: Enter  /  A (Xis)
 PAUSA: Esc  /  Start
 
