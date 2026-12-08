@@ -13,5 +13,6 @@
 	"fogo_raio": 20,
 	"fogo_duracao": 0.35,
 	"fogo_dano": 1,
-	"alerta_duracao": 4.0
+	"alerta_duracao": 4.0,
+	"raio_largura": 10
 }

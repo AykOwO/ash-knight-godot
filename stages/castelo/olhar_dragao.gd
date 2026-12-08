@@ -3,6 +3,8 @@ extends Node2D
 ## O olho do Dragão numa janela do salão: um facho de luz que varre o chão de um lado para o outro.
 ## Paredes, colunas e estátuas (camada 1) fazem sombra. Se o cavaleiro fica no facho, o olho trava
 ## nele, o segue e manda fogo onde ele está (FogoDragao), que queima também os inimigos.
+## Espelhos (Espelho) no caminho do facho refletem um raio de luz; onde o raio refletido passa,
+## cai fogo (no cavaleiro e nos inimigos), e é ele que rompe o selo da porta (Selo).
 ## Números em stages/castelo/data/olhar.json.
 
 const ARQUIVO := "res://stages/castelo/data/olhar.json"
@@ -18,6 +20,8 @@ var _sumido_por := 0.0      # há quanto tempo, travado, o olho não te vê
 var _proximo_fogo := 0.0
 var _alerta := 0.0          # tempo que o olho fica preso no cavaleiro depois do sino (não o perde)
 var _pontos := PackedVector2Array()
+var _raios: Array = []      # segmentos refletidos [de, até], em coordenadas globais
+var _queimados := {}        # id do alvo -> tempo até poder mandar fogo nele de novo
 var _material := CanvasItemMaterial.new()
 
 
@@ -54,6 +58,7 @@ func _physics_process(delta: float) -> void:
 		if _visto_por >= _n("tempo_para_ver"):
 			_travar()
 	_calcular_facho()
+	_refletir(delta)
 	queue_redraw()
 
 
@@ -131,6 +136,7 @@ func _ve(jogador: Node2D) -> bool:
 
 
 func _calcular_facho() -> void:
+	_acesos.clear()
 	_pontos = PackedVector2Array([Vector2.ZERO])
 	var espaco := get_world_2d().direct_space_state
 	var n := int(_n("raios"))
@@ -140,11 +146,77 @@ func _calcular_facho() -> void:
 		var fim := global_position + Vector2.from_angle(a) * _n("alcance")
 		var hit := espaco.intersect_ray(PhysicsRayQueryParameters2D.create(global_position, fim, 1))
 		_pontos.append((hit["position"] if not hit.is_empty() else fim) - global_position)
+		if not hit.is_empty() and hit["collider"].has_meta("espelho"):
+			_acesos[hit["collider"].get_meta("espelho")] = true
+
+
+var _acesos := {}  # espelhos em que o facho direto bate
+
+
+## A luz que bate num espelho sai refletida até a próxima parede (ou outro espelho, até 4 vezes).
+## A direção de chegada é a do olho até o centro do espelho, então o raio não treme com a varredura.
+func _refletir(delta: float) -> void:
+	_raios.clear()
+	for id in _queimados.keys():
+		_queimados[id] -= delta
+		if _queimados[id] <= 0.0:
+			_queimados.erase(id)
+	var espaco := get_world_2d().direct_space_state
+	for espelho in _acesos:
+		var de: Vector2 = espelho.global_position
+		var dir: Vector2 = (de - global_position).normalized()
+		var atual: Espelho = espelho
+		for _i in 4:
+			atual.acender()
+			dir = atual.refletir(dir)
+			var fim := de + dir * _n("alcance")
+			var q := PhysicsRayQueryParameters2D.create(de, fim, 1, [atual.rid()])
+			var hit := espaco.intersect_ray(q)
+			if not hit.is_empty():
+				fim = hit["position"]
+			_raios.append([de, fim])
+			_queimar_no_raio(de, fim)
+			if hit.is_empty():
+				break
+			var c: Object = hit["collider"]
+			if c.has_meta("selo"):
+				c.get_meta("selo").aquecer(delta)
+				break
+			if not c.has_meta("espelho"):
+				break
+			atual = c.get_meta("espelho")
+			de = atual.global_position
+
+
+## Quem estiver no raio refletido (cavaleiro ou inimigo) recebe o fogo do Dragão.
+func _queimar_no_raio(de: Vector2, ate: Vector2) -> void:
+	var forma := RectangleShape2D.new()
+	forma.size = Vector2(de.distance_to(ate), _n("raio_largura"))
+	var q := PhysicsShapeQueryParameters2D.new()
+	q.shape = forma
+	q.transform = Transform2D((ate - de).angle(), (de + ate) / 2.0)
+	q.collide_with_areas = true
+	q.collide_with_bodies = false
+	q.collision_mask = 16 | 32
+	for r in get_world_2d().direct_space_state.intersect_shape(q, 16):
+		var area: Node = r["collider"]
+		var alvo := area.get_parent() as Node2D
+		if alvo == null or alvo is Espelho or alvo is Selo or not area.has_method("receber_golpe"):
+			continue
+		if _queimados.has(alvo.get_instance_id()):
+			continue
+		_queimados[alvo.get_instance_id()] = _n("fogo_intervalo")
+		_soltar_fogo(alvo.global_position)
 
 
 func _draw() -> void:
 	if _pontos.size() >= 3:
 		draw_colored_polygon(_pontos, COR_FACHO_TRAVADO if travado else COR_FACHO)
+	for r in _raios:
+		var a: Vector2 = r[0] - global_position
+		var b: Vector2 = r[1] - global_position
+		draw_line(a, b, Color(1.0, 0.6, 0.25, 0.25), _n("raio_largura"))
+		draw_line(a, b, Color(1.0, 0.9, 0.6, 0.6), 2.0)
 	# o olho: amarelo com a pupila em fenda, vermelho quando te vê
 	var cor := Color(1.0, 0.3, 0.1) if travado else Color(1.0, 0.85, 0.3)
 	draw_circle(Vector2.ZERO, 10.0, cor * Color(1, 1, 1, 0.3))
