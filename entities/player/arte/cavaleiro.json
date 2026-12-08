@@ -1,0 +1,16 @@
+{
+	"imagem": "res://entities/player/arte/cavaleiro.png",
+	"celula": [60, 50],
+	"ancora": [34, 48],
+	"olha_para_esquerda": true,
+	"animacoes": [
+		{"nome": "idle", "quadros": 4, "fps": 4, "repete": true},
+		{"nome": "walk", "quadros": 4, "fps": 8, "repete": true},
+		{"nome": "attack", "quadros": 4, "fps": 10, "repete": false, "duracoes": [0.5, 0.5, 0.6, 3.0]},
+		{"nome": "lunge", "quadros": 1, "fps": 1, "repete": false},
+		{"nome": "block", "quadros": 3, "fps": 14, "repete": false},
+		{"nome": "roll", "quadros": 4, "fps": 11.5, "repete": false},
+		{"nome": "cast", "quadros": 4, "fps": 8, "repete": false},
+		{"nome": "death", "quadros": 5, "fps": 8, "repete": false}
+	]
+}

@@ -11,6 +11,7 @@ enum Estado { LIVRE, GOLPE, ROLAGEM, DEFESA, BEBENDO, CONJURANDO }
 
 const ARQUIVO_DADOS := "res://entities/player/data/player.json"
 const ARQUIVO_MAGIAS := "res://entities/player/data/magias.json"
+const ARQUIVO_ARTE := "res://entities/player/arte/cavaleiro.json"
 const PADRAO := {
 	"velocidade": 90.0,
 	"dano": 1,
@@ -84,6 +85,7 @@ var caindo := false  # caiu no abismo das ruínas
 @onready var golpe_visual: ColorRect = $Golpe/Visual
 @onready var escudo: Node2D = $Escudo
 @onready var escudo_visual: ColorRect = $Escudo/Visual
+var sprite: AnimatedSprite2D  # arte do cavaleiro (sem ela, o quadrado colorido de antes)
 
 
 func _ready() -> void:
@@ -97,6 +99,7 @@ func _ready() -> void:
 	pocoes = pocoes_maximas
 	golpe.area_entered.connect(_ao_golpe_acertar)
 	$Hurtbox.atingido.connect(_ao_ser_atingido)
+	_criar_sprite()
 	_atualizar_visual()
 
 
@@ -432,6 +435,8 @@ func _morrer() -> void:
 	Sons.tocar("morte_jogador", -2.0)
 	set_physics_process(false)
 	corpo.color = Color.BLACK
+	if sprite:
+		sprite.play("death")
 	await get_tree().create_timer(1.0).timeout
 	var mundo := get_tree().get_first_node_in_group("mundo")
 	if mundo:
@@ -460,6 +465,8 @@ func restaurar() -> void:
 	vida_mudou.emit(vida, vida_maxima)
 	pocoes_mudou.emit(pocoes)
 	set_physics_process(true)
+	if sprite:
+		sprite.play("idle")
 
 
 # --- visual ------------------------------------------------------------------
@@ -470,4 +477,42 @@ func _atualizar_visual() -> void:
 	barra_estamina.offset_right = -8.0 + 16.0 * fracao
 	escudo_visual.color = COR_ESCUDO_PARRY if _parry_restante > 0.0 else COR_ESCUDO
 	modulate.a = 0.4 if _inv_dano > 0.0 and int(_inv_dano * 20.0) % 2 == 0 else 1.0
+	_atualizar_sprite()
 	estamina_mudou.emit(estamina, _n("estamina_maxima"))
+
+
+# --- arte ----------------------------------------------------------------------
+
+## O sprite do cavaleiro substitui o quadrado: o quadrado e a faixa do golpe ficam invisíveis
+## (continuam lá, com as cores de estado, que passam para o sprite de leve).
+func _criar_sprite() -> void:
+	if not FileAccess.file_exists(ARQUIVO_ARTE):
+		return
+	sprite = FolhaSprites.criar_sprite(ARQUIVO_ARTE, Vector2(0, 6))
+	if sprite == null:
+		return
+	add_child(sprite)
+	move_child(sprite, corpo.get_index() + 1)
+	corpo.self_modulate.a = 0.0
+	golpe_visual.self_modulate.a = 0.0
+	barra_estamina.offset_top = 9.0  # a barra de estamina vai para debaixo dos pés
+	barra_estamina.offset_bottom = 11.0
+	sprite.play("idle")
+
+
+func _atualizar_sprite() -> void:
+	if sprite == null:
+		return
+	var anim := "idle"
+	match estado:
+		Estado.GOLPE: anim = "attack"
+		Estado.ROLAGEM: anim = "roll"
+		Estado.DEFESA: anim = "block"
+		Estado.CONJURANDO: anim = "cast"
+		_: anim = "walk" if velocity.length() > 5.0 else "idle"
+	if sprite.animation != anim:
+		sprite.play(anim)
+	FolhaSprites.virar(sprite, direcao_olhando.x)
+	var cor := Color.WHITE.lerp(corpo.modulate, 0.35)
+	cor.a = corpo.modulate.a
+	sprite.modulate = cor

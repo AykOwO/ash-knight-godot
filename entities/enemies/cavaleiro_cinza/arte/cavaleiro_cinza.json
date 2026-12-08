@@ -1,0 +1,14 @@
+{
+	"imagem": "res://entities/enemies/cavaleiro_cinza/arte/cavaleiro_cinza.png",
+	"celula": [58, 50],
+	"ancora": [32, 48],
+	"olha_para_esquerda": true,
+	"animacoes": [
+		{"nome": "idle", "quadros": 4, "fps": 4, "repete": true},
+		{"nome": "walk", "quadros": 7, "fps": 9, "repete": true},
+		{"nome": "attack", "quadros": 8, "fps": 12, "repete": false},
+		{"nome": "block", "quadros": 7, "fps": 12, "repete": false},
+		{"nome": "cast", "quadros": 6, "fps": 8, "repete": false},
+		{"nome": "death", "quadros": 8, "fps": 8, "repete": false}
+	]
+}
