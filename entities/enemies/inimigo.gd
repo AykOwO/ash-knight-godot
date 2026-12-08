@@ -48,6 +48,12 @@ func _ready() -> void:
 		push_error("Inimigo sem dados válidos: %s" % arquivo_dados)
 		set_physics_process(false)
 		return
+	if sprite == null and dados.has("arte"):
+		# arte em folha + JSON (FolhaSprites); "arte_pes": onde ficam os pés em relação ao nó
+		var pes: Array = dados.get("arte_pes", [0, 8])
+		sprite = FolhaSprites.criar_sprite(str(dados["arte"]), Vector2(pes[0], pes[1]))
+		if sprite != null:
+			add_child(sprite)
 	vida_maxima = ModoTeste.vida(int(dados["vida"]))
 	vida = vida_maxima
 	if not bool(dados.get("voa", false)):
@@ -69,7 +75,9 @@ func _physics_process(_delta: float) -> void:
 	var para := _jogador.global_position - global_position
 	var distancia := para.length()
 	if sprite != null and estado != Estado.ATAQUE and estado != Estado.AVISO and estado != Estado.MORTO:
-		if dados.get("flip", true):
+		if sprite.has_meta("ancora"):
+			FolhaSprites.virar(sprite, para.x if absf(para.x) > 2.0 else 0.0)  # folha de FolhaSprites
+		elif dados.get("flip", true):
 			if absf(para.x) > 2.0:
 				sprite.flip_h = para.x < 0.0
 		else:
@@ -174,6 +182,8 @@ func _atacar(nome: String) -> void:
 		Sons.tocar_em(som_ataque, global_position, -4.0)
 	if a.has("projetil"):
 		_disparar(a["projetil"])
+	if a.has("linha_fogo"):
+		_cuspir_linha(a["linha_fogo"])
 	if int(a["dano"]) > 0:
 		ataque.monitoring = true
 		ataque_visual.visible = true
@@ -237,6 +247,25 @@ func _disparar(p: Dictionary) -> void:
 			saida = global_position
 		tiro.global_position = saida
 		tiro.iniciar(dir, float(p["velocidade"]), int(p["dano"]), float(p.get("tempo", 2.0)), str(p.get("textura", "")))
+
+
+## Ataque "linha_fogo": labaredas no chão (ChamaChao), uma atrás da outra na direção do ataque,
+## até a parede. JSON: pedacos, espaco, intervalo, duracao, raio, dano.
+func _cuspir_linha(l: Dictionary) -> void:
+	var espaco := get_world_2d().direct_space_state
+	var anterior := global_position
+	for i in int(l["pedacos"]):
+		var ponto := global_position + _dir_ataque * float(l["espaco"]) * (i + 1)
+		var q := PhysicsRayQueryParameters2D.create(anterior, ponto, 1)
+		if not espaco.intersect_ray(q).is_empty():
+			return  # bateu na parede ou numa coluna
+		anterior = ponto
+		var chama := ChamaChao.new()
+		get_parent().add_child(chama)
+		chama.iniciar(ponto, float(l["raio"]), float(l["duracao"]), int(l["dano"]), self)
+		await _esperar(float(l["intervalo"]))
+		if estado == Estado.MORTO:
+			return
 
 
 func _desligar_hitbox() -> void:

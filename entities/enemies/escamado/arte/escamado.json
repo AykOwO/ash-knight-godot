@@ -1,0 +1,38 @@
+{
+	"imagem": "res://entities/enemies/escamado/arte/escamado.png",
+	"celula": [
+		40,
+		32
+	],
+	"ancora": [
+		19,
+		31
+	],
+	"olha_para_esquerda": false,
+	"animacoes": [
+		{
+			"nome": "idle",
+			"quadros": 2,
+			"fps": 3,
+			"repete": true
+		},
+		{
+			"nome": "walk",
+			"quadros": 4,
+			"fps": 8,
+			"repete": true
+		},
+		{
+			"nome": "spit",
+			"quadros": 4,
+			"fps": 8,
+			"repete": false
+		},
+		{
+			"nome": "death",
+			"quadros": 4,
+			"fps": 7,
+			"repete": false
+		}
+	]
+}

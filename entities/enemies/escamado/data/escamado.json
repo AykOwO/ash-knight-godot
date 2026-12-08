@@ -1,0 +1,39 @@
+{
+	"nome": "Escamado",
+	"vida": 2,
+	"velocidade": 36.0,
+	"deteccao": 170.0,
+	"descanso": 1.3,
+	"tempo_atordoado": 1.2,
+	"multiplicador_dano_atordoado": 2,
+	"arte": "res://entities/enemies/escamado/arte/escamado.json",
+	"arte_pes": [0, 7],
+	"animacoes": {
+		"parado": "idle",
+		"voar": "walk",
+		"morrer": "death"
+	},
+	"ciclo": ["cuspe"],
+	"ataques": {
+		"cuspe": {
+			"alcance": 90.0,
+			"aviso": 0.7,
+			"ativo": 0.35,
+			"dano": 0,
+			"avanco": 0.0,
+			"hitbox_tamanho": [0, 0],
+			"hitbox_deslocamento": 0.0,
+			"anim": "spit",
+			"som_aviso": "magia_fogo_inspira",
+			"som_ataque": "magia_fogo_jato",
+			"linha_fogo": {
+				"pedacos": 7,
+				"espaco": 13.0,
+				"intervalo": 0.05,
+				"duracao": 3.0,
+				"raio": 7.0,
+				"dano": 1
+			}
+		}
+	}
+}
