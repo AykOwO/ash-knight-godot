@@ -1,17 +1,21 @@
 class_name Dragao
 extends Node2D
-## O Dragão Vermelho, chefe final. Só parte dele aparece: cabeça, garras (os ataques no chão) e cauda.
+## O Dragão, chefe final: corpo de frente no alto da sala, asas, garras que descem nos golpes e cauda que varre a sala.
 ## Fase 1: garras e cabeça. Fase 2: a cauda também ataca (e pode ser atingida). Fúria com pouca vida.
 ## Fase 3: a cabeça é cortada e nascem duas; elas renascem até serem cauterizadas com fogo.
-## Os números ficam em `data/dragao.json`. As partes são retângulos provisórios, montados por código.
+## Os números ficam em `data/dragao.json`. A arte (em `arte/`, gerada por
+## entrega_arte/castelo/dragao/gerar_dragao.py) é mostrada em escala 2, bem pixelada.
 
 signal morreu(chefe: Node)
 
 enum Fase { UM, DOIS, TRES }
 
 const ARQUIVO := "res://entities/bosses/dragao/data/dragao.json"
-const COR_CABECA := Color(0.75, 0.12, 0.1)
-const COR_ATORDOADO := Color(0.5, 0.85, 1.0)
+const ARTE := "res://entities/bosses/dragao/arte/"
+const ESCALA := Vector2(2.0, 2.0)
+const TOM_NORMAL := Color(1, 1, 1)
+const TOM_ATORDOADO := Color(0.6, 0.85, 1.35)
+const TOM_FURIA := Color(1.35, 0.78, 0.82)
 
 @export var id := "dragao"
 @export var chave := ""
@@ -26,13 +30,17 @@ var _ativo := false
 var _morto := false
 var _em_transicao := false
 var _atordoado := false
+var _piscando := false
 var _id_atordoamento := 0
 var _id_cauda := 0
 var _indice := 0
 var _jogador: Node2D
-var _cabeca: Node2D
-var _cabeca_visual := ColorRect.new()
-var _cauda: Node2D
+var _pes := Vector2(240, 124)
+var _corpo: AnimatedSprite2D
+var _asas: Array[AnimatedSprite2D] = []
+var _alvo: Hurtbox  ## onde o jogador acerta o Dragão: peito e garras da frente
+var _solido: StaticBody2D
+var _cauda: CorrenteDragao
 var _cauda_hurtbox: Hurtbox
 var _cabecas: Array[CabecaDragao] = []
 
@@ -46,7 +54,8 @@ func _ready() -> void:
 	dados = lido
 	vida_maxima = ModoTeste.vida(int(dados["vida"]))
 	vida = vida_maxima
-	_montar_cabeca()
+	_pes = _vetor("corpo_pes")
+	_montar_corpo()
 	_montar_cauda()
 	_ciclo()
 
@@ -60,36 +69,71 @@ func engajado() -> bool:
 	return _ativo and not _morto
 
 
+func _vetor(chave_dados: String) -> Vector2:
+	var v: Array = dados[chave_dados]
+	return Vector2(float(v[0]), float(v[1]))
+
+
 # --- montagem ----------------------------------------------------------------
 
-func _montar_cabeca() -> void:
-	_cabeca = Node2D.new()
-	_cabeca.position = Vector2(240, 56)
-	add_child(_cabeca)
-	_cabeca_visual.size = Vector2(60, 44)
-	_cabeca_visual.position = Vector2(-30, -22)
-	_cabeca_visual.color = COR_CABECA
-	_cabeca_visual.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_cabeca.add_child(_cabeca_visual)
-	var hurtbox := Hurtbox.criar(Vector2(64, 48))
-	_cabeca.add_child(hurtbox)
-	hurtbox.atingido.connect(func(dano: int, _o: Node): _causar_dano(dano))
+func _montar_corpo() -> void:
+	for lado in [-1.0, 1.0]:  # asas atrás do corpo; a arte é a asa direita, a esquerda é espelhada
+		var asa := FolhaSprites.criar_sprite(ARTE + "dragao_asa.json", _pes + Vector2(34.0 * lado, -24.0))
+		asa.scale = Vector2(2.0 * lado, 2.0)
+		add_child(asa)
+		asa.play("voo")
+		asa.frame = 0 if lado < 0 else 2
+		_asas.append(asa)
+	_corpo = FolhaSprites.criar_sprite(ARTE + "dragao_corpo.json", _pes)
+	_corpo.scale = ESCALA
+	add_child(_corpo)
+	_corpo.play("idle")
+	_corpo.animation_finished.connect(func():
+		if not _morto:
+			_corpo.play("sem_cabeca" if fase == Fase.TRES else "idle"))
+	var tam_solido := _vetor("corpo_solido")
+	_solido = StaticBody2D.new()
+	_solido.collision_layer = 1
+	_solido.collision_mask = 0
+	var forma := CollisionShape2D.new()
+	var ret := RectangleShape2D.new()
+	ret.size = tam_solido
+	forma.shape = ret
+	_solido.add_child(forma)
+	_solido.position = _pes - Vector2(0.0, 12.0 + tam_solido.y / 2.0)
+	add_child(_solido)
+	var tam_alvo := _vetor("corpo_alvo")
+	_alvo = Hurtbox.criar(tam_alvo)
+	_alvo.position = _pes - Vector2(0.0, tam_alvo.y / 2.0)
+	add_child(_alvo)
+	_alvo.atingido.connect(func(dano: int, _o: Node): _causar_dano(dano))
 
 
 func _montar_cauda() -> void:
-	_cauda = Node2D.new()
+	_cauda = CorrenteDragao.new()
 	_cauda.visible = false
+	_cauda.z_index = 4
+	_cauda.escala_base = 2.0
+	_cauda.escala_ponta = 1.3
 	add_child(_cauda)
-	var visual := ColorRect.new()
-	visual.size = Vector2(40, 30)
-	visual.position = Vector2(-20, -15)
-	visual.color = Color(0.55, 0.08, 0.08)
-	visual.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_cauda.add_child(visual)
-	_cauda_hurtbox = Hurtbox.criar(Vector2(44, 34))
+	_cauda_hurtbox = Hurtbox.criar(Vector2(440.0, float(dados["cauda_hurtbox_altura"])))
 	_cauda_hurtbox.monitorable = false
-	_cauda.add_child(_cauda_hurtbox)
+	add_child(_cauda_hurtbox)
 	_cauda_hurtbox.atingido.connect(func(dano: int, _o: Node): _causar_dano(dano))
+
+
+## Cor do corpo: branco ao levar golpe, azulado atordoado, avermelhado na fúria.
+func _tom() -> void:
+	var cor := TOM_NORMAL
+	if _piscando:
+		cor = Color(2.2, 2.2, 2.2)
+	elif _atordoado:
+		cor = TOM_ATORDOADO
+	elif _fator_furia() < 1.0:
+		cor = TOM_FURIA
+	_corpo.modulate = cor
+	for asa in _asas:
+		asa.modulate = cor
 
 
 # --- combate -----------------------------------------------------------------
@@ -116,35 +160,41 @@ func ser_aparado() -> void:
 	_atordoado = true
 	_id_atordoamento += 1
 	var id := _id_atordoamento
-	_cabeca_visual.color = COR_ATORDOADO
+	_tom()
 	await get_tree().create_timer(float(dados["tempo_atordoado"])).timeout
 	if id == _id_atordoamento:
 		_atordoado = false
-		_cabeca_visual.color = COR_CABECA
+		_tom()
 
 
 func _piscar() -> void:
-	_cabeca_visual.color = Color.WHITE
+	_piscando = true
+	_tom()
 	await get_tree().create_timer(0.1).timeout
-	_cabeca_visual.color = COR_ATORDOADO if _atordoado else COR_CABECA
+	_piscando = false
+	_tom()
 
 
 func _decapitar() -> void:
 	_em_transicao = true
 	fase = Fase.TRES
 	_atordoado = false
-	_cabeca.visible = false
+	_tom()
+	_corpo.play("sem_cabeca")
 	Sons.tocar("dragao_cabeca_cortada", -1.0)
-	_cabeca.get_child(1).set_deferred("monitorable", false)  # hurtbox da cabeça cortada
+	_alvo.set_deferred("monitorable", false)  # agora só as cabeças novas contam
 	get_tree().call_group("hud", "mensagem", "A cabeça foi cortada... e duas nascem! Cauterize com fogo.")
 	await get_tree().create_timer(1.5).timeout
 	if _morto:
 		return
 	Sons.tocar("dragao_cabeca_nasce", -2.0)
+	# os pescoços saem do toco do pescoço cortado, no alto do peito
+	var raiz := _pes + Vector2(6.0, -86.0)
 	for x in dados["cabecas_posicoes_x"]:
 		var cabeca := CabecaDragao.new()
 		add_child(cabeca)
-		cabeca.iniciar(Vector2(float(x), 60.0), int(dados["cabeca_vida"]), float(dados["cabeca_renasce"]))
+		cabeca.iniciar(Vector2(float(x), float(dados["cabecas_y"])), int(dados["cabeca_vida"]),
+				float(dados["cabeca_renasce"]), raiz)
 		cabeca.cauterizada.connect(_ao_cabeca_cauterizada)
 		_cabecas.append(cabeca)
 	vida_maxima = _cabecas.size()  # a barra passa a contar cabeças
@@ -161,6 +211,10 @@ func _ao_cabeca_cauterizada(_cabeca_cauterizada: CabecaDragao) -> void:
 
 func _morrer() -> void:
 	_morto = true
+	_corpo.pause()
+	var tw := create_tween()
+	tw.tween_property(self, "modulate", Color(0.35, 0.3, 0.4, 0.0), 2.5)
+	_solido.queue_free()
 	Sons.tocar("minichefe_derrotado", 0.0)
 	get_tree().call_group("hud", "mensagem", "O Dragão Vermelho foi derrotado")
 	morreu.emit(self)
@@ -199,13 +253,20 @@ func _executar(nome_ataque: String) -> void:
 	var alvo := _jogador.global_position
 	var tamanho := Vector2(float(a["tamanho"][0]), float(a["tamanho"][1]))
 	_som_do_ataque(nome_ataque, aviso)
+	var ativo := float(a["ativo"])
 	match nome_ataque:
-		"garra_esmaga", "mordida":
+		"garra_esmaga":
 			_zona(alvo, tamanho, aviso, a)
+			_garra(alvo, tamanho, aviso, ativo)
+		"mordida":
+			_zona(alvo, tamanho, aviso, a)
+			_morder(alvo, aviso, ativo)
 		"garra_esmaga_dupla":
 			var lado := -1.0 if alvo.x > 240.0 else 1.0  # o segundo golpe cai do lado com mais espaço
 			_zona(alvo, tamanho, aviso, a)
 			_zona(alvo + Vector2(70.0 * lado, 0.0), tamanho, aviso, a)
+			_garra(alvo, tamanho, aviso, ativo)
+			_garra(alvo + Vector2(70.0 * lado, 0.0), tamanho, aviso, ativo)
 		"cuspe":
 			_zona(Vector2(240.0, alvo.y), tamanho, aviso, a)
 		"cuspe_vertical":
@@ -213,11 +274,14 @@ func _executar(nome_ataque: String) -> void:
 		"cauda":
 			var y := clampf(alvo.y, 60.0, 210.0)
 			_zona(Vector2(240.0, y), tamanho, aviso, a)
-			_emergir_cauda(y, aviso + float(a["ativo"]) + float(dados["cauda_exposta"]))
+			_emergir_cauda(y, aviso, ativo, float(dados["cauda_exposta"]))
 		"mordida_dupla":
 			_zona(alvo, tamanho, aviso, a)
+			_morder(alvo, aviso, ativo)
 			await get_tree().create_timer(0.6).timeout
-			_zona(_jogador.global_position, tamanho, aviso, a)
+			var alvo2 := _jogador.global_position
+			_zona(alvo2, tamanho, aviso, a)
+			_morder(alvo2, aviso, ativo)
 	await get_tree().create_timer(aviso + float(a["ativo"]) + 0.1).timeout
 
 
@@ -243,13 +307,88 @@ func _zona(centro: Vector2, tamanho: Vector2, aviso: float, a: Dictionary) -> vo
 	zona.iniciar(centro, tamanho, aviso, float(a["ativo"]), int(a["dano"]), self)
 
 
-func _emergir_cauda(y: float, duracao: float) -> void:
+## A garra desce do alto sobre a zona do golpe e crava no chão quando ele cai.
+func _garra(centro: Vector2, tamanho: Vector2, aviso: float, ativo: float) -> void:
+	var g := FolhaSprites.criar_sprite(ARTE + "dragao_garra.json", Vector2.ZERO)
+	g.scale = ESCALA
+	g.z_index = 5
+	var anim := "esquerda" if centro.x < _pes.x else "direita"
+	g.animation = anim
+	var chao := centro + Vector2(0.0, tamanho.y / 2.0)
+	g.position = chao + Vector2(0.0, -80.0)
+	g.modulate = Color(0.2, 0.15, 0.3, 0.0)  # começa como sombra
+	add_child(g)
+	var tw := g.create_tween()
+	tw.tween_property(g, "modulate", Color(0.45, 0.4, 0.6, 0.75), aviso * 0.8)
+	tw.parallel().tween_property(g, "position", chao + Vector2(0.0, -46.0), aviso)
+	tw.tween_property(g, "position", chao, 0.06).set_ease(Tween.EASE_IN)
+	tw.parallel().tween_property(g, "modulate", Color.WHITE, 0.06)
+	tw.tween_callback(g.play.bind(anim))
+	tw.tween_interval(ativo + 0.35)
+	tw.tween_property(g, "modulate:a", 0.0, 0.3)
+	tw.tween_callback(g.queue_free)
+
+
+## Mordida: na fase 3 a cabeça viva mais perto avança pelo pescoço; antes, o corpo morde e as
+## mandíbulas aparecem sobre a zona na hora do golpe.
+func _morder(alvo: Vector2, aviso: float, ativo: float) -> void:
+	if fase == Fase.TRES:
+		var perto: CabecaDragao = null
+		for c in _cabecas:
+			if c.estado == CabecaDragao.Estado.VIVA and not c.atacando and \
+					(perto == null or c.position.distance_to(alvo) < perto.position.distance_to(alvo)):
+				perto = c
+		if perto:
+			perto.atacar(alvo, aviso, ativo)
+		return
+	get_tree().create_timer(maxf(aviso - 0.35, 0.0)).timeout.connect(func():
+		if not _morto and fase != Fase.TRES:
+			_corpo.play("mordida"))
+	await get_tree().create_timer(aviso).timeout
+	if _morto:
+		return
+	var m := FolhaSprites.criar_sprite(ARTE + "dragao_cabeca.json", alvo + Vector2(0.0, 26.0))
+	m.z_index = 5
+	m.scale = ESCALA * 0.6
+	add_child(m)
+	m.play("mordida")
+	var tw := m.create_tween()
+	tw.tween_property(m, "scale", ESCALA, 0.08)
+	tw.tween_interval(ativo + 0.1)
+	tw.tween_property(m, "modulate:a", 0.0, 0.2)
+	tw.tween_callback(m.queue_free)
+
+
+## A cauda sai da parede da direita: a ponta chacoalha no aviso e, no golpe, varre a sala toda.
+## Fica estendida (e pode ser atingida) por um tempo e depois recolhe.
+func _emergir_cauda(y: float, aviso: float, ativo: float, exposta: float) -> void:
 	_id_cauda += 1
 	var id := _id_cauda
-	_cauda.position = Vector2(452.0, y)
+	_cauda.inicio = Vector2(500.0, y)
+	_cauda.fim = Vector2(22.0, y)
+	_cauda.controle = Vector2(262.0, y + 16.0)
+	_cauda.parte = 0.0
+	_cauda.onda = 3.0
 	_cauda.visible = true
-	_cauda_hurtbox.monitorable = true
-	await get_tree().create_timer(duracao).timeout
-	if id == _id_cauda:
-		_cauda.visible = false
-		_cauda_hurtbox.monitorable = false
+	var tw := _cauda.create_tween()
+	tw.tween_property(_cauda, "parte", 0.16, aviso * 0.4)
+	tw.tween_interval(aviso * 0.6)
+	tw.tween_property(_cauda, "parte", 1.0, ativo).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	tw.tween_callback(func():
+		if id == _id_cauda:
+			_cauda.onda = 1.2
+			_cauda_hurtbox.position = Vector2(250.0, y)
+			_cauda_hurtbox.monitorable = true)
+	tw.tween_interval(exposta)
+	tw.tween_callback(func():
+		if id == _id_cauda:
+			_cauda_hurtbox.monitorable = false)
+	tw.tween_property(_cauda, "parte", 0.0, 0.45).set_ease(Tween.EASE_IN)
+	tw.tween_callback(func():
+		if id == _id_cauda:
+			_cauda.visible = false)
+
+
+func _draw() -> void:  # sombra sob o corpo
+	draw_set_transform(_pes + Vector2(0.0, -4.0), 0.0, Vector2(1.0, 0.18))
+	draw_circle(Vector2.ZERO, 78.0, Color(0, 0, 0, 0.35))

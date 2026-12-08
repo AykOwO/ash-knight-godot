@@ -1,0 +1,29 @@
+{
+ "imagem": "res://entities/bosses/dragao/arte/dragao_cauda.png",
+ "pedacos": {
+  "gomo": [
+   0,
+   0,
+   9,
+   21
+  ],
+  "ponta": [
+   11,
+   0,
+   19,
+   21
+  ],
+  "toco": [
+   32,
+   0,
+   14,
+   12
+  ],
+  "toco_cauterizado": [
+   48,
+   0,
+   14,
+   12
+  ]
+ }
+}

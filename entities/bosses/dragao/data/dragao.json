@@ -11,7 +11,12 @@
 	"cauda_exposta": 2.5,
 	"cabeca_vida": 8,
 	"cabeca_renasce": 7.0,
-	"cabecas_posicoes_x": [150, 330],
+	"cabecas_posicoes_x": [140, 340],
+	"cabecas_y": 150,
+	"corpo_pes": [240, 124],
+	"corpo_solido": [100, 92],
+	"corpo_alvo": [124, 44],
+	"cauda_hurtbox_altura": 26,
 	"ciclos": {
 		"1": ["garra_esmaga", "mordida", "garra_esmaga_dupla", "cuspe"],
 		"2": ["garra_esmaga_dupla", "cauda", "mordida", "cuspe_vertical", "cuspe", "garra_esmaga"],

@@ -1,0 +1,26 @@
+{
+ "imagem": "res://entities/bosses/dragao/arte/dragao_garra.png",
+ "celula": [
+  27,
+  30
+ ],
+ "ancora": [
+  13,
+  29
+ ],
+ "olha_para_esquerda": false,
+ "animacoes": [
+  {
+   "nome": "esquerda",
+   "quadros": 4,
+   "fps": 10,
+   "repete": false
+  },
+  {
+   "nome": "direita",
+   "quadros": 4,
+   "fps": 10,
+   "repete": false
+  }
+ ]
+}

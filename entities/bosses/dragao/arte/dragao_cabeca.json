@@ -1,0 +1,26 @@
+{
+ "imagem": "res://entities/bosses/dragao/arte/dragao_cabeca.png",
+ "celula": [
+  26,
+  30
+ ],
+ "ancora": [
+  13,
+  29
+ ],
+ "olha_para_esquerda": false,
+ "animacoes": [
+  {
+   "nome": "idle",
+   "quadros": 4,
+   "fps": 5,
+   "repete": true
+  },
+  {
+   "nome": "mordida",
+   "quadros": 4,
+   "fps": 10,
+   "repete": false
+  }
+ ]
+}
