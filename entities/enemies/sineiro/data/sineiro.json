@@ -1,0 +1,23 @@
+{
+	"nome": "Sineiro",
+	"vida": 1,
+	"velocidade": 58.0,
+	"deteccao": 200.0,
+	"descanso": 0.5,
+	"tempo_atordoado": 1.0,
+	"multiplicador_dano_atordoado": 1,
+	"flip": false,
+	"fuga": 110.0,
+	"toque_aviso": 1.3,
+	"toque_intervalo": 7.0,
+	"toque_primeiro": 2.0,
+	"animacoes": {
+		"parado": "idle",
+		"voar": "walk"
+	},
+	"ciclo": [],
+	"ataques": {},
+	"sons": {
+		"morte": "inimigo_morte"
+	}
+}

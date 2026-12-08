@@ -27,6 +27,7 @@ Os arquivos `passo_pedra_1..3` e `passo_cascalho_1..3` existem, mas **não são 
 | Goblin | `goblin_golpe`, `goblin_avanco`, `goblin_recuo`, `goblin_dano`, `goblin_morte` |
 | Aranha | `aranha_mordida` (golpe), `aranha_salto`, `aranha_tiro` (cuspe de veneno), `aranha_dano`, `aranha_morte` |
 | Centopeia | `centopeia_mordida` (golpe), `centopeia_avanco`, `centopeia_recuo`, `centopeia_dano`, `centopeia_morte` |
+| Sineiro (castelo) | `sino_alarme` (três badaladas: o olho do Dragão te acha) |
 | **Minichefe das ruínas (Morcego Ancião)** | `morcego_corte` (corte e corte rápido), `morcego_mordida` (mordida e mordida final), `morcego_rajada` (rajada de vento), `morcego_dano` |
 | **Minichefe da caverna (Guardião)** | `guardiao_raio_carga` (aviso do raio, 0,85 s), `guardiao_raio_disparo` (sai a bola de fogo), `guardiao_teia`, `guardiao_investida`, `guardiao_pancada_carga` (aviso, 1 s), `guardiao_pancada` (o impacto), `guardiao_recuo`, `guardiao_dano` |
 

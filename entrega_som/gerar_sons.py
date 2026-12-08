@@ -695,12 +695,25 @@ def mundo():
     salvar(p, "menu_confirmar", c, 0.5)
 
 
+def sino():
+    """Sino do Sineiro (castelo): três badaladas de bronze, com eco de salão."""
+    p = "chefes_e_inimigos"
+    g = rg("sino")
+    c = tela(2.2)
+    for i, t0 in enumerate((0.0, 0.45, 0.9)):
+        f = 620.0 * (1.0 if i != 1 else 0.94)
+        b = anel([(f, 1.0, 0.9), (f * 2.0, 0.5, 0.5), (f * 2.76, 0.35, 0.3), (f * 4.07, 0.2, 0.15), (f * 0.5, 0.3, 1.2)], 1.3)
+        pos(c, b + 0.2 * hp(ruido(1.3, g), 4000) * decai(1.3, 0.01, 0.0005), t0, 0.8)
+    salvar(p, "sino_alarme", eco(c, 0.3, 1.2, 0.5), 0.7, fade_out=0.2)
+
+
 if __name__ == "__main__":
     g_ = rg("tique")
     magias()
     combate()
     chefes()
     mundo()
+    sino()
     with open(os.path.join(SAIDA, "_lista.tsv"), "w", encoding="utf-8") as f:
         for pasta, nome, d, pico in LISTA:
             f.write(f"{pasta}\t{nome}\t{d:.2f}\n")

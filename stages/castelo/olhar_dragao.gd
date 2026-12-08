@@ -16,6 +16,7 @@ var _sentido := 1.0
 var _visto_por := 0.0       # há quanto tempo o cavaleiro está no facho
 var _sumido_por := 0.0      # há quanto tempo, travado, o olho não te vê
 var _proximo_fogo := 0.0
+var _alerta := 0.0          # tempo que o olho fica preso no cavaleiro depois do sino (não o perde)
 var _pontos := PackedVector2Array()
 var _material := CanvasItemMaterial.new()
 
@@ -81,7 +82,8 @@ func _seguir(jogador: Node2D, ve: bool, delta: float) -> void:
 		angulo += clampf(dif, -passo, passo)
 		angulo = clampf(angulo, _n("varredura_de_graus"), _n("varredura_ate_graus"))
 	_sumido_por = 0.0 if ve else _sumido_por + delta
-	if _sumido_por >= _n("perder_de_vista"):
+	_alerta = maxf(_alerta - delta, 0.0)
+	if _sumido_por >= _n("perder_de_vista") and _alerta <= 0.0:
 		travado = false  # te perdeu: volta a varrer de onde parou
 		_visto_por = 0.0
 		return
@@ -89,6 +91,20 @@ func _seguir(jogador: Node2D, ve: bool, delta: float) -> void:
 	if ve and _proximo_fogo <= 0.0:
 		_proximo_fogo = _n("fogo_intervalo")
 		_soltar_fogo(jogador.global_position)
+
+
+## O Sineiro tocou o sino: o olho vira direto para o cavaleiro e fica preso nele por um tempo,
+## mesmo que ele se esconda (o fogo só cai quando o olho o vê de fato).
+func alertar() -> void:
+	var jogador := get_tree().get_first_node_in_group("jogador") as Node2D
+	if jogador == null:
+		return
+	if not travado:
+		_travar()
+	_alerta = _n("alerta_duracao")
+	var alvo := rad_to_deg((jogador.global_position - global_position).angle())
+	alvo = angulo + wrapf(alvo - angulo, -180.0, 180.0)  # mesma volta que "angulo" (130 a 230)
+	angulo = clampf(alvo, _n("varredura_de_graus"), _n("varredura_ate_graus"))
 
 
 func _soltar_fogo(onde: Vector2) -> void:
