@@ -4,6 +4,10 @@ extends Node
 
 const ARQUIVO := "res://stages/mundo/salas.json"
 const TEMPO_FADE := 0.2
+const TAMANHO_TELA := Vector2(480, 270)
+const ESCURIDAO_PADRAO := Color(0.62, 0.62, 0.72, 1)
+## Salas podem trazer, como metadata no nó raiz: "tamanho" (Vector2, sala maior que a tela: a câmera segue),
+## "escuridao" (Color) e "luz_jogador" (bool: o cavaleiro carrega uma luz que as paredes bloqueiam).
 
 var _salas: Dictionary = {}
 var _inicio: Dictionary = {}
@@ -17,10 +21,15 @@ var _chefes_derrotados: Array[String] = []
 @onready var contenedor: Node = $Sala
 @onready var jogador: Player = $Player
 @onready var fade: ColorRect = $Transicao/Fade
+@onready var escuridao: CanvasModulate = $Escuridao
+
+var _camera: Camera2D
+var _lanterna: PointLight2D
 
 
 func _ready() -> void:
 	add_to_group("mundo")
+	_criar_camera_e_lanterna()
 	Sons.tocar_musica("musica_ambiente")
 	var dados = JSON.parse_string(FileAccess.get_file_as_string(ARQUIVO))
 	if not dados is Dictionary:
@@ -166,6 +175,7 @@ func _carregar(sala: String) -> void:
 	_sala_atual = load(_salas[sala]).instantiate()
 	contenedor.add_child(_sala_atual)
 	_preparar_chefes()
+	_aplicar_ambiente()
 
 
 func _colocar_na_entrada(entrada: String) -> void:
@@ -192,3 +202,43 @@ func _mudar_fade(alvo: float) -> void:
 	var t := create_tween()
 	t.tween_property(fade, "modulate:a", alvo, TEMPO_FADE)
 	await t.finished
+
+
+func _criar_camera_e_lanterna() -> void:
+	_camera = Camera2D.new()
+	_camera.anchor_mode = Camera2D.ANCHOR_MODE_DRAG_CENTER
+	jogador.add_child(_camera)
+	_camera.make_current()
+	_lanterna = PointLight2D.new()
+	var grad := Gradient.new()
+	grad.colors = PackedColorArray([Color(1, 1, 1, 1), Color(1, 1, 1, 0.6), Color(1, 1, 1, 0)])
+	grad.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
+	var tex := GradientTexture2D.new()
+	tex.gradient = grad
+	tex.width = 192
+	tex.height = 192
+	tex.fill = GradientTexture2D.FILL_RADIAL
+	tex.fill_from = Vector2(0.5, 0.5)
+	tex.fill_to = Vector2(1.0, 0.5)
+	_lanterna.texture = tex
+	_lanterna.color = Color(1.0, 0.85, 0.65)
+	_lanterna.energy = 1.1
+	_lanterna.shadow_enabled = true
+	_lanterna.shadow_filter = Light2D.SHADOW_FILTER_NONE  # sombra dura, combina com pixel art
+	_lanterna.enabled = false
+	jogador.add_child(_lanterna)
+
+
+## Ajusta câmera, escuridão e luz do cavaleiro para a sala que acabou de entrar.
+func _aplicar_ambiente() -> void:
+	var tam: Vector2 = _sala_atual.get_meta("tamanho", TAMANHO_TELA)
+	_camera.limit_left = 0
+	_camera.limit_top = 0
+	_camera.limit_right = int(maxf(tam.x, TAMANHO_TELA.x))
+	_camera.limit_bottom = int(maxf(tam.y, TAMANHO_TELA.y))
+	escuridao.color = _sala_atual.get_meta("escuridao", ESCURIDAO_PADRAO)
+	var escura: bool = _sala_atual.get_meta("luz_jogador", false)
+	_lanterna.enabled = escura
+	if escura:  # nas salas escuras toda luz respeita as paredes (fogueira, tochas)
+		for luz in _sala_atual.find_children("*", "PointLight2D", true, false):
+			luz.shadow_enabled = true

@@ -77,7 +77,7 @@ func _physics_process(_delta: float) -> void:
 	match estado:
 		Estado.OCIOSO:
 			velocity = Vector2.ZERO
-			if distancia <= float(dados["deteccao"]):
+			if distancia <= float(dados["deteccao"]) and _enxerga(_jogador):
 				_despertar()
 		Estado.PERSEGUE:
 			var proximo := _proximo_ataque()
@@ -343,3 +343,9 @@ func _despertar() -> void:
 
 func _esperar(segundos: float) -> void:
 	await get_tree().create_timer(segundos).timeout
+
+
+## Sem parede no meio? (no labirinto o inimigo não percebe o cavaleiro através das paredes)
+func _enxerga(alvo: Node2D) -> bool:
+	var consulta := PhysicsRayQueryParameters2D.create(global_position, alvo.global_position, 1)
+	return get_world_2d().direct_space_state.intersect_ray(consulta).is_empty()
