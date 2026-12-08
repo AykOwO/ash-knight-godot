@@ -14,7 +14,8 @@
 		"morrer": "death"
 	},
 	"ciclo": [
-		"golpe"
+		"golpe",
+		"osso"
 	],
 	"ataques": {
 		"golpe": {
@@ -28,6 +29,28 @@
 				20
 			],
 			"hitbox_deslocamento": 12.0
+		},
+		"osso": {
+			"alcance": 120.0,
+			"aviso": 0.35,
+			"ativo": 0.1,
+			"dano": 0,
+			"avanco": 0.0,
+			"hitbox_tamanho": [
+				0,
+				0
+			],
+			"hitbox_deslocamento": 0.0,
+			"projetil": {
+				"velocidade": 110.0,
+				"dano": 1,
+				"tempo": 3.0,
+				"origem": 10.0,
+				"quiques": 2,
+				"giro": 14.0,
+				"textura": "res://entrega_arte/ruinas/itens/Kyrise's 16x16 RPG Icon Pack - V1.3/icons/16x16/bone01a.png"
+			},
+			"som_ataque": "inimigo_ataque"
 		}
 	}
 }

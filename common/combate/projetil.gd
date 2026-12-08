@@ -1,13 +1,16 @@
 class_name Projetil
 extends Area2D
 ## Projétil de inimigo (tiro). Voa em linha reta, machuca o cavaleiro (que pode defender ou fazer parry)
-## e some ao bater numa parede ou ao acabar o tempo.
+## e some ao bater numa parede ou ao acabar o tempo. Com "quiques" > 0 ele rebate nas paredes (o osso do Esqueleto).
 
 var direcao := Vector2.RIGHT
 var velocidade := 120.0
 var dano := 1
 var empurra := 0.0  # lido pelo cavaleiro ao ser atingido (como nos inimigos)
 var _tempo := 2.0
+var quiques := 0       # quantas vezes ainda rebate na parede antes de sumir
+var giro := 0.0        # radianos por segundo (o osso gira no ar)
+var _visual: Node2D
 
 
 func iniciar(dir: Vector2, vel: float, dano_: int, tempo: float, textura: String) -> void:
@@ -27,6 +30,7 @@ func iniciar(dir: Vector2, vel: float, dano_: int, tempo: float, textura: String
 		var s := Sprite2D.new()
 		s.texture = load(textura)
 		add_child(s)
+		_visual = s
 	else:
 		var r := ColorRect.new()
 		r.color = Color(0.5, 0.9, 0.3)
@@ -40,7 +44,18 @@ func iniciar(dir: Vector2, vel: float, dano_: int, tempo: float, textura: String
 
 
 func _physics_process(delta: float) -> void:
-	position += direcao * velocidade * delta
+	var passo := direcao * velocidade * delta
+	if quiques > 0:
+		# olha à frente: se o passo atravessa uma parede, reflete a direção na normal dela
+		var consulta := PhysicsRayQueryParameters2D.create(global_position, global_position + passo * 2.0 + direcao * 4.0, 1)
+		var hit := get_world_2d().direct_space_state.intersect_ray(consulta)
+		if not hit.is_empty():
+			direcao = direcao.bounce(hit["normal"]).normalized()
+			quiques -= 1
+			passo = direcao * velocidade * delta
+	position += passo
+	if _visual != null:
+		_visual.rotation += giro * delta
 	_tempo -= delta
 	if _tempo <= 0.0:
 		queue_free()
@@ -53,7 +68,8 @@ func _ao_area(area: Area2D) -> void:
 
 
 func _ao_corpo(_corpo: Node2D) -> void:
-	queue_free()
+	if quiques <= 0:
+		queue_free()
 
 
 ## O cavaleiro fez parry no tiro: ele se desfaz.

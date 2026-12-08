@@ -182,6 +182,8 @@ func _disparar(p: Dictionary) -> void:
 		if n > 1:
 			dir = _dir_ataque.rotated(lerpf(-abertura / 2.0, abertura / 2.0, float(i) / float(n - 1)))
 		var tiro := Projetil.new()
+		tiro.quiques = int(p.get("quiques", 0))
+		tiro.giro = float(p.get("giro", 0.0))
 		get_parent().add_child(tiro)
 		tiro.global_position = global_position + dir * float(p.get("origem", 16.0))
 		tiro.iniciar(dir, float(p["velocidade"]), int(p["dano"]), float(p.get("tempo", 2.0)), str(p.get("textura", "")))

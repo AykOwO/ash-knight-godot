@@ -11,6 +11,7 @@ size = Vector2(10.5, 7.5)
 size = Vector2(15.0, 25.5)
 
 [node name="Goblin" type="CharacterBody2D"]
+scale = Vector2(1.5, 1.5)
 collision_layer = 4
 collision_mask = 7
 motion_mode = 1
