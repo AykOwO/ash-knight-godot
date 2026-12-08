@@ -81,11 +81,11 @@ func _physics_process(_delta: float) -> void:
 				_despertar()
 		Estado.PERSEGUE:
 			var proximo := _proximo_ataque()
-			if distancia <= float(_dados_ataque(proximo)["alcance"]):
+			if distancia <= float(_dados_ataque(proximo)["alcance"]) and _enxerga(_jogador):
 				velocity = Vector2.ZERO
 				_atacar(proximo)
 			else:
-				velocity = para.normalized() * float(dados["velocidade"])
+				velocity = (_rumo() - global_position).normalized() * float(dados["velocidade"])
 			if distancia > float(dados["deteccao"]) * 1.5:
 				estado = Estado.OCIOSO
 		Estado.ATAQUE:
@@ -173,17 +173,21 @@ func _preparar_hitbox(a: Dictionary) -> void:
 
 
 ## Ataque de tiro: o JSON do ataque traz "projetil" (velocidade, dano, tempo, origem, textura).
-## Opcional: "quantidade" e "abertura" (graus) para um leque de tiros.
+## Opcional: "quantidade" e "abertura" (graus) para um leque de tiros (360 = anel em volta);
+## "escala" (tamanho, padrão 1,5), "quiques" (rebate nas paredes) e "giro".
 func _disparar(p: Dictionary) -> void:
 	var n := int(p.get("quantidade", 1))
 	var abertura := deg_to_rad(float(p.get("abertura", 0.0)))
 	for i in n:
 		var dir := _dir_ataque
-		if n > 1:
+		if abertura >= TAU - 0.01:
+			dir = _dir_ataque.rotated(TAU * float(i) / float(n))  # anel completo em volta do inimigo
+		elif n > 1:
 			dir = _dir_ataque.rotated(lerpf(-abertura / 2.0, abertura / 2.0, float(i) / float(n - 1)))
 		var tiro := Projetil.new()
 		tiro.quiques = int(p.get("quiques", 0))
 		tiro.giro = float(p.get("giro", 0.0))
+		tiro.scale = Vector2.ONE * float(p.get("escala", 1.5))  # projéteis maiores (pedido do Ayko)
 		get_parent().add_child(tiro)
 		tiro.global_position = global_position + dir * float(p.get("origem", 16.0))
 		tiro.iniciar(dir, float(p["velocidade"]), int(p["dano"]), float(p.get("tempo", 2.0)), str(p.get("textura", "")))
@@ -343,6 +347,14 @@ func _despertar() -> void:
 
 func _esperar(segundos: float) -> void:
 	await get_tree().create_timer(segundos).timeout
+
+
+## Para onde andar: direto no cavaleiro, ou pelo caminho do labirinto (sem agarrar nas paredes).
+func _rumo() -> Vector2:
+	var lab := get_tree().get_first_node_in_group("labirinto")
+	if lab != null:
+		return lab.proximo_ponto(global_position, _jogador.global_position)
+	return _jogador.global_position
 
 
 ## Sem parede no meio? (no labirinto o inimigo não percebe o cavaleiro através das paredes)

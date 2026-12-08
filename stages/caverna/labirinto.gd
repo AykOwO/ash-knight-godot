@@ -24,6 +24,7 @@ var _abertas := {}
 
 
 func _ready() -> void:
+	add_to_group("labirinto")
 	_gerar()
 	var piso := Node2D.new()
 	piso.set_script(REVESTIMENTO)
@@ -153,3 +154,38 @@ func _parede(corpo: StaticBody2D, r: Rect2) -> void:
 	poli.cull_mode = OccluderPolygon2D.CULL_COUNTER_CLOCKWISE  # a face da parede virada para a luz fica iluminada
 	oclusor.occluder = poli
 	add_child(oclusor)
+
+
+func celula_de(ponto_local: Vector2) -> Vector2i:
+	return Vector2i(clampi(roundi((ponto_local.x - 40.0) / CELULA), 0, colunas - 1),
+			clampi(roundi((ponto_local.y - 40.0) / CELULA), 0, linhas - 1))
+
+
+## Para os inimigos não agarrarem nas paredes: devolve o próximo ponto (global) do caminho
+## pelas células até o alvo. Na mesma célula, devolve o próprio alvo.
+func proximo_ponto(de: Vector2, alvo: Vector2) -> Vector2:
+	var a := celula_de(to_local(de))
+	var b := celula_de(to_local(alvo))
+	if a == b:
+		return alvo
+	# busca em largura a partir do alvo: cada célula aponta para o passo seguinte rumo ao alvo
+	var veio := {b: b}
+	var fila: Array[Vector2i] = [b]
+	while not fila.is_empty() and not veio.has(a):
+		var c: Vector2i = fila.pop_front()
+		for d in [Vector2i.RIGHT, Vector2i.LEFT, Vector2i.UP, Vector2i.DOWN]:
+			var v: Vector2i = c + d
+			if v.x >= 0 and v.y >= 0 and v.x < colunas and v.y < linhas and not veio.has(v) and _aberta(c, v):
+				veio[v] = c
+				fila.append(v)
+	if not veio.has(a):
+		return alvo
+	var prox: Vector2i = veio[a]
+	var meu_centro := centro(a.x, a.y)
+	var local := to_local(de)
+	# fora do eixo do corredor? primeiro volta para o meio da célula, assim não raspa na quina
+	var dir := Vector2(prox - a)
+	var desvio := (local - meu_centro) - dir * (local - meu_centro).dot(dir)
+	if desvio.length() > 6.0:
+		return to_global(meu_centro + dir * (local - meu_centro).dot(dir))
+	return to_global(centro(prox.x, prox.y))

@@ -48,7 +48,8 @@
 				"origem": 10.0,
 				"quiques": 2,
 				"giro": 14.0,
-				"textura": "res://entrega_arte/ruinas/itens/Kyrise's 16x16 RPG Icon Pack - V1.3/icons/16x16/bone01a.png"
+				"textura": "res://entrega_arte/ruinas/itens/Kyrise's 16x16 RPG Icon Pack - V1.3/icons/16x16/bone01a.png",
+				"escala": 2.0
 			},
 			"som_ataque": "inimigo_ataque"
 		}

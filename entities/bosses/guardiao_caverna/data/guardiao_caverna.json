@@ -45,11 +45,14 @@
 			],
 			"hitbox_deslocamento": 0.0,
 			"projetil": {
-				"velocidade": 150.0,
+				"velocidade": 105.0,
 				"dano": 2,
 				"tempo": 2.2,
 				"origem": 20.0,
-				"textura": "res://entrega_arte/caverna/minichefe/raio.png"
+				"textura": "res://entrega_arte/caverna/minichefe/raio.png",
+				"quantidade": 12,
+				"abertura": 360.0,
+				"escala": 1.75
 			},
 			"som_aviso": "guardiao_raio_carga",
 			"som_ataque": "guardiao_raio_disparo"

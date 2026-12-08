@@ -231,9 +231,11 @@ func _rolar(entrada: Vector2) -> void:
 		direcao_olhando = entrada.normalized()
 	velocity = direcao_olhando * _n("rolagem_velocidade")
 	corpo.modulate = Color(1, 1, 1, 0.45)
+	set_collision_mask_value(3, false)  # rola por dentro dos inimigos (camada 3 = inimigo)
 	Sons.tocar("rolagem", -5.0, 0.05)
 	await _esperar(_n("rolagem_duracao"))
 	velocity = Vector2.ZERO
+	set_collision_mask_value(3, true)
 	corpo.modulate = Color.WHITE
 	invulneravel = false
 	estado = Estado.LIVRE

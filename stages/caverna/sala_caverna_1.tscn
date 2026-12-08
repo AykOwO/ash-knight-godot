@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://stages/caverna/labirinto.gd" id="R_L"]
+[ext_resource type="PackedScene" path="res://common/mundo/entrada_caverna.tscn" id="R_E"]
 [ext_resource type="PackedScene" path="res://common/mundo/porta.tscn" id="R_0"]
 [ext_resource type="PackedScene" path="res://common/mundo/fogueira.tscn" id="R_1"]
 [ext_resource type="PackedScene" path="res://entities/enemies/goblin/goblin.tscn" id="R_2"]
@@ -165,3 +166,10 @@ position = Vector2(296, 424)
 
 [node name="Aranha2" parent="." instance=ExtResource("R_3")]
 position = Vector2(808, 360)
+
+[node name="EntradaOeste" parent="." instance=ExtResource("R_E")]
+position = Vector2(8, 296)
+
+[node name="EntradaLeste" parent="." instance=ExtResource("R_E")]
+position = Vector2(968, 232)
+scale = Vector2(-1, 1)
