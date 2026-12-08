@@ -1,9 +1,10 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="PackedScene" path="res://common/mundo/porta.tscn" id="R_0"]
 [ext_resource type="PackedScene" path="res://common/mundo/fogueira.tscn" id="R_1"]
 [ext_resource type="PackedScene" path="res://stages/castelo/coluna.tscn" id="R_2"]
 [ext_resource type="PackedScene" path="res://stages/castelo/olhar_dragao.tscn" id="R_3"]
+[ext_resource type="PackedScene" path="res://stages/castelo/tesouro.tscn" id="R_4"]
 [ext_resource type="Script" path="res://common/mundo/revestimento.gd" id="R_S"]
 [ext_resource type="Texture2D" path="res://entrega_arte/ruinas/cenario/larchrow-16x16-dungeon-tileset/Tiles/floor_castle_0.png" id="T_0"]
 [ext_resource type="Texture2D" path="res://entrega_arte/ruinas/cenario/larchrow-16x16-dungeon-tileset/Tiles/floor_castle_1.png" id="T_1"]
@@ -149,4 +150,32 @@ tipo = "estatua"
 [node name="Coluna4" parent="." instance=ExtResource("R_2")]
 position = Vector2(190, 44)
 tipo = "coluna"
+
+[node name="Bau" parent="." instance=ExtResource("R_4")]
+position = Vector2(52, 44)
+tipo = "bau"
+
+[node name="Ouro0" parent="." instance=ExtResource("R_4")]
+position = Vector2(430, 226)
+tipo = "pilha_grande"
+
+[node name="Ouro1" parent="." instance=ExtResource("R_4")]
+position = Vector2(96, 52)
+tipo = "pilha_pequena"
+
+[node name="Ouro2" parent="." instance=ExtResource("R_4")]
+position = Vector2(420, 44)
+tipo = "pilha_pequena"
+
+[node name="Moeda0" parent="." instance=ExtResource("R_4")]
+position = Vector2(150, 236)
+tipo = "moeda"
+
+[node name="Moeda1" parent="." instance=ExtResource("R_4")]
+position = Vector2(360, 96)
+tipo = "moeda"
+
+[node name="Moeda2" parent="." instance=ExtResource("R_4")]
+position = Vector2(250, 150)
+tipo = "moeda"
 
