@@ -1,0 +1,32 @@
+{
+	"nome": "Cavaleiro de Cinza",
+	"vida": 3,
+	"velocidade": 34.0,
+	"deteccao": 150.0,
+	"descanso": 1.0,
+	"tempo_atordoado": 1.6,
+	"multiplicador_dano_atordoado": 2,
+	"recuo": 90.0,
+	"renascer": 6.0,
+	"multiplicador_fogo": 2,
+	"recuo_bloqueio": 60.0,
+	"animacoes": {
+		"parado": "idle",
+		"voar": "walk",
+		"dano": "block",
+		"morrer": "death"
+	},
+	"ciclo": ["golpe"],
+	"ataques": {
+		"golpe": {
+			"alcance": 26.0,
+			"aviso": 0.45,
+			"ativo": 0.2,
+			"dano": 1,
+			"avanco": 70.0,
+			"hitbox_tamanho": [26, 24],
+			"hitbox_deslocamento": 14.0,
+			"anim": "attack"
+		}
+	}
+}
