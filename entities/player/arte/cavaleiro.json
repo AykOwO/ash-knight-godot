@@ -2,7 +2,7 @@
 	"imagem": "res://entities/player/arte/cavaleiro.png",
 	"celula": [60, 50],
 	"ancora": [34, 48],
-	"olha_para_esquerda": true,
+	"olha_para_esquerda": false,
 	"animacoes": [
 		{"nome": "idle", "quadros": 4, "fps": 4, "repete": true},
 		{"nome": "walk", "quadros": 4, "fps": 8, "repete": true},

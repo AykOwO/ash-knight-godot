@@ -28,5 +28,6 @@
 	"hitstop_parry": 0.12,
 	"hitstop_dano": 0.1,
 	"dano_queda": 1,
-	"queda_duracao": 0.45
+	"queda_duracao": 0.45,
+	"estamina_faixas": [0.75, 0.5, 0.25]
 }

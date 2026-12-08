@@ -43,6 +43,7 @@ const PADRAO := {
 	"hitstop_dano": 0.1,
 	"dano_queda": 1,
 	"queda_duracao": 0.45,
+	"estamina_faixas": [0.75, 0.5, 0.25],
 }
 const COR_CHEIA := Color(0.85, 0.2, 0.15)
 const COR_VAZIA := Color(0.5, 0.5, 0.5)
@@ -51,6 +52,13 @@ const COR_DEFESA := Color(0.6, 0.8, 1.0)
 const COR_MAGIA := Color(0.8, 0.5, 1.0)
 const COR_ESCUDO := Color(0.6, 0.85, 1.0, 0.8)
 const COR_ESCUDO_PARRY := Color(1.0, 0.95, 0.4, 0.95)
+## Tons do cavaleiro por faixa de estamina (cheia -> vazia): saturação, brilho, matiz do pano.
+const TONS_ESTAMINA := [
+	[1.35, 1.1, Vector3(1.0, 1.0, 1.0)],    # vermelho vivo
+	[0.9, 0.6, Vector3(0.8, 0.45, 0.85)],  # vinho
+	[0.0, 1.2, Vector3(1.0, 1.0, 1.0)],     # cinza claro
+	[0.0, 0.55, Vector3(1.0, 1.0, 1.0)],    # cinza escuro
+]
 
 var estado := Estado.LIVRE
 var direcao_olhando := Vector2.DOWN
@@ -485,6 +493,7 @@ func _atualizar_visual() -> void:
 
 ## O sprite do cavaleiro substitui o quadrado: o quadrado e a faixa do golpe ficam invisíveis
 ## (continuam lá, com as cores de estado, que passam para o sprite de leve).
+## A estamina aparece na cor: vermelho vivo, vinho, cinza claro, cinza escuro.
 func _criar_sprite() -> void:
 	if not FileAccess.file_exists(ARQUIVO_ARTE):
 		return
@@ -495,8 +504,10 @@ func _criar_sprite() -> void:
 	move_child(sprite, corpo.get_index() + 1)
 	corpo.self_modulate.a = 0.0
 	golpe_visual.self_modulate.a = 0.0
-	barra_estamina.offset_top = 9.0  # a barra de estamina vai para debaixo dos pés
-	barra_estamina.offset_bottom = 11.0
+	barra_estamina.visible = false  # a estamina aparece na cor do cavaleiro, como no Atari
+	var mat := ShaderMaterial.new()
+	mat.shader = preload("res://common/arte/cor_estamina.gdshader")
+	sprite.material = mat
 	sprite.play("idle")
 
 
@@ -516,3 +527,18 @@ func _atualizar_sprite() -> void:
 	var cor := Color.WHITE.lerp(corpo.modulate, 0.35)
 	cor.a = corpo.modulate.a
 	sprite.modulate = cor
+	var tom: Array = TONS_ESTAMINA[_faixa_estamina()]
+	var mat := sprite.material as ShaderMaterial
+	mat.set_shader_parameter("saturacao", tom[0])
+	mat.set_shader_parameter("brilho", tom[1])
+	mat.set_shader_parameter("matiz", tom[2])
+
+
+## 0 = cheia (vermelho vivo) ... 3 = quase vazia (cinza escuro).
+func _faixa_estamina() -> int:
+	var fracao := estamina / _n("estamina_maxima")
+	var faixas: Array = _dados["estamina_faixas"]
+	for i in faixas.size():
+		if fracao >= float(faixas[i]):
+			return i
+	return faixas.size()
