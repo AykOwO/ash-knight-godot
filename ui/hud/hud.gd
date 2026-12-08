@@ -18,6 +18,8 @@ var _coracoes: Array[TextureRect] = []
 var _barra_mana: Barra
 var _barra_chefe: Barra
 var _label_magia: Label
+var _icone_magia: TextureRect
+var _icone_mostrado := ""
 var _label_pocoes: Label
 var _chaves_box: HBoxContainer
 var _chaves_mostradas := ""
@@ -99,6 +101,12 @@ func _montar() -> void:
 	_barra_mana = Barra.new()
 	linha_mana.add_child(_barra_mana)
 	_barra_mana.configurar("mana", 64)
+	_icone_magia = TextureRect.new()
+	_icone_magia.custom_minimum_size = Vector2(24, 24)
+	_icone_magia.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_icone_magia.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_icone_magia.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	linha_mana.add_child(_icone_magia)
 	_label_magia = Label.new()
 	linha_mana.add_child(_label_magia)
 	var linha_pocao := HBoxContainer.new()
@@ -128,6 +136,11 @@ func _atualizar() -> void:
 		c.texture = load(ICONES + nome + ".png")
 	_barra_mana.definir(float(_jogador.mana) / float(_jogador.mana_maxima))
 	_label_magia.text = _jogador.nome_magia_atual()
+	var icone := _jogador.icone_magia_atual()
+	if icone != _icone_mostrado:
+		_icone_mostrado = icone
+		_icone_magia.texture = load(icone) if icone != "" else null
+		_icone_magia.visible = icone != ""
 	_label_pocoes.text = "x%d" % _jogador.pocoes
 	var mundo := get_tree().get_first_node_in_group("mundo")
 	var chaves: Array = mundo.get("_chaves") if mundo != null and mundo.get("_chaves") != null else []

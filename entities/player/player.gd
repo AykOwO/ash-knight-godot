@@ -359,6 +359,13 @@ func liberar_magia(id: String) -> void:
 	magia_atual = magias_liberadas.find(id)  # a magia nova já vem selecionada
 
 
+## Caminho do ícone da magia atual (vazio se não há magia).
+func icone_magia_atual() -> String:
+	if magias_liberadas.is_empty():
+		return ""
+	return str(_magias[magias_liberadas[magia_atual]].get("icone", ""))
+
+
 func nome_magia_atual() -> String:
 	if magias_liberadas.is_empty():
 		return "nenhuma"
