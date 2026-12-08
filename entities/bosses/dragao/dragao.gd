@@ -150,7 +150,7 @@ func _causar_dano(dano: int) -> void:
 	elif fase == Fase.UM and float(vida) / float(vida_maxima) <= float(dados["fase2_vida"]):
 		fase = Fase.DOIS
 		_indice = 0
-		get_tree().call_group("hud", "mensagem", "O Dragão está furioso: a cauda ataca!")
+		get_tree().call_group("hud", "mensagem", "%s está furioso: a cauda ataca!" % nome())
 
 
 ## Parry: o Dragão fica atordoado e leva dano dobrado.
@@ -216,7 +216,7 @@ func _morrer() -> void:
 	tw.tween_property(self, "modulate", Color(0.35, 0.3, 0.4, 0.0), 2.5)
 	_solido.queue_free()
 	Sons.tocar("minichefe_derrotado", 0.0)
-	get_tree().call_group("hud", "mensagem", "O Dragão Vermelho foi derrotado")
+	get_tree().call_group("hud", "mensagem", "%s foi derrotado" % nome())
 	morreu.emit(self)
 
 

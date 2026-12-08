@@ -1,0 +1,38 @@
+ASH KNIGHT
+Introdução a Jogos e Gamificação, 2026
+
+GRUPO
+Ayko Berger Colaço
+Pedro Elecio Fernandes Realino
+Rafael Chang
+
+JOGO BASE
+Ash Knight para Atari 2600 (assembly 6502),
+feito pelo grupo no Projeto 2
+
+USO DE INTELIGÊNCIA ARTIFICIAL
+Código, efeitos sonoros, música e parte da arte
+foram gerados com IA (Claude Code, da Anthropic),
+a pedido e sob direção do grupo.
+Sprites do cavaleiro: imagens geradas pelo ChatGPT
+a pedido do Ayko, ajustadas pela IA.
+Registro completo: docs/registro-ia.md
+
+ARTE DE TERCEIROS
+Cave tileset: Beast (OpenGameArt), CC-BY 3.0
+16x16 Dungeon Tileset: larchrow
+16x16 Characters & Monsters: larchrow
+Dark Fantasy Enemies (Bat): monopixelart
+Kyrise's Free 16x16 RPG Icon Pack
+© 2018 by Kyrise, CC BY 4.0
+Pixel-art Bonfire: bonvicio
+Pixel RPG Starter Pack: MorbidEmber, MIT
+Pixel HUD Free: khurdbeen, CC0
+Ironcrypt Dark Fantasy UI (amostra grátis):
+indietoolsmith, CC0
+
+DRAGÃO KALAMEET
+Folha de sprites trazida pelo grupo
+(origem: a completar)
+
+Obrigado por jogar!

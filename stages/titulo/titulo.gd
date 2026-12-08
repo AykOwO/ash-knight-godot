@@ -1,5 +1,5 @@
 extends Control
-## Tela de título: Continuar (se houver save), Novo jogo, Controles e Sair. Funciona com teclado, mouse e controle.
+## Tela de título: Continuar (se houver save), Novo jogo, Controles, Som, Créditos e Sair. Funciona com teclado, mouse e controle.
 
 const MUNDO := "res://stages/mundo/mundo.tscn"
 const CONTROLES := """MOVER: WASD  /  direcional ou analógico
@@ -45,7 +45,7 @@ func _ready() -> void:
 	add_child(sub)
 
 	_menu = VBoxContainer.new()
-	_menu.position = Vector2(180, 130)
+	_menu.position = Vector2(180, 118)
 	_menu.size = Vector2(120, 100)
 	_menu.add_theme_constant_override("separation", 4)
 	add_child(_menu)
@@ -55,6 +55,7 @@ func _ready() -> void:
 	var novo := _botao("Novo jogo", _novo_jogo)
 	_botao("Controles", _mostrar_controles)
 	_botao("Som", _mostrar_som)
+	_botao("Créditos", func(): get_tree().change_scene_to_file("res://stages/titulo/creditos.tscn"))
 	_botao("Sair", func(): get_tree().quit())
 	(primeiro if primeiro != null else novo).grab_focus()
 
