@@ -24,8 +24,8 @@ var _hurtbox: Hurtbox
 
 func iniciar(posicao: Vector2, vida_inicial: int, tempo_renascer: float) -> void:
 	position = posicao
-	vida_maxima = vida_inicial
-	vida = vida_inicial
+	vida_maxima = ModoTeste.vida(vida_inicial)
+	vida = vida_maxima
 	_tempo_renascer = tempo_renascer
 	_corpo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_corpo)

@@ -44,7 +44,7 @@ func _ready() -> void:
 		push_error("Dragão sem dados válidos: %s" % ARQUIVO)
 		return
 	dados = lido
-	vida_maxima = int(dados["vida"])
+	vida_maxima = ModoTeste.vida(int(dados["vida"]))
 	vida = vida_maxima
 	_montar_cabeca()
 	_montar_cauda()

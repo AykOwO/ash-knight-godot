@@ -48,7 +48,7 @@ func _ready() -> void:
 		push_error("Inimigo sem dados válidos: %s" % arquivo_dados)
 		set_physics_process(false)
 		return
-	vida_maxima = int(dados["vida"])
+	vida_maxima = ModoTeste.vida(int(dados["vida"]))
 	vida = vida_maxima
 	if not bool(dados.get("voa", false)):
 		set_collision_mask_value(8, true)  # não anda sobre o abismo das ruínas (camada 8)
