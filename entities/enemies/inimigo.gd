@@ -30,6 +30,8 @@ var _dir_ataque := Vector2.RIGHT
 var _ataque_atual: Dictionary = {}
 var _olhar := "down"  # para quem tem animações por direção (_left, _right...)
 var empurra := 0.0  # força do empurrão do ataque atual (lida pelo cavaleiro ao ser atingido)
+var _recuo := Vector2.ZERO  # empurrão do golpe do cavaleiro; some sozinho
+var _caindo := false
 
 @onready var corpo: ColorRect = $Corpo
 @onready var ataque: Area2D = $Ataque
@@ -94,7 +96,44 @@ func _physics_process(_delta: float) -> void:
 			velocity = _dir_ataque * float(_ataque_atual.get("avanco", 0.0))
 		_:
 			velocity = Vector2.ZERO
+	if estado != Estado.MORTO:
+		velocity += _recuo
 	move_and_slide()
+	_atualizar_recuo(_delta)
+
+
+# --- recuo e queda no abismo (ruínas) ------------------------------------------
+
+## Enquanto recua do golpe, o abismo não segura o inimigo; se ele parar em cima, cai e morre.
+func _atualizar_recuo(delta: float) -> void:
+	if _recuo == Vector2.ZERO:
+		return
+	_recuo = _recuo.move_toward(Vector2.ZERO, 900.0 * delta)
+	var chao := get_tree().get_first_node_in_group("chao_ruinas")
+	if chao and not _caindo and estado != Estado.MORTO and chao.eh_abismo(global_position):
+		_cair()
+		return
+	if _recuo == Vector2.ZERO and not bool(dados.get("voa", false)):
+		set_collision_mask_value(8, true)
+
+
+func _cair() -> void:
+	_caindo = true
+	vida = 0
+	vida_mudou.emit(vida, vida_maxima)
+	Sons.tocar_em(_som("morte", "inimigo_morte"), global_position, -3.0)
+	estado = Estado.MORTO
+	_acao_id += 1
+	_recuo = Vector2.ZERO
+	velocity = Vector2.ZERO
+	_desligar_hitbox()
+	$Colisao.set_deferred("disabled", true)
+	$Hurtbox/Forma.set_deferred("disabled", true)
+	morreu.emit(self)
+	var t := create_tween().set_parallel()
+	t.tween_property(self, "scale", scale * 0.1, 0.45)
+	t.tween_property(self, "modulate", Color(0.2, 0.2, 0.2, 0.0), 0.45)
+	t.chain().tween_callback(queue_free)
 
 
 func _proximo_ataque() -> String:
@@ -238,12 +277,23 @@ func _ao_ser_atingido(dano: int, _origem: Node) -> void:
 	if vida <= 0:
 		_morrer()
 		return
+	_recuar(_origem)
 	Sons.tocar_em(_som("dano", "inimigo_dano"), global_position, -5.0)
 	_piscando = true
 	_atualizar_cor()
 	await _esperar(0.1)
 	_piscando = false
 	_atualizar_cor()
+
+
+## O golpe do cavaleiro empurra o inimigo para longe dele (JSON "recuo"; chefes não recuam).
+func _recuar(origem: Node) -> void:
+	var forca := float(dados.get("recuo", 0.0 if is_in_group("chefe") else 180.0))
+	if forca <= 0.0 or not (origem is Node2D) or not origem.is_in_group("jogador"):
+		return
+	var dir := (global_position - (origem as Node2D).global_position).normalized()
+	_recuo = dir * forca
+	set_collision_mask_value(8, false)  # pode ser empurrado para o abismo
 
 
 ## Som de dano ou de morte: o JSON pode trazer "sons": {"dano": ..., "morte": ...}.
