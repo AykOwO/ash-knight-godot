@@ -48,6 +48,8 @@ func _ready() -> void:
 		return
 	vida_maxima = int(dados["vida"])
 	vida = vida_maxima
+	if not bool(dados.get("voa", false)):
+		set_collision_mask_value(8, true)  # não anda sobre o abismo das ruínas (camada 8)
 	ataque_forma.shape = RectangleShape2D.new()  # uma forma própria por inimigo
 	ataque.area_entered.connect(_ao_ataque_acertar)
 	$Hurtbox.atingido.connect(_ao_ser_atingido)

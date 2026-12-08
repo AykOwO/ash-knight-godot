@@ -1,6 +1,7 @@
 {
 	"nome": "Morcego Ancião",
 	"vida": 10,
+	"voa": true,
 	"velocidade": 55.0,
 	"deteccao": 420.0,
 	"descanso": 0.9,

@@ -26,5 +26,7 @@
 	"pocao_velocidade_multiplicador": 0.4,
 	"hitstop_acerto": 0.06,
 	"hitstop_parry": 0.12,
-	"hitstop_dano": 0.1
+	"hitstop_dano": 0.1,
+	"dano_queda": 1,
+	"queda_duracao": 0.45
 }

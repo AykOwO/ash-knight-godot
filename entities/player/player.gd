@@ -40,6 +40,8 @@ const PADRAO := {
 	"hitstop_acerto": 0.06,
 	"hitstop_parry": 0.12,
 	"hitstop_dano": 0.1,
+	"dano_queda": 1,
+	"queda_duracao": 0.45,
 }
 const COR_CHEIA := Color(0.85, 0.2, 0.15)
 const COR_VAZIA := Color(0.5, 0.5, 0.5)
@@ -74,6 +76,7 @@ var _ordem_magias: Array = []
 var _atraso_mana := 0.0
 var _mult_conjura := 0.3
 var _empurrao := Vector2.ZERO  # rajada de vento de inimigos; some sozinha
+var caindo := false  # caiu no abismo das ruínas
 
 @onready var corpo: ColorRect = $Corpo
 @onready var barra_estamina: ColorRect = $BarraEstamina
@@ -98,6 +101,8 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if caindo:
+		return
 	var entrada := Input.get_vector("mover_esquerda", "mover_direita", "mover_cima", "mover_baixo")
 	_inv_dano = maxf(_inv_dano - delta, 0.0)
 	_recarga_defesa = maxf(_recarga_defesa - delta, 0.0)
@@ -248,6 +253,28 @@ func _rolar(entrada: Vector2) -> void:
 	corpo.modulate = Color.WHITE
 	invulneravel = false
 	estado = Estado.LIVRE
+
+
+func rolando() -> bool:
+	return estado == Estado.ROLAGEM
+
+
+# --- queda no abismo (ruínas) ------------------------------------------------
+
+## Pisou no abismo: encolhe como se caísse, volta na última pedra firme e perde vida.
+func cair(destino: Vector2) -> void:
+	caindo = true
+	velocity = Vector2.ZERO
+	_empurrao = Vector2.ZERO
+	_esconder_escudo()
+	estado = Estado.LIVRE
+	var t := create_tween()
+	t.tween_property(self, "scale", Vector2.ONE * 0.1, _n("queda_duracao"))
+	await t.finished
+	global_position = destino
+	scale = Vector2.ONE
+	caindo = false
+	_levar_dano(int(_n("dano_queda")))
 
 
 # --- defesa e parry ----------------------------------------------------------
