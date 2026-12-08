@@ -2,6 +2,7 @@ class_name ChaoRuinas
 extends Node2D
 ## Chão das ruínas sobre um abismo. O mapa é uma grade de casas de 16 px:
 ##   "." pedra firme   "x" pedra rachada (racha ao pisar, cai e volta depois)   "o" abismo
+##   "d" pedra firme que desaba de vez quando o chefe da sala chega a "desaba_com_chefe" da vida
 ## O caminho principal é sempre de pedra firme; as rachadas são só atalhos.
 ## O cavaleiro que pisa no abismo (fora da rolagem) cai: perde 1 coração e volta à última pedra firme.
 ## Os inimigos não andam no abismo (camada 8 "abismo" bloqueia só eles); voadores ignoram.
@@ -12,8 +13,11 @@ const CASA := 16
 const PASTA := "res://entrega_arte/ruinas/cenario/larchrow-16x16-dungeon-tileset/Tiles/"
 const TEMPO_RACHANDO := 0.7   # quanto a pedra treme antes de cair
 const TEMPO_VOLTAR := 5.0     # quanto tempo a pedra rachada fica caída
+const TEMPO_DESABE := 1.2     # aviso (tremor) antes da primeira faixa da arena cair
+const ATRASO_FAIXA := 0.35    # cada faixa, de fora para dentro, cai um pouco depois
 
 @export var mapa: PackedStringArray = []
+@export var desaba_com_chefe := 0.5  # fração da vida do chefe que derruba as casas "d"
 
 var _abismo_tex: Array[Texture2D] = []
 var _rachadura: Texture2D
@@ -23,6 +27,9 @@ var _caidas := {}     # Vector2i -> segundos até voltar
 var _pontes := {}     # Vector2i -> true: casas cobertas por um pilar tombado
 var _corpo: StaticBody2D
 var _ultimo_seguro := Vector2.ZERO
+var _perdidas := {}   # Vector2i -> true: casas "d" que desabaram (não voltam)
+var _chefe: Node
+var _desabou := false
 
 
 func _ready() -> void:
@@ -55,7 +62,7 @@ func _letra(c: Vector2i) -> String:
 
 
 func _vazia(c: Vector2i) -> bool:
-	return not _pontes.has(c) and (_letra(c) == "o" or _caidas.has(c))
+	return not _pontes.has(c) and (_letra(c) == "o" or _caidas.has(c) or _perdidas.has(c))
 
 
 ## Um pilar tombou: essas casas viram chão firme (ponte).
@@ -80,7 +87,10 @@ func _physics_process(delta: float) -> void:
 		_rachando[c] -= delta
 		if _rachando[c] <= 0.0:
 			_rachando.erase(c)
-			_caidas[c] = TEMPO_VOLTAR
+			if _letra(c) == "d":
+				_perdidas[c] = true
+			else:
+				_caidas[c] = TEMPO_VOLTAR
 			Sons.tocar("dragao_garra_chao", -10.0, 0.15)  # (sem som próprio ainda)
 			mudou = true
 	for c in _caidas.keys():
@@ -90,6 +100,7 @@ func _physics_process(delta: float) -> void:
 			mudou = true
 	if mudou:
 		_montar_colisao()
+	_vigiar_chefe()
 	_vigiar_jogador()
 	queue_redraw()
 
@@ -102,14 +113,79 @@ func _vigiar_jogador() -> void:
 	var l := _letra(c)
 	if _vazia(c):
 		if not p.rolando():  # rolando, o cavaleiro passa por cima de um buraco curto
-			p.cair(_ultimo_seguro)
+			p.cair(_ponto_seguro(p.global_position))
 		return
 	if l == "x":
 		if not _rachando.has(c):
 			_rachando[c] = TEMPO_RACHANDO
 			Sons.tocar("passo_cascalho_2", -2.0, 0.1)
-	elif l == ".":
+	elif l == "." or l == "d":
 		_ultimo_seguro = to_global(Vector2(c) * CASA + Vector2.ONE * CASA / 2.0)
+
+
+## Onde o cavaleiro volta depois de cair: a última pedra firme, ou, se ela desabou, a pedra firme mais perto.
+func _ponto_seguro(perto: Vector2) -> Vector2:
+	if not eh_abismo(_ultimo_seguro):
+		return _ultimo_seguro
+	var melhor := _ultimo_seguro
+	var melhor_d := INF
+	for y in mapa.size():
+		for x in mapa[y].length():
+			var c := Vector2i(x, y)
+			if x == 0 or y == 0 or y == mapa.size() - 1 or x == mapa[y].length() - 1:
+				continue  # borda = parede
+			if _vazia(c) or not (_letra(c) == "." or _letra(c) == "d") or _rachando.has(c):
+				continue
+			var centro := to_global(Vector2(c) * CASA + Vector2.ONE * CASA / 2.0)
+			var d := centro.distance_squared_to(perto)
+			if d < melhor_d:
+				melhor_d = d
+				melhor = centro
+	return melhor
+
+
+# --- arena que desaba ------------------------------------------------------------
+
+func _vigiar_chefe() -> void:
+	if _desabou:
+		return
+	if _chefe == null or not is_instance_valid(_chefe):
+		_chefe = null
+		for c in get_tree().get_nodes_in_group("chefe"):
+			if c.get_parent() == get_parent():
+				_chefe = c
+		if _chefe == null:
+			return
+	if _chefe.vida > 0 and _chefe.vida <= _chefe.vida_maxima * desaba_com_chefe:
+		_desabar()
+
+
+## As casas "d" racham todas juntas e caem em faixas, de fora (perto do abismo) para dentro.
+func _desabar() -> void:
+	_desabou = true
+	var faixa := {}
+	var fila: Array[Vector2i] = []
+	for y in mapa.size():
+		for x in mapa[y].length():
+			var c := Vector2i(x, y)
+			if _letra(c) != "d":
+				continue
+			for v in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+				if _vazia(c + v):
+					faixa[c] = 0
+					fila.append(c)
+					break
+	while not fila.is_empty():
+		var c: Vector2i = fila.pop_front()
+		for v in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			var n: Vector2i = c + v
+			if _letra(n) == "d" and not faixa.has(n):
+				faixa[n] = faixa[c] + 1
+				fila.append(n)
+	for c in faixa:
+		_rachando[c] = TEMPO_DESABE + ATRASO_FAIXA * faixa[c]
+	Sons.tocar("dragao_rugido", -6.0)  # (provisório) estrondo da arena
+	HitStop.aplicar(0.1)
 
 
 func _tem_alguem_em(c: Vector2i) -> bool:
@@ -151,7 +227,7 @@ func _draw() -> void:
 	for y in linhas:
 		for x in colunas:
 			var c := Vector2i(x, y)
-			if _letra(c) == "x" and not _caidas.has(c):
+			if (_letra(c) == "x" and not _caidas.has(c)) or (_rachando.has(c) and _letra(c) == "d"):
 				var tremor := Vector2.ZERO
 				if _rachando.has(c):
 					tremor = Vector2(randf_range(-1, 1), randf_range(-1, 1)).round()
