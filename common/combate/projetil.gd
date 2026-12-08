@@ -52,6 +52,8 @@ func _physics_process(delta: float) -> void:
 		var consulta := PhysicsRayQueryParameters2D.create(global_position, global_position + passo + direcao * raio, 1)
 		var hit := get_world_2d().direct_space_state.intersect_ray(consulta)
 		if not hit.is_empty():
+			if hit["collider"].has_meta("pilar"):  # o osso bate num pilar das ruínas e ajuda a derrubá-lo
+				hit["collider"].get_meta("pilar").receber_impacto()
 			direcao = direcao.bounce(hit["normal"]).normalized()
 			quiques -= 1
 			passo = direcao * velocidade * delta

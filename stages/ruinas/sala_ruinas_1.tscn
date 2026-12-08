@@ -1,9 +1,10 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="PackedScene" path="res://common/mundo/porta.tscn" id="R_0"]
 [ext_resource type="PackedScene" path="res://common/mundo/fogueira.tscn" id="R_1"]
 [ext_resource type="PackedScene" path="res://entities/enemies/esqueleto/esqueleto.tscn" id="R_2"]
 [ext_resource type="PackedScene" path="res://entities/enemies/slime/slime.tscn" id="R_3"]
+[ext_resource type="PackedScene" path="res://stages/ruinas/pilar.tscn" id="R_4"]
 [ext_resource type="Script" path="res://common/mundo/revestimento.gd" id="R_S"]
 [ext_resource type="Texture2D" path="res://entrega_arte/ruinas/cenario/larchrow-16x16-dungeon-tileset/Tiles/floor_dungeon_0.png" id="T_0"]
 [ext_resource type="Texture2D" path="res://entrega_arte/ruinas/cenario/larchrow-16x16-dungeon-tileset/Tiles/floor_dungeon_1.png" id="T_1"]
@@ -28,7 +29,7 @@ tamanho = Vector2(480, 270)
 
 [node name="Chao" type="Node2D" parent="."]
 script = ExtResource("R_C")
-mapa = PackedStringArray("..............................", ".oooooooooooooooooooooooooooo.", ".ooooooooooo......ooooooooooo.", ".oo...............xxxxooooooo.", ".oo...............xxxxxxooooo.", ".oo..ooooooo......ooooxxooooo.", ".....ooooooo......oooooo......", ".....ooooooooo..oooooo........", ".....xxxxxxxxx..xxxxxx........", ".....ooooooooo..oooooo........", ".....ooooooo........oo........", ".o........oo........oo..ooooo.", ".o......................ooooo.", ".ooo....................ooooo.", ".ooo......ooooooooooooooooooo.", ".oooooooooooooooooooooooooooo.", "..............................")
+mapa = PackedStringArray("..............................", ".oooooooooooooooooooooooooooo.", ".ooooooooooo......ooooooooooo.", ".oo...............xxxxooooooo.", ".oo...............xxxxxxooooo.", ".oo..ooooooo......ooooxxooooo.", ".....ooooooo......oooooo......", ".....ooooooooo..oooooo........", ".....xxxxxxxxx..xxxxxx........", ".....ooooooooo..oooooo........", ".....ooooooo........oo........", ".o........oo........oo..ooooo.", ".o..................ooooooooo.", ".ooo................ooooooooo.", ".ooo......ooooooooooooooooooo.", ".oooooooooooooooooooooooooooo.", "..............................")
 
 [node name="Paredes" type="StaticBody2D" parent="."]
 
@@ -133,4 +134,9 @@ position = Vector2(248, 200)
 
 [node name="Esqueleto1" parent="." instance=ExtResource("R_2")]
 position = Vector2(408, 120)
+
+[node name="Pilar1" parent="." instance=ExtResource("R_4")]
+position = Vector2(312, 168)
+direcao_queda = Vector2i(1, 0)
+comprimento = 2
 

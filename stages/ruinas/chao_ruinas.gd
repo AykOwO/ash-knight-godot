@@ -20,6 +20,7 @@ var _rachadura: Texture2D
 var _cascalho: Texture2D
 var _rachando := {}   # Vector2i -> segundos restantes tremendo
 var _caidas := {}     # Vector2i -> segundos até voltar
+var _pontes := {}     # Vector2i -> true: casas cobertas por um pilar tombado
 var _corpo: StaticBody2D
 var _ultimo_seguro := Vector2.ZERO
 
@@ -46,13 +47,24 @@ func casa_de(pos: Vector2) -> Vector2i:
 
 
 func _letra(c: Vector2i) -> String:
+	if _pontes.has(c):
+		return "."
 	if c.y < 0 or c.y >= mapa.size() or c.x < 0 or c.x >= mapa[c.y].length():
 		return "."  # fora do mapa: parede/borda, conta como firme
 	return mapa[c.y][c.x]
 
 
 func _vazia(c: Vector2i) -> bool:
-	return _letra(c) == "o" or _caidas.has(c)
+	return not _pontes.has(c) and (_letra(c) == "o" or _caidas.has(c))
+
+
+## Um pilar tombou: essas casas viram chão firme (ponte).
+func firmar(casas: Array[Vector2i]) -> void:
+	for c in casas:
+		_pontes[c] = true
+		_caidas.erase(c)
+		_rachando.erase(c)
+	_montar_colisao()
 
 
 ## true se nesse ponto não há chão (abismo ou pedra rachada que já caiu).
