@@ -122,6 +122,8 @@ atlas = ExtResource("T_CAVE")
 region = Rect2(240, 32, 16, 16)
 
 [node name="Sala" type="Node2D"]
+metadata/escuridao = Color(0.08, 0.07, 0.1, 1)
+metadata/luz_jogador = true
 
 [node name="Piso" type="Node2D" parent="."]
 script = ExtResource("R_S")
