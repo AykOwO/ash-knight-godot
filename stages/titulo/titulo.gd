@@ -12,6 +12,7 @@ POÇÃO: Shift  /  Y (Triângulo)
 INTERAGIR (fogueira, chave): F  /  B (Bola)
 CONFIRMAR: Enter  /  A (Xis)
 PAUSA: Esc  /  Start
+TELA CHEIA: F11  (ou Alt+Enter)
 
 Ataques e magias saem na direção em que o cavaleiro olha.
 Aparar no instante do golpe inimigo atordoa o inimigo."""

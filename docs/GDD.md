@@ -152,6 +152,7 @@ O parry nas garras e na mordida atordoa Kalameet, e atordoado ele leva dano dobr
 | Interagir (fogueira, chave) | F | B / Círculo | `interagir` |
 | Confirmar | Enter | A / Cruz | `confirmar` |
 | Pausa | Esc | Start | `pausa` |
+| Tela cheia | F11 ou Alt+Enter | (sem botão) | `tela_cheia` |
 
 O golpe e as magias saem na direção em que o cavaleiro está virado, não na direção do cursor. O mouse só fornece os botões.
 
