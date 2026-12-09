@@ -10,3 +10,4 @@ Thumbs.db
 
 # Pessoal do Claude Code
 .claude/settings.local.json
+__pycache__/
