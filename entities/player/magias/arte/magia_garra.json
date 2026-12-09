@@ -1,0 +1,26 @@
+{
+ "imagem": "res://entities/player/magias/arte/magia_garra.png",
+ "celula": [
+  44,
+  44
+ ],
+ "ancora": [
+  22,
+  22
+ ],
+ "olha_para_esquerda": false,
+ "animacoes": [
+  {
+   "nome": "aviso",
+   "quadros": 1,
+   "fps": 1,
+   "repete": false
+  },
+  {
+   "nome": "ativo",
+   "quadros": 4,
+   "fps": 33,
+   "repete": false
+  }
+ ]
+}

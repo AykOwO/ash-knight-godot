@@ -1,0 +1,26 @@
+{
+ "imagem": "res://entities/player/magias/arte/magia_sopro.png",
+ "celula": [
+  92,
+  42
+ ],
+ "ancora": [
+  46,
+  21
+ ],
+ "olha_para_esquerda": false,
+ "animacoes": [
+  {
+   "nome": "aviso",
+   "quadros": 1,
+   "fps": 1,
+   "repete": false
+  },
+  {
+   "nome": "ativo",
+   "quadros": 4,
+   "fps": 12,
+   "repete": true
+  }
+ ]
+}

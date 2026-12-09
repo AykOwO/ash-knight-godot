@@ -1,18 +1,18 @@
 {
  "imagem": "res://entities/bosses/dragao/arte/dragao_asa.png",
  "celula": [
-  64,
-  62
+  58,
+  61
  ],
  "ancora": [
   0,
-  61
+  60
  ],
  "olha_para_esquerda": false,
  "animacoes": [
   {
    "nome": "voo",
-   "quadros": 4,
+   "quadros": 1,
    "fps": 6,
    "repete": true
   }

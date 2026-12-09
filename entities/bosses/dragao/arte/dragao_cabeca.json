@@ -12,13 +12,13 @@
  "animacoes": [
   {
    "nome": "idle",
-   "quadros": 4,
+   "quadros": 1,
    "fps": 5,
    "repete": true
   },
   {
    "nome": "mordida",
-   "quadros": 4,
+   "quadros": 1,
    "fps": 10,
    "repete": false
   }

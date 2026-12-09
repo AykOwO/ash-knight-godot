@@ -31,6 +31,7 @@ var _morto := false
 var _em_transicao := false
 var _atordoado := false
 var _piscando := false
+var _t := 0.0
 var _id_atordoamento := 0
 var _id_cauda := 0
 var _indice := 0
@@ -60,6 +61,18 @@ func _ready() -> void:
 	_ciclo()
 
 
+func _process(delta: float) -> void:
+	# a arte não troca de quadro (os quadros da folha não se alinham): respira e bate as asas por código
+	_t += delta
+	if _corpo == null or _morto:
+		return
+	_corpo.position.y = _pes.y + sin(_t * 2.0) * 1.5
+	for i in _asas.size():
+		var lado := -1.0 if i == 0 else 1.0
+		_asas[i].rotation = sin(_t * 2.4) * 0.07 * lado
+		_asas[i].scale.y = 2.0 * (1.0 + sin(_t * 2.4 + 0.8) * 0.025)
+
+
 func nome() -> String:
 	return str(dados.get("nome", "Dragão"))
 
@@ -82,15 +95,11 @@ func _montar_corpo() -> void:
 		asa.scale = Vector2(2.0 * lado, 2.0)
 		add_child(asa)
 		asa.play("voo")
-		asa.frame = 0 if lado < 0 else 2
 		_asas.append(asa)
 	_corpo = FolhaSprites.criar_sprite(ARTE + "dragao_corpo.json", _pes)
 	_corpo.scale = ESCALA
 	add_child(_corpo)
 	_corpo.play("idle")
-	_corpo.animation_finished.connect(func():
-		if not _morto:
-			_corpo.play("sem_cabeca" if fase == Fase.TRES else "idle"))
 	var tam_solido := _vetor("corpo_solido")
 	_solido = StaticBody2D.new()
 	_solido.collision_layer = 1
@@ -294,7 +303,8 @@ func _som_do_ataque(nome_ataque: String, aviso: float) -> void:
 		"mordida", "mordida_dupla":
 			som = "magia_mandibula_morde"
 		"cuspe", "cuspe_vertical":
-			som = "magia_fogo_jato"
+			som = "dragao_cuspe"
+			Sons.tocar("dragao_cuspe_aviso", -4.0)
 	await get_tree().create_timer(aviso).timeout
 	if not _morto:
 		Sons.tocar(som, -2.0)
@@ -341,9 +351,7 @@ func _morder(alvo: Vector2, aviso: float, ativo: float) -> void:
 		if perto:
 			perto.atacar(alvo, aviso, ativo)
 		return
-	get_tree().create_timer(maxf(aviso - 0.35, 0.0)).timeout.connect(func():
-		if not _morto and fase != Fase.TRES:
-			_corpo.play("mordida"))
+	get_tree().create_timer(maxf(aviso - 0.2, 0.0)).timeout.connect(_abrir_boca)
 	await get_tree().create_timer(aviso).timeout
 	if _morto:
 		return
@@ -357,6 +365,20 @@ func _morder(alvo: Vector2, aviso: float, ativo: float) -> void:
 	tw.tween_interval(ativo + 0.1)
 	tw.tween_property(m, "modulate:a", 0.0, 0.2)
 	tw.tween_callback(m.queue_free)
+
+
+## O corpo abre a boca e avança um pouco (bote), depois volta.
+func _abrir_boca() -> void:
+	if _morto or fase == Fase.TRES:
+		return
+	_corpo.play("mordida")
+	var tw := create_tween()
+	tw.tween_property(_corpo, "scale", ESCALA * 1.1, 0.12)
+	tw.tween_interval(0.45)
+	tw.tween_property(_corpo, "scale", ESCALA, 0.25)
+	tw.tween_callback(func():
+		if not _morto and fase != Fase.TRES:
+			_corpo.play("idle"))
 
 
 ## A cauda sai da parede da direita: a ponta chacoalha no aviso e, no golpe, varre a sala toda.

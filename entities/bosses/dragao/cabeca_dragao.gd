@@ -46,7 +46,6 @@ func iniciar(posicao: Vector2, vida_inicial: int, tempo_renascer: float, raiz: V
 	_sprite.scale = Vector2(2.0, 2.0)
 	add_child(_sprite)
 	_sprite.play("idle")
-	_sprite.animation_finished.connect(func(): _sprite.play("idle"))
 	_hurtbox = Hurtbox.criar(Vector2(48, 40))
 	add_child(_hurtbox)
 	_hurtbox.atingido.connect(_ao_ser_atingida)
@@ -78,7 +77,9 @@ func atacar(alvo: Vector2, aviso: float, ativo: float) -> void:
 	tw.tween_property(self, "position", alvo - Vector2(0.0, 6.0), 0.08)
 	tw.tween_interval(ativo + 0.15)
 	tw.tween_property(self, "position", _casa, 0.4)
-	tw.tween_callback(func(): atacando = false)
+	tw.tween_callback(func():
+		atacando = false
+		_sprite.play("idle"))
 
 
 func _ao_ser_atingida(dano: int, _origem: Node) -> void:

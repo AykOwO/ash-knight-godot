@@ -454,6 +454,39 @@ def chefes():
     pos(c, lp(ruido(0.3, g), 600) * decai(0.3, 0.07), 0.4, 0.6)
     salvar(p, "dragao_cauda", eco(c, 0.25, 1.1, 0.4), 0.95)
 
+    # fogo do Dragão: grave e rugido de garganta, sem o chiado agudo do sopro do cavaleiro
+    g = rg("dragao_fogo")
+    d = 1.5
+    n = int(d * SR)
+    t = T(d)
+    turb = 0.7 + 0.3 * lp(g.standard_normal(n), 9)
+    corpo = lp(ruido(d, g, "rosa"), 1300) + 1.3 * lp(ruido(d, g, "marrom"), 220)
+    corpo = bp_sweep(corpo, 1000, 380, 3.0) * 1.6 + 0.6 * lp(ruido(d, g, "marrom"), 180)
+    f0 = freq_exp(66, 44, n) * (1 + 0.05 * lp(g.standard_normal(n), 18))
+    garganta = lp(satura(osc(f0, "serra"), 2.0), 420) * (0.75 + 0.25 * np.sin(2 * np.pi * 23 * t))
+    crac = lp(cliques(d, 38, 700, 2800, 0.004, g), 3000) * 0.5
+    env = np.where(t < 0.05, t / 0.05, np.where(t < 0.85, 1.0, np.exp(-(t - 0.85) / 0.22)))
+    c = tela(d + 0.3)
+    pos(c, (corpo * 0.9 + garganta * 1.1 + crac) * turb * env, 0.0, 1.0)
+    pos(c, batida(120, 42, 0.5, 0.12), 0.0, 1.0)  # a pancada da ignição
+    pos(c, lp(ruido(0.25, g), 2200) * decai(0.25, 0.05, 0.001), 0.0, 0.6)
+    salvar(p, "dragao_cuspe", eco(c, 0.2, 1.1, 0.35), 0.9, fade_out=0.05)
+
+    # aviso: ar quente e grave sendo puxado
+    n = int(0.9 * SR)
+    aviso = bp_sweep(ruido(0.9, g), 140, 650, 2.5) * sobe(n, 1.8)
+    aviso += 0.8 * lp(osc(freq_exp(40, 78, n), "serra"), 300) * sobe(n, 2.2)
+    salvar(p, "dragao_cuspe_aviso", aviso, 0.7, fade_out=0.04)
+
+    # fogo que cai do olho: pancada surda + labareda curta
+    d = 0.9
+    c = tela(d)
+    pos(c, batida(100, 38, 0.6, 0.14), 0.0, 1.0)
+    pos(c, lp(ruido(0.6, g, "rosa"), 1500) * decai(0.6, 0.16, 0.003), 0.0, 1.0)
+    pos(c, lp(ruido(0.8, g, "marrom"), 200) * 2 * decai(0.8, 0.25, 0.01), 0.0, 0.8)
+    pos(c, lp(cliques(0.6, 45, 700, 2600, 0.004, g), 3000) * decai(0.6, 0.3), 0.1, 0.4)
+    salvar(p, "dragao_fogo_olho", eco(c, 0.2, 1.0, 0.3), 0.9, fade_out=0.05)
+
     c = tela(1.3)
     pos(c, bp_sweep(ruido(0.22, g), 4200, 1200, 2.0) * inchar(int(0.22 * SR), 0.3, 1.0), 0.0, 0.8)
     pos(c, lp(ruido(0.15, g), 2500) * decai(0.15, 0.035, 0.0005), 0.18, 1.0)

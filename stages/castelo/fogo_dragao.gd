@@ -30,12 +30,12 @@ func iniciar(centro: Vector2, raio: float, aviso: float, duracao: float, dano: i
 	c.radius = raio
 	forma.shape = c
 	add_child(forma)
-	Sons.tocar_em("magia_fogo_inspira", centro, -8.0)
+	Sons.tocar_em("dragao_cuspe_aviso", centro, -8.0)
 	await get_tree().create_timer(aviso, false).timeout
 	_ativo = true
 	_t = 0.0
 	monitoring = true
-	Sons.tocar_em("magia_fogo_jato", centro, -3.0, 0.1)
+	Sons.tocar_em("dragao_fogo_olho", centro, -3.0, 0.1)
 	var decorrido := 0.0
 	while decorrido < duracao:
 		for area in get_overlapping_areas():

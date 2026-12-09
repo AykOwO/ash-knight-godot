@@ -22,7 +22,7 @@ Os arquivos `passo_pedra_1..3` e `passo_cascalho_1..3` existem, mas **não são 
 | Grupo | Arquivos |
 |---|---|
 | Geral | `aviso_ataque` (o aviso laranja), `minichefe_derrotado` |
-| Dragão | `dragao_rugido`, `dragao_garra_chao`, `dragao_cauda`, `dragao_cabeca_cortada`, `dragao_cabeca_nasce`, `dragao_cauterizar` |
+| Dragão | `dragao_rugido`, `dragao_garra_chao`, `dragao_cauda`, `dragao_cabeca_cortada`, `dragao_cabeca_nasce`, `dragao_cauterizar`, `dragao_cuspe`, `dragao_cuspe_aviso`, `dragao_fogo_olho` |
 | Inimigos genéricos | `inimigo_ataque`, `inimigo_dano`, `inimigo_morte` |
 | Goblin | `goblin_golpe`, `goblin_avanco`, `goblin_recuo`, `goblin_dano`, `goblin_morte` |
 | Aranha | `aranha_mordida` (golpe), `aranha_salto`, `aranha_tiro` (cuspe de veneno), `aranha_dano`, `aranha_morte` |

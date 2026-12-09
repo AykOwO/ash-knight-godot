@@ -1,0 +1,26 @@
+{
+ "imagem": "res://entities/player/magias/arte/magia_mandibula.png",
+ "celula": [
+  62,
+  38
+ ],
+ "ancora": [
+  31,
+  19
+ ],
+ "olha_para_esquerda": false,
+ "animacoes": [
+  {
+   "nome": "aviso",
+   "quadros": 1,
+   "fps": 1,
+   "repete": false
+  },
+  {
+   "nome": "ativo",
+   "quadros": 4,
+   "fps": 30,
+   "repete": false
+  }
+ ]
+}

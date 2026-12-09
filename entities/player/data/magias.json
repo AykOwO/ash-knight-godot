@@ -10,6 +10,7 @@
 	"magias": {
 		"garra": {
 			"nome": "Garra Dracônica",
+			"arte": "res://entities/player/magias/arte/magia_garra.json",
 			"icone": "res://entrega_arte/comum/interface/skill_icons_by_quintino_pixels/24x24/skill_icons18.png",
 			"custo": 30.0,
 			"conjura": 0.45,
@@ -41,6 +42,7 @@
 		},
 		"mandibula": {
 			"nome": "Mandíbula",
+			"arte": "res://entities/player/magias/arte/magia_mandibula.json",
 			"icone": "res://entrega_arte/comum/interface/skill_icons_by_quintino_pixels/24x24/skill_icons40.png",
 			"custo": 45.0,
 			"conjura": 0.7,
@@ -72,6 +74,7 @@
 		},
 		"sopro": {
 			"nome": "Sopro de Fogo",
+			"arte": "res://entities/player/magias/arte/magia_sopro.json",
 			"icone": "res://entrega_arte/comum/interface/skill_icons_by_quintino_pixels/24x24/skill_icons3.png",
 			"custo": 60.0,
 			"conjura": 1.3,

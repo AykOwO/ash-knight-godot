@@ -209,27 +209,40 @@ def paleta_unica(grupos):
             g[k] = q
 
 
+def largura_cabeca(im):
+    """Largura do contorno nas linhas de cima (os chifres): serve para casar a escala de dois quadros."""
+    al = np.asarray(im)[..., 3] > 0
+    topo = al[:max(4, int(al.shape[0] * 0.4))]
+    cols = np.where(topo.any(0))[0]
+    return cols.max() - cols.min() + 1
+
+
 def gerar():
+    """Os quadros da folha original são desenhos diferentes (cabeça e garras em lugares diferentes),
+    então animar trocando de quadro treme. Usamos UM quadro limpo de cada peça (parado e boca aberta)
+    e a animação (respirar, asas, bote) é feita por código no jogo."""
     os.makedirs(DESTINO, exist_ok=True)
     P = PAINEIS
-    corpo = [reduzir(FOLHA.crop(c), 3) for c in P['idle']]
-    mord = [reduzir(FOLHA.crop(c), 3) for c in P['mordida']]
-    asa = [cortar_vazio(reduzir(FOLHA.crop(c), 3, True)) for c in P['asa']]
+    parado = reduzir(FOLHA.crop(P['idle'][1]), 3)
+    aberto = reduzir(FOLHA.crop(P['mordida'][2]), 3)
+    k = 0.8  # o quadro da mordida é uma cabeça mais de perto: encolhe para casar com a parada
+    aberto = aberto.resize((round(aberto.width * k), round(aberto.height * k)), Image.NEAREST)
+    # a cabeça de boca aberta vai por cima do corpo parado sem cabeça (mantém peito e garras embaixo)
+    tela_ = elipse(parado, 34, 15, 17, 22, manter=False)
+    tela_.alpha_composite(aberto, ((parado.width - aberto.width) // 2, 0))
+    aberto = tela_
+    corpo, mord = [parado], [aberto]
+    asa = [cortar_vazio(reduzir(FOLHA.crop(P['asa'][2]), 3, True))]
     garra_e = [cortar_vazio(reduzir(FOLHA.crop(c), 6, True)) for c in P['garra_e']]
     garra_d = [cortar_vazio(reduzir(FOLHA.crop(c), 6, True)) for c in P['garra_d']]
-    # cabeça das hidras: recorte da cabeça do quadro parado (elipse) em 1/4
-    cab = []
-    for c in P['idle']:
-        x0, y0, x1, y1 = c
-        im = reduzir(FOLHA.crop((x0 + 30, y0, x0 + 165, y0 + 140)), 5)
-        cab.append(cortar_vazio(elipse(im, im.width / 2, im.height * 0.42, im.width * 0.5, im.height * 0.62)))
-    cab_m = []
-    for c in P['mordida']:
-        x0, y0, x1, y1 = c
-        im = reduzir(FOLHA.crop((x0 + 15, y0, x1 - 15, y0 + 165)), 5.5)
-        cab_m.append(cortar_vazio(elipse(im, im.width / 2, im.height * 0.45, im.width * 0.52, im.height * 0.62)))
-    # corpo sem cabeça (fase 3): tira a cabeça e põe um toco no pescoço
-    sem = [elipse(im, 34, 15, 17, 22, manter=False) for im in corpo]
+    # cabeça das hidras: recorte da cabeça do quadro parado (elipse) em 1/5
+    x0, y0, x1, y1 = P['idle'][1]
+    im = reduzir(FOLHA.crop((x0 + 30, y0, x0 + 165, y0 + 140)), 5)
+    cab = [cortar_vazio(elipse(im, im.width / 2, im.height * 0.42, im.width * 0.5, im.height * 0.62))]
+    x0, y0, x1, y1 = P['mordida'][2]
+    im = reduzir(FOLHA.crop((x0 + 15, y0, x1 - 15, y0 + 165)), 5.5)
+    cab_m = [cortar_vazio(elipse(im, im.width / 2, im.height * 0.45, im.width * 0.52, im.height * 0.62))]
+    sem = [elipse(corpo[0], 34, 15, 17, 22, manter=False)]
     reta = cauda_reta()
     reta = reta.resize((reta.width // 2, reta.height // 2), Image.LANCZOS)
     a = np.asarray(reta).copy()
@@ -241,7 +254,7 @@ def gerar():
     for g in grupos.values():
         for k, im in enumerate(g):
             g[k] = contornar(im)
-    corpo, mord, sem = grupos['corpo'][:4], grupos['corpo'][4:8], grupos['corpo'][8:]
+    corpo, mord, sem = grupos['corpo'][:1], grupos['corpo'][1:2], grupos['corpo'][2:]
     for im in sem:  # o pescoço cortado (já cauterizado pelo próprio fogo) no lugar da cabeça
         im.alpha_composite(toco(True, 20, 18), (24, 22))
     folha('dragao_corpo', [('idle', corpo, 5, True), ('mordida', mord, 8, False), ('sem_cabeca', sem, 5, True)],
@@ -249,7 +262,7 @@ def gerar():
     folha('dragao_asa', [('voo', grupos['asa'], 6, True)], lambda w, h: [0, h - 1])
     folha('dragao_garra', [('esquerda', grupos['garra'][:4], 10, False), ('direita', grupos['garra'][4:], 10, False)],
           lambda w, h: [w // 2, h - 1])
-    folha('dragao_cabeca', [('idle', grupos['cab'][:4], 5, True), ('mordida', grupos['cab'][4:], 10, False)],
+    folha('dragao_cabeca', [('idle', grupos['cab'][:1], 5, True), ('mordida', grupos['cab'][1:], 10, False)],
           lambda w, h: [w // 2, h - 1])
     # cauda: um gomo (um espinho) que se repete, a ponta e os tocos, numa folha só
     reta = grupos['cauda'][0]
