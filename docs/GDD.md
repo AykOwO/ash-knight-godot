@@ -79,6 +79,8 @@ Os números ficam em `entities/player/data/player.json` e `magias.json`.
 
 ### Magias
 
+Cada magia gasta mana **e** 1 ponto de estamina (48): sem estamina não dá para conjurar, o que impede repetir a magia sem parar.
+
 O jogador usa a magia escolhida e alterna entre as que já tem. O ícone e o nome da magia atual ficam no HUD.
 
 | Magia | Onde se ganha | Custo | Efeito |
@@ -92,6 +94,8 @@ O jogador usa a magia escolhida e alterna entre as que já tem. O ícone e o nom
 Todo ataque tem aviso antes do golpe: o inimigo fica laranja, ou uma zona aparece no chão. Os números ficam em `entities/*/data/*.json`.
 
 ### Inimigos comuns
+
+Encostar num inimigo comum causa 1 de dano, a não ser que o cavaleiro esteja rolando. Aparar um golpe atordoa o inimigo por cerca de 1 s e o próximo golpe é crítico (dano triplo).
 
 | Região | Inimigos |
 |---|---|
