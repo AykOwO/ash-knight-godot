@@ -3,6 +3,7 @@
 	"vida": 1,
 	"velocidade": 58.0,
 	"deteccao": 200.0,
+	"dano_contato": 0,
 	"descanso": 0.5,
 	"tempo_atordoado": 1.0,
 	"multiplicador_dano_atordoado": 1,

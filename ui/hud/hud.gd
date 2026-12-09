@@ -72,12 +72,12 @@ func _unhandled_input(evento: InputEvent) -> void:
 		get_tree().change_scene_to_file("res://stages/titulo/creditos.tscn")
 
 
-func mensagem(texto_novo: String) -> void:
+func mensagem(texto_novo: String, segundos := 2.5) -> void:
 	_mensagem_id += 1
 	var id := _mensagem_id
 	mensagem_label.text = texto_novo
 	mensagem_label.visible = true
-	await get_tree().create_timer(2.5).timeout
+	await get_tree().create_timer(segundos).timeout
 	if id == _mensagem_id:
 		mensagem_label.visible = false
 

@@ -118,12 +118,12 @@ tamanho = Vector2(40, 16)
 position = Vector2(240, 8)
 destino = "castelo_2"
 entrada = "sul"
+libera_magia = "sopro"
 tamanho = Vector2(40, 16)
 
 [node name="Fogueira" parent="." instance=ExtResource("R_1")]
 position = Vector2(72, 230)
 id = "castelo"
-libera_magia = "sopro"
 
 [node name="OlharDragao" parent="." instance=ExtResource("R_7")]
 position = Vector2(458, 128)

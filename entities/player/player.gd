@@ -231,6 +231,8 @@ func _ao_golpe_acertar(area: Area2D) -> void:
 	# um golpe só acerta cada alvo uma vez
 	if area in _acertados or not area.has_method("receber_golpe"):
 		return
+	if not Parede.livre(self, area):
+		return  # alvo do outro lado de uma parede
 	_acertados.append(area)
 	area.receber_golpe(int(_dados["dano"]), self)
 	Sons.tocar("espada_acerta_carne", -3.0, 0.08)
@@ -381,7 +383,9 @@ func _trocar_magia() -> void:
 func _pode_conjurar() -> bool:
 	if magias_liberadas.is_empty():
 		return false
-	return mana >= float(_magias[magias_liberadas[magia_atual]]["custo"])
+	var dados: Dictionary = _magias[magias_liberadas[magia_atual]]
+	# além da mana, a magia pede estamina (1 ponto = 48): sem ela não dá para spammar
+	return mana >= float(dados["custo"]) and estamina >= float(dados.get("custo_estamina", 48.0))
 
 
 func _regenerar_mana(delta: float) -> void:
@@ -394,6 +398,7 @@ func _regenerar_mana(delta: float) -> void:
 func _conjurar() -> void:
 	var dados: Dictionary = _magias[magias_liberadas[magia_atual]]
 	mana -= float(dados["custo"])
+	_gastar(float(dados.get("custo_estamina", 48.0)))
 	_atraso_mana = _n("mana_atraso_regeneracao")
 	estado = Estado.CONJURANDO
 	_mult_conjura = float(dados["velocidade_multiplicador"])

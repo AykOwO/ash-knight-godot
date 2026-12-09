@@ -140,3 +140,9 @@ position = Vector2(312, 168)
 direcao_queda = Vector2i(1, 0)
 comprimento = 2
 
+
+[node name="Slime3" parent="." instance=ExtResource("R_3")]
+position = Vector2(232, 104)
+
+[node name="Esqueleto2" parent="." instance=ExtResource("R_2")]
+position = Vector2(232, 184)

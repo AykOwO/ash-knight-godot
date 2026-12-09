@@ -23,12 +23,12 @@
 		"3": ["mordida_dupla", "cuspe", "garra_esmaga_dupla", "cuspe_vertical"]
 	},
 	"ataques": {
-		"garra_esmaga": { "aviso": 0.9, "ativo": 0.2, "dano": 2, "tamanho": [44, 44] },
-		"garra_esmaga_dupla": { "aviso": 1.0, "ativo": 0.2, "dano": 2, "tamanho": [40, 40] },
-		"mordida": { "aviso": 0.8, "ativo": 0.2, "dano": 2, "tamanho": [54, 54] },
-		"mordida_dupla": { "aviso": 0.8, "ativo": 0.2, "dano": 2, "tamanho": [50, 50] },
-		"cuspe": { "aviso": 1.1, "ativo": 0.5, "dano": 1, "tamanho": [440, 22], "parryable": false },
-		"cuspe_vertical": { "aviso": 1.1, "ativo": 0.5, "dano": 1, "tamanho": [22, 230], "parryable": false },
-		"cauda": { "aviso": 1.0, "ativo": 0.3, "dano": 1, "tamanho": [440, 30] }
+		"garra_esmaga": { "aviso": 0.55, "ativo": 0.2, "dano": 2, "tamanho": [44, 44] },
+		"garra_esmaga_dupla": { "aviso": 0.65, "ativo": 0.2, "dano": 2, "tamanho": [40, 40] },
+		"mordida": { "aviso": 0.5, "ativo": 0.2, "dano": 2, "tamanho": [54, 54] },
+		"mordida_dupla": { "aviso": 0.5, "ativo": 0.2, "dano": 2, "tamanho": [50, 50] },
+		"cuspe": { "aviso": 0.75, "ativo": 0.5, "dano": 1, "tamanho": [440, 22], "parryable": false },
+		"cuspe_vertical": { "aviso": 0.75, "ativo": 0.5, "dano": 1, "tamanho": [22, 230], "parryable": false },
+		"cauda": { "aviso": 0.65, "ativo": 0.3, "dano": 1, "tamanho": [440, 30] }
 	}
 }

@@ -19,7 +19,7 @@
 	],
 	"ataques": {
 		"golpe": {
-			"alcance": 20.0,
+			"alcance": 30.0,
 			"aviso": 0.2,
 			"ativo": 0.18,
 			"dano": 1,

@@ -6,12 +6,13 @@
 script = ExtResource("1_hud")
 
 [node name="Mensagem" type="Label" parent="."]
-offset_left = 90.0
-offset_top = 60.0
-offset_right = 390.0
-offset_bottom = 76.0
+offset_left = 40.0
+offset_top = 56.0
+offset_right = 440.0
+offset_bottom = 90.0
 text = ""
 horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="Chefe" type="Control" parent="."]
 layout_mode = 3

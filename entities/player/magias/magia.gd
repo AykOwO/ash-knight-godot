@@ -83,6 +83,8 @@ func _golpear_sobrepostos() -> void:
 	for area in get_overlapping_areas():
 		if area in _acertados or not area.has_method("receber_golpe"):
 			continue
+		if _dono is Node2D and not Parede.livre(_dono, area):
+			continue  # não atinge através de parede (tenta de novo no próximo quadro)
 		_acertados.append(area)
 		area.receber_golpe(int(_dados["dano"]), _dono, str(_dados.get("tipo", "")))
 		HitStop.aplicar(0.05)

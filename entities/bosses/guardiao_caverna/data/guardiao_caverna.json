@@ -4,6 +4,7 @@
 	"velocidade": 34.0,
 	"deteccao": 200.0,
 	"descanso": 0.9,
+	"aleatorio": true,
 	"tempo_atordoado": 1.6,
 	"multiplicador_dano_atordoado": 2,
 	"animacoes": {

@@ -14,6 +14,7 @@ size = Vector2(16, 16)
 collision_layer = 4
 collision_mask = 7
 motion_mode = 1
+scale = Vector2(1.5, 1.5)
 script = ExtResource("1_inimigo")
 arquivo_dados = "res://entities/enemies/esqueleto/data/esqueleto.json"
 avisa_com_cor = false

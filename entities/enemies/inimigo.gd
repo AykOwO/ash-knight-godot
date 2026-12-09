@@ -32,6 +32,10 @@ var _olhar := "down"  # para quem tem animações por direção (_left, _right..
 var empurra := 0.0  # força do empurrão do ataque atual (lida pelo cavaleiro ao ser atingido)
 var _recuo := Vector2.ZERO  # empurrão do golpe do cavaleiro; some sozinho
 var _caindo := false
+var _contato: Area2D  # dano por encostar (só inimigos comuns); a rolagem do cavaleiro atravessa sem dano
+var _parry_critico := false
+var _ultimo_nome := ""
+var _proximo_nome := ""  # ataque já sorteado (JSON "aleatorio": true)
 
 @onready var corpo: ColorRect = $Corpo
 @onready var ataque: Area2D = $Ataque
@@ -60,6 +64,7 @@ func _ready() -> void:
 		set_collision_mask_value(8, true)  # não anda sobre o abismo das ruínas (camada 8)
 	ataque_forma.shape = RectangleShape2D.new()  # uma forma própria por inimigo
 	ataque.area_entered.connect(_ao_ataque_acertar)
+	_criar_contato()
 	$Hurtbox.atingido.connect(_ao_ser_atingido)
 	if sprite != null:
 		corpo.visible = false
@@ -108,6 +113,39 @@ func _physics_process(_delta: float) -> void:
 		velocity += _recuo
 	move_and_slide()
 	_atualizar_recuo(_delta)
+	_checar_contato()
+
+
+# --- dano de contato ---------------------------------------------------------
+
+func _criar_contato() -> void:
+	if is_in_group("chefe") or int(dados.get("dano_contato", 1)) <= 0:
+		return
+	_contato = Area2D.new()
+	_contato.collision_layer = 0
+	_contato.collision_mask = 32  # hurtbox_jogador
+	_contato.monitorable = false
+	var forma := CollisionShape2D.new()
+	var base := $Colisao as CollisionShape2D
+	var r := RectangleShape2D.new()
+	r.size = (base.shape as RectangleShape2D).size + Vector2(4, 4)
+	forma.shape = r
+	forma.position = base.position
+	_contato.add_child(forma)
+	add_child(_contato)
+
+
+## Encostar no inimigo machuca, a não ser que ele esteja atordoado/dormindo ou o cavaleiro esteja rolando.
+func _checar_contato() -> void:
+	if _contato == null or estado == Estado.MORTO or estado == Estado.ATORDOADO or estado == Estado.OCIOSO:
+		return
+	if _jogador != null and _jogador.has_method("rolando") and _jogador.rolando():
+		return
+	for area in _contato.get_overlapping_areas():
+		if area.has_method("receber_golpe"):
+			empurra = float(dados.get("empurra_contato", 60.0))
+			area.receber_golpe(int(dados.get("dano_contato", 1)), self)
+			return
 
 
 # --- recuo e queda no abismo (ruínas) ------------------------------------------
@@ -146,7 +184,20 @@ func _cair() -> void:
 
 func _proximo_ataque() -> String:
 	var ciclo: Array = dados["ciclo"]
-	return ciclo[_ciclo_i % ciclo.size()]
+	if not bool(dados.get("aleatorio", false)):
+		return ciclo[_ciclo_i % ciclo.size()]
+	# sorteia (sem repetir o último) entre os ataques; prefere os que alcançam o cavaleiro agora
+	if _proximo_nome == "":
+		var distancia := global_position.distance_to(_jogador.global_position) if _jogador != null else 0.0
+		var opcoes: Array = []
+		for nome in dados["ataques"].keys():
+			if nome != _ultimo_nome:
+				opcoes.append(nome)
+		var perto: Array = opcoes.filter(func(n): return float(_dados_ataque(n)["alcance"]) >= distancia)
+		if not perto.is_empty() and randf() < 0.75:
+			opcoes = perto
+		_proximo_nome = opcoes[randi() % opcoes.size()]
+	return _proximo_nome
 
 
 func _dados_ataque(nome: String) -> Dictionary:
@@ -158,6 +209,8 @@ func _atacar(nome: String) -> void:
 	_acao_id += 1
 	var id := _acao_id
 	_ciclo_i += 1
+	_ultimo_nome = nome
+	_proximo_nome = ""
 	_ataque_atual = a
 	empurra = float(a.get("empurra", 0.0))
 	_acertados.clear()
@@ -171,7 +224,7 @@ func _atacar(nome: String) -> void:
 		som_aviso = "aviso_ataque"  # o aviso laranja também avisa com som
 	if som_aviso != "":
 		Sons.tocar_em(som_aviso, global_position, -6.0)
-	await _esperar(float(a["aviso"]) * _fator("aviso"))
+	await _esperar(float(a["aviso"]) * _fator("aviso") * _jitter())
 	if id != _acao_id:
 		return  # aparado ou morto durante o aviso
 	estado = Estado.ATAQUE
@@ -193,11 +246,16 @@ func _atacar(nome: String) -> void:
 		return
 	_desligar_hitbox()
 	estado = Estado.DESCANSO
-	await _esperar(float(a.get("descanso", dados["descanso"])) * _fator("descanso"))
+	await _esperar(float(a.get("descanso", dados["descanso"])) * _fator("descanso") * _jitter())
 	if id != _acao_id:
 		return
 	estado = Estado.PERSEGUE
 	_atualizar_cor()
+
+
+## Variação aleatória dos tempos (JSON "aleatorio"): o chefe fica menos previsível.
+func _jitter() -> float:
+	return randf_range(0.7, 1.3) if bool(dados.get("aleatorio", false)) else 1.0
 
 
 ## Multiplicador da fase atual (o JSON pode ter "fases": [{"vida_ate": 0.5, "aviso": 0.8, "descanso": 0.6}]).
@@ -288,9 +346,11 @@ func ser_aparado() -> void:
 	var id := _acao_id
 	_desligar_hitbox()
 	estado = Estado.ATORDOADO
+	_parry_critico = true
 	_atualizar_cor()
 	_tocar("dano")
-	await _esperar(float(dados["tempo_atordoado"]))
+	await _esperar(float(dados.get("tempo_parry", 1.2)))
+	_parry_critico = false
 	if id == _acao_id and estado == Estado.ATORDOADO:
 		estado = Estado.PERSEGUE
 		_atualizar_cor()
@@ -300,7 +360,11 @@ func _ao_ser_atingido(dano: int, _origem: Node) -> void:
 	if estado == Estado.MORTO:
 		return
 	if estado == Estado.ATORDOADO:
-		dano *= int(dados["multiplicador_dano_atordoado"])
+		# aparado: golpe crítico (multiplicador maior que o do simples atordoamento)
+		dano *= int(dados.get("multiplicador_parry", 3)) if _parry_critico else int(dados["multiplicador_dano_atordoado"])
+		if _parry_critico:
+			Sons.tocar_em("espada_acerta_carne", global_position, -1.0)
+			_piscar_critico()
 	vida = maxi(vida - dano, 0)
 	vida_mudou.emit(vida, vida_maxima)
 	if vida <= 0:
@@ -313,6 +377,14 @@ func _ao_ser_atingido(dano: int, _origem: Node) -> void:
 	await _esperar(0.1)
 	_piscando = false
 	_atualizar_cor()
+
+
+func _piscar_critico() -> void:
+	var alvo: CanvasItem = sprite if sprite != null else corpo
+	alvo.modulate = Color(3, 2.4, 0.6)
+	var t := create_tween()
+	t.tween_interval(0.12)
+	t.tween_callback(_atualizar_cor)
 
 
 ## O golpe do cavaleiro empurra o inimigo para longe dele (JSON "recuo"; chefes não recuam).

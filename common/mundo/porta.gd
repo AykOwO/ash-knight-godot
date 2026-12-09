@@ -8,6 +8,7 @@ extends Area2D
 @export var entrada := ""
 @export var tamanho := Vector2(40, 16)
 @export var chaves_necessarias := PackedStringArray()
+@export var libera_magia := ""  # magia recebida ao passar por esta porta (Sopro de Fogo: porta do Dragão)
 
 var _trancada := false
 
@@ -59,4 +60,6 @@ func _ao_entrar(corpo: Node2D) -> void:
 		return
 	var mundo := get_tree().get_first_node_in_group("mundo")
 	if mundo:
+		if libera_magia != "":
+			mundo.conceder_magia(libera_magia)
 		mundo.ir_para(destino, entrada)

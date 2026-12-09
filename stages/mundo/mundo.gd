@@ -131,6 +131,18 @@ func _aprender_magia(id: String) -> void:
 	get_tree().call_group("hud", "mensagem", "Magia aprendida: %s (R troca, E usa)" % jogador.nome_magia_atual())
 
 
+## Magia recebida ao passar pela porta do Dragão: já fica selecionada, com som e aviso sobre cauterizar.
+func conceder_magia(id: String) -> void:
+	if id in jogador.magias_liberadas:
+		return
+	jogador.liberar_magia(id)  # a magia nova já vem selecionada
+	Sons.tocar("item_pegar", -2.0)
+	Sons.tocar("sopro_fogo_inicio", -3.0)
+	get_tree().call_group("hud", "mensagem", "Magia aprendida: %s (já selecionada, E usa)
+Cauterize as cabeças cortadas do dragão com o fogo, ou elas renascem!" % jogador.nome_magia_atual(), 6.0)
+	_salvar()
+
+
 func _soltar_chave(id: String, posicao: Vector2) -> void:
 	if id == "" or id in _chaves:
 		return

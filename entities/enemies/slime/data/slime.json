@@ -17,7 +17,7 @@
 	],
 	"ataques": {
 		"toque": {
-			"alcance": 13.0,
+			"alcance": 20.0,
 			"aviso": 0.15,
 			"ativo": 0.2,
 			"dano": 1,

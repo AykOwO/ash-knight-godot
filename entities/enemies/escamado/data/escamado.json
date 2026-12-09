@@ -24,8 +24,8 @@
 			"hitbox_tamanho": [0, 0],
 			"hitbox_deslocamento": 0.0,
 			"anim": "spit",
-			"som_aviso": "magia_fogo_inspira",
-			"som_ataque": "magia_fogo_jato",
+			"som_aviso": "sopro_fogo_inicio",
+			"som_ataque": "dragao_fogo_olho",
 			"linha_fogo": {
 				"pedacos": 7,
 				"espaco": 13.0,

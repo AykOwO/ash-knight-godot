@@ -26,11 +26,19 @@ func _ready() -> void:
 	fundo.color = Color(0.05, 0.03, 0.04)
 	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(fundo)
+	var arte := TextureRect.new()  # arte da tela inicial (entrega_arte/titulo/gerar_titulo.py)
+	arte.texture = load("res://entrega_arte/titulo/titulo.png")
+	arte.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	arte.set_anchors_preset(Control.PRESET_FULL_RECT)
+	arte.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(arte)
 
 	var titulo := Label.new()
 	titulo.text = "ASH KNIGHT"
 	titulo.add_theme_font_size_override("font_size", 32)
 	titulo.add_theme_color_override("font_color", Color(0.95, 0.55, 0.2))
+	titulo.add_theme_color_override("font_outline_color", Color(0.1, 0.02, 0.02))
+	titulo.add_theme_constant_override("outline_size", 6)
 	titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	titulo.position = Vector2(0, 50)
 	titulo.size = Vector2(480, 40)

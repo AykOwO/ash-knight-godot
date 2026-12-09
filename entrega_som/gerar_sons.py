@@ -289,6 +289,24 @@ def magias():
     jato = (base + 0.35 * crac + 0.25 * hp(ruido(d, g), 3500)) * turb
     salvar(p, "magia_fogo_jato", emenda_loop(jato, 0.2), 0.85, fade_in=0.0, fade_out=0.0)
 
+    # sopro de fogo do cavaleiro (v2): rugido de chama, sem o chiado agudo da v1
+    g = rg("sopro_v2")
+    n = int(0.5 * SR)
+    c = tela(0.6)
+    pos(c, bp_sweep(ruido(0.5, g, "rosa"), 140, 900, 2.0) * sobe(n, 1.8) * 1.4, 0.0, 0.8)
+    pos(c, batida(110, 46, 0.35, 0.09), 0.34, 1.0)  # o "fum" da ignição
+    pos(c, lp(ruido(0.2, g), 1800) * decai(0.2, 0.05, 0.002), 0.34, 0.6)
+    salvar(p, "sopro_fogo_inicio", eco(c, 0.15, 0.7, 0.25), 0.8)
+    d = 2.0
+    n = int(d * SR)
+    t = T(d)
+    voo = 0.62 + 0.38 * lp(g.standard_normal(n), 11)  # a chama pulsa
+    rugido = bp(ruido(d, g, "rosa"), 120, 1300) * 1.5 + 1.2 * lp(ruido(d, g, "marrom"), 200)
+    rugido *= 0.8 + 0.2 * np.sin(2 * np.pi * 17 * t)
+    crac = lp(cliques(d, 42, 500, 2600, 0.004, g), 3200) * 0.45
+    sopro_fogo = (rugido + crac) * voo
+    salvar(p, "sopro_fogo_loop", emenda_loop(sopro_fogo, 0.2), 0.8, fade_in=0.0, fade_out=0.0)
+
     g = rg("semmana")
     c = tela(0.14)
     pos(c, lp(ruido(0.03, g), 1000) * decai(0.03, 0.007, 0.0003), 0.0, 1.0)

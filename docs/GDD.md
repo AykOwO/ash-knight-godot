@@ -45,7 +45,7 @@ O mapa tem 7 salas de 480×270, ligadas por portas.
 | Ruínas 2 | Minichefe **Morcego Ancião**: dá a magia Garra Dracônica e uma chave. |
 | Caverna 1 | Fogueira, goblins, aranhas e centopeia, entrada com tochas. |
 | Caverna 2 | Minichefe **Guardião da Caverna**: dá a magia Mandíbula e uma chave. |
-| Castelo 1 | Salão do tesouro (ver seção 5). Fogueira que ensina o **Sopro de Fogo**. |
+| Castelo 1 | Salão do tesouro (ver seção 5). Ao passar pela porta do Dragão o cavaleiro recebe o **Sopro de Fogo**. |
 | Castelo 2 | **Kalameet**, o chefe final. |
 
 A ordem pretendida é ruínas, depois caverna, depois castelo, mas nada a impõe. Quem desvia percebe pela força dos inimigos.
@@ -64,7 +64,7 @@ Os números ficam em `entities/player/data/player.json` e `magias.json`.
 | Golpe | custa 48 de estamina |
 | Rolagem | custa 64 de estamina; invulnerável durante a rolagem |
 | Defesa | segurar o botão: bloqueia, gasta estamina por dano bloqueado |
-| Parry | defender no instante do golpe (janela de 0,18 s): atordoa o inimigo e devolve estamina |
+| Parry | defender no instante do golpe (janela de 0,18 s): atordoa o inimigo por cerca de 1 s, devolve estamina e o próximo golpe é crítico (x3) |
 | Poção | começa com 1; cada minichefe dá +1 (3 antes do Dragão); cura 2 |
 | Mana | 100, regenera 8/s |
 
@@ -85,7 +85,7 @@ O jogador usa a magia escolhida e alterna entre as que já tem. O ícone e o nom
 |---|---|---|---|
 | Garra Dracônica | Morcego Ancião | 30 | garra que cai à frente, dano 3 |
 | Mandíbula | Guardião da Caverna | 45 | mordida à frente, dano 5 |
-| Sopro de Fogo | fogueira do castelo | 60 | jato de fogo contínuo; cauteriza as cabeças de Kalameet e mata de vez o Cavaleiro de Cinza |
+| Sopro de Fogo | porta do Dragão (ao passar) | 60 | jato de fogo contínuo; cauteriza as cabeças de Kalameet e mata de vez o Cavaleiro de Cinza |
 
 ## 5. Inimigos e chefes
 
