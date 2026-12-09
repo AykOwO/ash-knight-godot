@@ -165,12 +165,17 @@ func _carregar(nome: String, uma_vez := false) -> AudioStream:
 	if _cache.has(chave):
 		return _cache[chave]
 	for pasta in PASTAS:
-		var caminho: String = RAIZ + pasta + "/" + nome + ".wav"
-		if ResourceLoader.exists(caminho):
+		for extensao in [".ogg", ".wav"]:  # os sons do jogo são .ogg (menores); .wav ainda funciona
+			var caminho: String = RAIZ + pasta + "/" + nome + extensao
+			if not ResourceLoader.exists(caminho):
+				continue
 			var som: AudioStream = load(caminho)
 			if uma_vez and som is AudioStreamWAV and (som as AudioStreamWAV).loop_mode != AudioStreamWAV.LOOP_DISABLED:
 				som = som.duplicate()
 				(som as AudioStreamWAV).loop_mode = AudioStreamWAV.LOOP_DISABLED
+			elif uma_vez and som is AudioStreamOggVorbis and (som as AudioStreamOggVorbis).loop:
+				som = som.duplicate()
+				(som as AudioStreamOggVorbis).loop = false
 			_cache[chave] = som
 			return som
 	if not _avisados.has(nome):
