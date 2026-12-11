@@ -33,3 +33,6 @@ O sprite e a música que vieram do Atari foram gerados com IA e ajustados pelo g
 
 ## GDD
 Mantenha `docs/GDD.md` atualizado (partindo de `referencia-atari/01-GDD-base.md`), com **mapa de controles**, o "algo a mais" escolhido e como o jogo difere do Atari.
+
+## Contexto de conversas anteriores
+Leia `docs/CONTEXTO-PARA-IA.md`: resumo do que já foi feito, pendências e dicas técnicas.
